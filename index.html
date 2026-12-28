@@ -412,6 +412,20 @@ h1 {
 }
 .insa-group strong { color: var(--ink); }
 
+/* Front page pre-publication notice */
+.empty-notice {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 18px 16px;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.empty-notice p { margin: 0; }
+.empty-notice strong { color: var(--ink); font-weight: 700; }
+
 /* Weather & Fortune */
 .wf-stack {
   display: grid;
@@ -585,12 +599,12 @@ h1 {
 <div class="wrap">
   <header class="masthead">
     <div class="meta-row">
-      <span>2026. 12. 28. 월</span>
-      <span>17:34 갱신</span>
+      <span>2026년 12월 29일 (화)</span>
+      <span>12.28 23:40 사전 테스트 반영</span>
     </div>
     <div class="title-row">
       <h1>일일 브리핑</h1>
-      <span class="progress-note" id="readProgress">읽음 0 / 14</span>
+      <span class="progress-note" id="readProgress" hidden>읽음 0 / 14</span>
     </div>
   </header>
 
@@ -606,16 +620,16 @@ h1 {
   <!-- Tab 1: Weather & Fortune -->
   <section class="panel active" id="panel-wf">
     <div class="wf-stack">
-      <figure class="img-card" data-src="img/weather.jpg" data-cap="오늘의 날씨 · 2026년 12월 28일 월">
-        <img src="img/weather.jpg" alt="오늘의 날씨 28일 월">
+      <figure class="img-card" data-src="img/weather_20261229.jpg" data-cap="오늘의 날씨 · 2026년 12월 29일 화">
+        <img src="img/weather_20261229.jpg" alt="오늘의 날씨 29일 화">
         <figcaption class="img-cap">오늘의 날씨 (눌러서 크게 보기)</figcaption>
       </figure>
-      <figure class="img-card" data-src="img/fortune1.jpg" data-cap="오늘의 운세 · 쥐~뱀 (12월 28일)">
-        <img src="img/fortune1.jpg" alt="오늘의 운세 쥐~뱀">
+      <figure class="img-card" data-src="img/fortune_20261229_1.jpg" data-cap="오늘의 운세 · 쥐~뱀 (12월 29일)">
+        <img src="img/fortune_20261229_1.jpg" alt="오늘의 운세 쥐~뱀">
         <figcaption class="img-cap">오늘의 운세 · 쥐~뱀</figcaption>
       </figure>
-      <figure class="img-card" data-src="img/fortune2.jpg" data-cap="오늘의 운세 · 말~돼지 (12월 28일)">
-        <img src="img/fortune2.jpg" alt="오늘의 운세 말~돼지">
+      <figure class="img-card" data-src="img/fortune_20261229_2.jpg" data-cap="오늘의 운세 · 말~돼지 (12월 29일)">
+        <img src="img/fortune_20261229_2.jpg" alt="오늘의 운세 말~돼지">
         <figcaption class="img-cap">오늘의 운세 · 말~돼지</figcaption>
       </figure>
     </div>
@@ -624,41 +638,37 @@ h1 {
   <!-- Tab 2: Graphic News -->
   <section class="panel" id="panel-graphic">
     <div class="wf-stack">
-      <figure class="img-card" data-src="img/yna_1.jpg" data-cap="2027 한국 경제 전망 (연합뉴스)">
-        <img src="img/yna_1.jpg" alt="2027 한국 경제 전망">
-        <figcaption class="img-cap">2027 한국 경제 전망<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/graphic_20261229_1.jpg" data-cap="[오늘의 증시] 12월 28일 코스피·코스닥 (뉴스1)">
+        <img src="img/graphic_20261229_1.jpg" alt="오늘의 증시 12월 28일 코스피·코스닥">
+        <figcaption class="img-cap">[오늘의 증시] 12월 28일 코스피·코스닥<span class="g-src">뉴스1</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/yna_2.jpg" data-cap="SK하이닉스 HBM4E 8단 양산 (연합뉴스)">
-        <img src="img/yna_2.jpg" alt="SK하이닉스 HBM4E 8단 양산">
-        <figcaption class="img-cap">SK하이닉스 HBM4E 8단 양산<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/graphic_20261229_2.jpg" data-cap="2027년 산업 전망 (연합뉴스)">
+        <img src="img/graphic_20261229_2.jpg" alt="2027년 산업 전망">
+        <figcaption class="img-cap">2027년 산업 전망<span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/yna_3.jpg" data-cap="부동산 자산 상위 5% 기준선 추이 (연합뉴스)">
-        <img src="img/yna_3.jpg" alt="부동산 자산 상위 5% 기준선 추이">
-        <figcaption class="img-cap">부동산 자산 상위 5% 기준선 추이<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/graphic_20261229_3.jpg" data-cap="거주자 외화예금 역대 최대 (뉴시스)">
+        <img src="img/graphic_20261229_3.jpg" alt="거주자 외화예금 역대 최대">
+        <figcaption class="img-cap">거주자 외화예금 역대 최대<span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/yna_4.jpg" data-cap="서해선~경부선 연결선 (연합뉴스)">
-        <img src="img/yna_4.jpg" alt="서해선~경부선 연결선">
-        <figcaption class="img-cap">서해선~경부선 연결선<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/graphic_20261229_4.jpg" data-cap="무역흑자 증가분 96.3% 메모리반도체 (뉴시스)">
+        <img src="img/graphic_20261229_4.jpg" alt="무역흑자 증가분 96.3% 메모리반도체">
+        <figcaption class="img-cap">무역흑자 증가분 96.3% 메모리반도체<span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/yna_5.jpg" data-cap="고등학생 법·정치 신뢰 조사 결과 (연합뉴스)">
-        <img src="img/yna_5.jpg" alt="고등학생 법·정치 신뢰 조사 결과">
-        <figcaption class="img-cap">고등학생 법·정치 신뢰 조사 결과<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/graphic_20261229_5.jpg" data-cap="대장홍대선 인천계양 연장 계획 (연합뉴스)">
+        <img src="img/graphic_20261229_5.jpg" alt="대장홍대선 인천계양 연장 계획">
+        <figcaption class="img-cap">대장홍대선 인천계양 연장 계획<span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/yna_6.jpg" data-cap="쿠바 인근 미국 병력 집결 현황 (연합뉴스)">
-        <img src="img/yna_6.jpg" alt="쿠바 인근 미국 병력 집결 현황">
-        <figcaption class="img-cap">쿠바 인근 미국 병력 집결 현황<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/graphic_20261229_6.jpg" data-cap="출생아 평균 체중 추이 (연합뉴스)">
+        <img src="img/graphic_20261229_6.jpg" alt="출생아 평균 체중 추이">
+        <figcaption class="img-cap">출생아 평균 체중 추이<span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/news1_1.jpg" data-cap="연고대 반도체 붙고도 10명 중 6명 이탈 (뉴스1)">
-        <img src="img/news1_1.jpg" alt="연고대 반도체 붙고도 10명 중 6명 이탈">
-        <figcaption class="img-cap">연고대 반도체 붙고도 10명 중 6명 이탈<span class="g-src">뉴스1</span></figcaption>
+      <figure class="img-card" data-src="img/graphic_20261229_7.jpg" data-cap="대통령 국정수행 평가 · 정당 지지도 (뉴시스)">
+        <img src="img/graphic_20261229_7.jpg" alt="대통령 국정수행 평가 · 정당 지지도">
+        <figcaption class="img-cap">대통령 국정수행 평가 · 정당 지지도<span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/news1_2.jpg" data-cap="울산 동구 동쪽 83㎞ 해역 규모 2.1 지진 (뉴스1)">
-        <img src="img/news1_2.jpg" alt="울산 동구 해역 규모 2.1 지진">
-        <figcaption class="img-cap">울산 동구 동쪽 83㎞ 해역 규모 2.1 지진<span class="g-src">뉴스1</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/news1_3.jpg" data-cap="요일별 주요 일정 12/28~1/1 (뉴스1)">
-        <img src="img/news1_3.jpg" alt="요일별 주요 일정">
-        <figcaption class="img-cap">요일별 주요 일정 (12/28~1/1)<span class="g-src">뉴스1</span></figcaption>
+      <figure class="img-card" data-src="img/graphic_20261229_8.jpg" data-cap="미군, 쿠바 군사시설 공격 (뉴스1)">
+        <img src="img/graphic_20261229_8.jpg" alt="미군, 쿠바 군사시설 공격">
+        <figcaption class="img-cap">미군, 쿠바 군사시설 공격<span class="g-src">뉴스1</span></figcaption>
       </figure>
     </div>
   </section>
@@ -667,162 +677,120 @@ h1 {
   <section class="panel" id="panel-schedule">
     <div class="sched-section">
       <h2 class="sched-title">❏ 국회</h2>
+      <div class="sched-sub">▲ 본회의</div>
+      <ul class="sched-list">
+        <li>제440회 국회(임시회) 제3차 본회의 (14:00, 본회의장) — 해외 파병 연장 동의안 4건, 일몰 법안 8건(예금자보호법·지방교육재정교부금법·지방세기본법·지방세법·지방세특례제한법·지방자치단체 기금관리기본법·세종특별자치시 설치 등에 관한 특별법·청년고용촉진특별법 개정안)</li>
+      </ul>
       <div class="sched-sub">▲ 국토교통위원회</div>
       <ul class="sched-list">
-        <li>청사의 체계적 관리와 성능개선을 위한 정책토론회 (14:00, 의원회관 신관 제2세미나실, 복기왕 간사 등 공동주최)</li>
+        <li>확인된 일정 없음</li>
+      </ul>
+      <div class="sched-sub">▲ 상임위</div>
+      <ul class="sched-list">
+        <li>과학기술정보방송통신위원회 전체회의 (10:00)</li>
+      </ul>
+      <div class="sched-sub">▲ 의원실 세미나</div>
+      <ul class="sched-list">
+        <li>국토위원·철도·공공기관 관련 확인된 일정 없음 (당일 국회 세미나 7건: 외교안보 전략 토론회, 게임산업, 섬유패션, 원내 5당 헌법 전문가 좌담회, 전통시장 유네스코 추진단 출범식, 구급 현장 긴급 토론회, 문화예술강국 세미나)</li>
+      </ul>
+      <div class="sched-sub">▲ 주요 당 일정</div>
+      <ul class="sched-list">
+        <li>더불어민주당 원내대책회의 (09:30) · 의원총회 (13:00) · 본회의 (14:00)</li>
+        <li>더불어민주당 원내 5당 초청 헌법 전문가 좌담회 (10:00, 의원회관 신관 제1세미나실) · 전국정당추진특별위원회 출범식 (11:00, 의원회관 대회의실)</li>
+        <li>국민의힘 의원총회 (11:00, 필리버스터 최종 결정) — 파병 동의안 제외 전건 필리버스터 방침</li>
       </ul>
     </div>
 
     <div class="sched-section">
       <h2 class="sched-title">❏ 정부</h2>
-      <div class="sched-sub">▲ 주요 일정</div>
+      <div class="sched-sub">▲ 대통령</div>
       <ul class="sched-list">
-        <li>외교부 실국장 회의 (16:00)</li>
-        <li>국방부 정책자문위 전체회의 (10:00)</li>
-        <li>보훈부 출입기자단 정책간담회 (11:30)</li>
+        <li>확인된 일정 없음 (29일 주요일정 기사는 05:00 공개 예정)</li>
+      </ul>
+      <div class="sched-sub">▲ 국무회의</div>
+      <ul class="sched-list">
+        <li>10:00 국무회의 (잠정) — 고용보험법 시행령 등 고용노동부 소관 대통령령안 6건, 한국산업은행법 시행령(국민성장펀드 지원대상 확대) 의결 예정</li>
       </ul>
       <div class="sched-sub">▲ 재정경제부</div>
       <ul class="sched-list">
-        <li>1차관 주가 누르기 방지 전문가 TF 킥오프 회의 (08:00)</li>
-        <li>하반기 청년인턴 수료식 (13:20)</li>
-        <li>2025년 기준 경제총조사 결과 잠정 발표 (12:00)</li>
+        <li>1차관 10:00 2027년 초혁신경제 선도 프로젝트 현장방문 (SMR 연구기관, 비공개)</li>
+        <li>3/4분기 생활인구 산정 결과 · 2025년 지역소득(잠정) · 2027년 국채발행계획 및 국채시장 정책 방향 · 2026년 하반기 공급망안정화 선도사업자 선정 결과</li>
       </ul>
       <div class="sched-sub">▲ 기획예산처</div>
       <ul class="sched-list">
-        <li>장관 제22차 배출권 할당위원회 (14:50, 무역보험공사)</li>
-        <li>지역활성화 투자 펀드 제13호 선정 (10:00)</li>
+        <li>장관 10:00 국무회의 (세종청사) · 차관 10:30 제11차 재정투자평가위원회 (비공개) · 12:00 재정집행 전문가 간담회 (비공개)</li>
+        <li>2027년 경제전망과 재정집행전략 전문가 간담회</li>
+      </ul>
+      <div class="sched-sub">▲ 주요 부처</div>
+      <ul class="sched-list">
+        <li>산업통상부 장관·통상교섭본부장 10:00 국무회의 · 공정거래위원회 위원장 10:00 국무회의 (세종청사)</li>
+        <li>고용노동부 장관 10:00 국무회의 (세종청사) · 15:00 SSAFY 15기 수료식 (서울)</li>
+        <li>보건복지부 장관 10:00 국무회의 · 14:00 제1차 지역 돌봄 통합지원 기본계획(2026~2030) 브리핑 (세종) · 2차관 15:30 보건의료인력 업무조정위원회 (서울)</li>
+        <li>기후에너지환경부 장관 10:00 국무회의 (세종) · 2차관 10:00 전력망 혁신대책 후속조치 이행점검 회의 (서울) · 15:00 해상풍력발전위원회 (서울)</li>
+        <li>해양수산부 장관 10:00 국무회의 (서울) · 제2회 해상풍력발전위원회 · 농림축산식품부 장관 10:00 국무회의 (세종) · 16:00 농촌 창업 네트워크 성과공유회 (서울)</li>
+        <li>금융위원회 위원장 10:00 국무회의 · 16:00 연말 민생현장 방문 및 정책간담회 · 행정안전부 장관·차관 10:00 국무회의 · 14:00 본회의 (국회)</li>
       </ul>
     </div>
 
     <div class="sched-section">
       <h2 class="sched-title">❏ 국토교통부</h2>
-      <div class="sched-sub">▲ 조간·주요 보도자료</div>
+      <div class="sched-sub">▲ 보도·고시</div>
       <ul class="sched-list">
-        <li>서울~홍성 40분대… 서해안 고속철도 시대 열린다 (철도건설과)</li>
-        <li>경의중앙선, 출퇴근길 기다림 줄이고 이용은 더 편리하게 (철도운영과)</li>
-        <li>전국 7개 지역 4개 국도사업, 29일부터 순차 개통</li>
-        <li>제3차 특별성과포상 ‘주택 공급·고속철도 서비스 혁신’ 등 16건 선정 (11:00)</li>
-        <li>[추가] 국제선 항공편 지속가능항공유(SAF) 의무화 세부 청사진 마련 (2030년 혼합비율 3% 확정)</li>
-        <li>[추가] 강원 양구·횡성, 전북 전주 투자선도지구 3곳 지정</li>
-        <li>[추가] 청년의 목소리, 국토교통 정책을 바꾸다</li>
-        <li>[추가] 여객자동차 운수사업법 시행규칙 일부개정령안 입법예고 (12/28~2/10)</li>
+        <li>관보 제21392호 (29일 발행): 「철도 유휴부지 활용 활성화에 관한 법률」(법률 제22175호) 공포 · 「제5차 대도시권 광역교통시행계획」 고시(국토교통부고시 제2026-861호) · 도시철도 역사 내 편의시설 설치·운영 규정 개정(제2026-824호) · 신안산선 복선전철 민간투자사업 실시계획 변경(8차)(제2026-833호) · 옥정~포천 광역철도 사업계획 변경 승인(경기도고시 제2026-5130호) · 「청년 등 경제활동을 위한 자격시험 응시 부담 완화에 관한 4개 법령 일부개정 국토교통부령」(제1658호)</li>
+        <li>국토교통부 공고: 2026년도 제2회 건축사 자격시험 최종합격자 발표 · 교통약자 이동편의 증진법 시행규칙·보행안전법 시행규칙 일부개정령안 입법예고 · 무인비행장치 특별비행 안전기준 개정고시안 행정예고</li>
+        <li>3기 신도시 인천계양·부천대장 광역교통 개선대책 추진방안 발표 (대광위, 28일 14:00) — S-BRT 대신 대장홍대선 인천계양 연장 추진</li>
+        <li>전국 7개 지역 4개 국도사업 29일부터 순차 개통 · 2027년 자율주행 실증사업 공모방안 사전설명회 (오후, 정부세종청사)</li>
+        <li>국제선 항공편 지속가능항공유(SAF) 의무화 세부 청사진 마련 · 강원 양구·횡성·전북 전주 투자선도지구 3곳 지정 · 주택 공급·고속철도 서비스 혁신 등 국민 체감 성과 16건 특별 포상</li>
       </ul>
       <div class="sched-sub">▲ 인사발령</div>
       <div class="insa-group">
-        <strong>◇ 과장급 전보 (28일자)</strong><br>
-        국토교통인재개발원장 안병룡<br><br>
-        <strong>◇ 정년퇴직 (31일자 · 원주지방국토관리청)</strong><br>
-        원주지방국토관리청 행정주사 황희욱 / 홍천국토관리사무소 시설안전관리과 토목운영주사 김민호 / 홍천국토관리사무소 도로안전운영과 공업주사보 승봉배<br><br>
-        <strong>◇ 정년퇴직 (31일자 · 대전지방국토관리청)</strong><br>
-        논산국토관리사무소 도로안전운영과 운전주사보 최기범 / 예산국토관리사무소 도로안전운영과 기계운영주사보 이명선
+        <strong>◇ 국토교통부 (28일자)</strong><br>
+        ◇ 휴직(연장) ▷ 국토교통부 서기관 노지훈 (2026.12.29~2027.10.28)<br>
+        ◇ 전보 ▷ 서울지방항공청 시설사무관 전우정 (12.30)<br>
+        ◇ 명예퇴직(31일자, 부이사관 임용) ▷ 서울지방국토관리청 도로관리국장 이승엽 · 국토지리정보원 기획정책과장 이호재<br>
+        ◇ 명예퇴직(31일자, 과학기술서기관 임용) ▷ 항공교통본부 항공교통조정과 박종민 · 원주지방국토관리청 건설안전과장 김태승<br>
+        ◇ 명예퇴직(31일자, 시설사무관 임용) ▷ 대전지방국토관리청 건설안전과 정대남 · 부산지방국토관리청 진주국토관리사무소 거창출장소장 김병준 · 부산지방국토관리청 포항국토관리사무소 시설안전관리과장 조영한<br>
+        ◇ 명예퇴직(31일자) ▷ 대전지방국토관리청 예산국토관리사무소 시설안전관리과장 최병욱 · 대전지방국토관리청 지역협력국 운영지원과 이혜경<br>
+        ◇ 명예퇴직(31일자, 기계운영주사 임용) ▷ 서울지방국토관리청 의정부국토관리사무소 모인철 · 대전지방국토관리청 예산국토관리사무소 변진수<br><br>
+        <strong>◇ 대전지방국토관리청 (2027.1.4자 사무관 전보)</strong><br>
+        ◇ 보은국토관리사무소장 ▷ 최요한 (도로관리국 도로계획과장)<br>
+        ◇ 지역협력국 운영지원과장 ▷ 박종근 (지역협력국 지역협력과장)<br>
+        ◇ 지역협력국 지역협력과장 ▷ 이덕원 (충주국토관리사무소 운영지원과장)<br>
+        ◇ 지역협력국 보상과장 ▷ 임정록 (지역협력국 운영지원과장)<br>
+        ◇ 도로관리국 도로계획과장 ▷ 채희연 (도로관리국 도로공사과장)<br>
+        ◇ 도로관리국 도로공사과장 ▷ 노영수 (건설안전국 건설관리과장)<br>
+        ◇ 건설안전국 건설관리과장 ▷ 양승진 (건설안전국 건설안전과장)<br>
+        ◇ 건설안전국 건설안전과장 ▷ 심완용 (보은국토관리사무소장)<br>
+        ◇ 논산국토관리사무소 운영지원과장 ▷ 김정화 (지역협력국 보상과장)<br>
+        ◇ 충주국토관리사무소 운영지원과장 ▷ 이미숙 (논산국토관리사무소 운영지원과장)<br><br>
+        <strong>◇ 부산지방국토관리청</strong><br>
+        ◇ 휴직 ▷ 부산지방국토관리청 시설주사보 박준영 (12.31~2027.12.31)<br>
+        ◇ 복직 ▷ 진주국토관리사무소 도로안전운영과 시설서기 박준수 (2027.1.1)<br>
+        ◇ 휴직(연장) ▷ 부산지방국토관리청 공업주사보 박수진 (2027.1.2~2028.1.1)<br>
+        ◇ 전보 ▷ 지역협력국 지역협력과 시설주사보 이세나 (건설안전국 건설안전과) · 지역협력국 지역협력과 시설서기 서은호 (포항국토관리사무소 도로안전운영과)<br>
+        ◇ 신규임용 ▷ 지역협력국 지역협력과 행정서기보시보 백한이 (2027.1.4, 9급 공채)<br><br>
+        <strong>◇ 익산지방국토관리청 (31일자)</strong><br>
+        ◇ 정년퇴직 ▷ 건설안전국 건설안전과 시설주사 박용천 · 전주국토관리사무소 도로안전운영과 운전서기 이대일 · 광주국토관리사무소 운영지원과 청원경찰 박승태 · 전주국토관리사무소 운영지원과 청원경찰 이태곤<br>
+        ◇ 퇴직준비교육 파견 ▷ 도로관리국 도로계획과 행정주사 최복남 (2027.1.1~6.30) · 순천국토관리사무소 도로안전운영과 토목운영주사 허양구 (2027.1.1~12.31)<br><br>
+        <strong>◇ 국토교통인재개발원 (31일자)</strong><br>
+        ◇ 정년퇴직 ▷ 전산주사 허재정<br>
+        ◇ 승진 ▷ 운영지원과 식품위생서기 오미숙 (2027.1.1)
       </div>
     </div>
 
     <div class="sched-section">
       <h2 class="sched-title">❏ 코레일 (한국철도공사)</h2>
       <ul class="sched-list">
-        <li>부산범천철도차량정비단 부지 개발 사업설명회 (14:00, 코레일 서울본부 1층 대강당)</li>
-        <li>대설주의보 관련 수도권전철 13회 추가 운행 안내 (12/27 등록)</li>
+        <li>「철도역, 가치를 말하다」 포럼 (14:00~17:00, 문화역서울 284 · 주최 한국철도공사 철도연구원)</li>
+        <li>확인된 신규 보도자료 없음 (최신: 27일 대설주의보 수도권전철 13회 추가 운행, 철도화물 수송량 장기 하락세 끊고 반등)</li>
       </ul>
     </div>
   </section>
 
   <!-- Tab 4: Front page & Editorials -->
   <section class="panel" id="panel-news">
-    <div class="sec-block">
-      <h2 class="sec-head">1면 탑기사 <span class="sec-count" id="countTop">7건</span></h2>
-      <div class="news-list" id="listTop">
-        <div class="news-row" data-key="read:20261228:top:0">
-          <div class="row-meta"><span class="press">조선</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/023/0004017840"><span class="headline">한은·예보 등 6곳 노조, 지방 이전 공동대응</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004017840" aria-label="기사 바로가기: 한은·예보 등 6곳 노조, 지방 이전 공동대응">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:top:1">
-          <div class="row-meta"><span class="press">중앙</span><span class="category">세계</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/025/0003575492"><span class="headline">북 해커, 얼굴까지 도둑질…수천억 훔쳤다</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/025/0003575492" aria-label="기사 바로가기: 북 해커, 얼굴까지 도둑질…수천억 훔쳤다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:top:2">
-          <div class="row-meta"><span class="press">동아</span><span class="category">사회</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/020/0003772806"><span class="headline">기부를 낳은 기부, 서로 ‘난로’가 되다</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003772806" aria-label="기사 바로가기: 기부를 낳은 기부, 서로 ‘난로’가 되다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:top:3">
-          <div class="row-meta"><span class="press">한겨레</span><span class="category">IT·과학</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/028/0002838674"><span class="headline">“1시간 만에 도로 뒤덮을 눈”…밤새 오더니 오늘 아침까지 쏟아진다</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/028/0002838674" aria-label="기사 바로가기: “1시간 만에 도로 뒤덮을 눈”…밤새 오더니 오늘 아침까지 쏟아진다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:top:4">
-          <div class="row-meta"><span class="press">경향</span><span class="category">정치</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/032/0003491548"><span class="headline">청년이 불러낸 ‘86세대 한계론’</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/032/0003491548" aria-label="기사 바로가기: 청년이 불러낸 ‘86세대 한계론’">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:top:5">
-          <div class="row-meta"><span class="press">매경</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/009/0005783308"><span class="headline">[2027 신년기획] 밸류업·稅혜택이 日증시 7배 키웠다</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005783308" aria-label="기사 바로가기: [2027 신년기획] 밸류업·稅혜택이 日증시 7배 키웠다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:top:6">
-          <div class="row-meta"><span class="press">한경</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/015/0005370161"><span class="headline">그날 이후, 우리는 강해졌지만…위기는 다른 얼굴로 온다</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005370161" aria-label="기사 바로가기: 그날 이후, 우리는 강해졌지만…위기는 다른 얼굴로 온다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-      </div>
-    </div>
-
-    <div class="sec-block">
-      <h2 class="sec-head">사설 <span class="sec-count" id="countEd">7건</span></h2>
-      <div class="news-list" id="listEd">
-        <div class="news-row" data-key="read:20261228:ed:0">
-          <div class="row-meta"><span class="press">조선</span><span class="category">정치</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/023/0004017778"><span class="headline">영하 20도 광장의 외침, 귀 닫은 대통령의 공허한 딴청</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004017778" aria-label="기사 바로가기: 영하 20도 광장의 외침, 귀 닫은 대통령의 공허한 딴청">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:ed:1">
-          <div class="row-meta"><span class="press">중앙</span><span class="category">정치</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/025/0003575500"><span class="headline">대통령에겐 강제할 권한보다 타협의 리더십이 필요하다</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/025/0003575500" aria-label="기사 바로가기: 대통령에겐 강제할 권한보다 타협의 리더십이 필요하다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:ed:2">
-          <div class="row-meta"><span class="press">동아</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/020/0003772715"><span class="headline">李 “권한은 의사 반해 강제할 수 있는 힘”… 설득부터 하고 할 말</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003772715" aria-label="기사 바로가기: 李 “권한은 의사 반해 강제할 수 있는 힘”… 설득부터 하고 할 말">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:ed:3">
-          <div class="row-meta"><span class="press">한겨레</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/028/0002838716"><span class="headline">한은 새해도 ‘금리인상’ 시사, 취약계층 고통 살피길</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/028/0002838716" aria-label="기사 바로가기: 한은 새해도 ‘금리인상’ 시사, 취약계층 고통 살피길">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:ed:4">
-          <div class="row-meta"><span class="press">경향</span><span class="category">정치</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/032/0003491475"><span class="headline">여야, 조희대 탄핵과 무관한 일몰법안에 입법 책임 다하라</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/032/0003491475" aria-label="기사 바로가기: 여야, 조희대 탄핵과 무관한 일몰법안에 입법 책임 다하라">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:ed:5">
-          <div class="row-meta"><span class="press">매경</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/009/0005783244"><span class="headline">“물가 상당기간 2% 웃돌 것”이라는 한은의 경고</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005783244" aria-label="기사 바로가기: “물가 상당기간 2% 웃돌 것”이라는 한은의 경고">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-        <div class="news-row" data-key="read:20261228:ed:6">
-          <div class="row-meta"><span class="press">한경</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/015/0005370237"><span class="headline">자영업자 빚 1100조…선별지원과 구조조정 서둘러야</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005370237" aria-label="기사 바로가기: 자영업자 빚 1100조…선별지원과 구조조정 서둘러야">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
-        </div>
-      </div>
+    <div class="empty-notice" role="status">
+      <p><strong>2026년 12월 29일(화) 조간 7개지 지면이 아직 발행 전이에요.</strong><br>자정~오전 5시 사이 발행되면 1면·사설 14건과 기사 바로가기 ↗ 버튼·분야 배지가 자동으로 채워집니다.</p>
     </div>
   </section>
 
@@ -877,6 +845,7 @@ h1 {
       if (isRead) done++;
     });
     progressEl.textContent = '읽음 ' + done + ' / ' + rows.length;
+    progressEl.hidden = rows.length === 0;
   }
   rows.forEach(function(r) {
     var btn = r.querySelector('.read-btn');
