@@ -400,6 +400,18 @@ h1 {
   color: var(--muted);
   font-weight: 700;
 }
+.notice-group + .notice-group,
+.sched-list.notice-list + .sched-list,
+.notice-group + .sched-list { margin-top: 12px; }
+.notice-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+.notice-list { gap: 6px; }
+.notice-list li { line-height: 1.55; }
 .insa-group {
   margin-top: 8px;
   padding: 12px 14px;
@@ -735,12 +747,32 @@ h1 {
     <div class="sched-section">
       <h2 class="sched-title">❏ 국토교통부</h2>
       <div class="sched-sub">▲ 보도·고시</div>
-      <ul class="sched-list">
-        <li>관보 제21392호 (29일 발행): 「철도 유휴부지 활용 활성화에 관한 법률」(법률 제22175호) 공포 · 「제5차 대도시권 광역교통시행계획」 고시(국토교통부고시 제2026-861호) · 도시철도 역사 내 편의시설 설치·운영 규정 개정(제2026-824호) · 신안산선 복선전철 민간투자사업 실시계획 변경(8차)(제2026-833호) · 옥정~포천 광역철도 사업계획 변경 승인(경기도고시 제2026-5130호) · 「청년 등 경제활동을 위한 자격시험 응시 부담 완화에 관한 4개 법령 일부개정 국토교통부령」(제1658호)</li>
-        <li>국토교통부 공고: 2026년도 제2회 건축사 자격시험 최종합격자 발표 · 교통약자 이동편의 증진법 시행규칙·보행안전법 시행규칙 일부개정령안 입법예고 · 무인비행장치 특별비행 안전기준 개정고시안 행정예고</li>
+      <div class="notice-group">
+        <div class="notice-label">관보 제21392호 (29일 발행)</div>
+        <ul class="sched-list notice-list">
+          <li>「철도 유휴부지 활용 활성화에 관한 법률」(법률 제22175호) 공포</li>
+          <li>「제5차 대도시권 광역교통시행계획」 고시(국토교통부고시 제2026-861호)</li>
+          <li>도시철도 역사 내 편의시설 설치·운영 규정 개정(제2026-824호)</li>
+          <li>신안산선 복선전철 민간투자사업 실시계획 변경(8차)(제2026-833호)</li>
+          <li>옥정~포천 광역철도 사업계획 변경 승인(경기도고시 제2026-5130호)</li>
+          <li>「청년 등 경제활동을 위한 자격시험 응시 부담 완화에 관한 4개 법령 일부개정 국토교통부령」(제1658호)</li>
+        </ul>
+      </div>
+      <div class="notice-group">
+        <div class="notice-label">국토교통부 공고</div>
+        <ul class="sched-list notice-list">
+          <li>2026년도 제2회 건축사 자격시험 최종합격자 발표</li>
+          <li>교통약자 이동편의 증진법 시행규칙·보행안전법 시행규칙 일부개정령안 입법예고</li>
+          <li>무인비행장치 특별비행 안전기준 개정고시안 행정예고</li>
+        </ul>
+      </div>
+      <ul class="sched-list notice-list">
         <li>3기 신도시 인천계양·부천대장 광역교통 개선대책 추진방안 발표 (대광위, 28일 14:00) — S-BRT 대신 대장홍대선 인천계양 연장 추진</li>
-        <li>전국 7개 지역 4개 국도사업 29일부터 순차 개통 · 2027년 자율주행 실증사업 공모방안 사전설명회 (오후, 정부세종청사)</li>
-        <li>국제선 항공편 지속가능항공유(SAF) 의무화 세부 청사진 마련 · 강원 양구·횡성·전북 전주 투자선도지구 3곳 지정 · 주택 공급·고속철도 서비스 혁신 등 국민 체감 성과 16건 특별 포상</li>
+        <li>전국 7개 지역 4개 국도사업 29일부터 순차 개통</li>
+        <li>2027년 자율주행 실증사업 공모방안 사전설명회 (오후, 정부세종청사)</li>
+        <li>국제선 항공편 지속가능항공유(SAF) 의무화 세부 청사진 마련</li>
+        <li>강원 양구·횡성·전북 전주 투자선도지구 3곳 지정</li>
+        <li>주택 공급·고속철도 서비스 혁신 등 국민 체감 성과 16건 특별 포상</li>
       </ul>
       <div class="sched-sub">▲ 인사발령</div>
       <div class="insa-group">
