@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>조간 브리프 보드</title>
+<style>
+/*
+  Three possible objects this page could be:
+  1. A wooden broadsheet newspaper rack in a morning study (unbleached newsprint #F9F8F4, charcoal ink #141413, thin editorial rules).
+  2. A brushed-steel dispatch terminal ticker board (dark slate #12161A, monospace timestamps, amber highlights).
+  3. A folded linen desk mat with clipped press photos (warm sand #ECE6DC, tape strips, index tabs).
+
+  Chosen: Broadsheet newspaper rack — matches the minimalist morning-brief print aesthetic approved for daily 05:00 editions.
+  Ground: #F9F8F4 (light) / #141413 (dark). Everything sits flat between single-pixel hairline rules with subtle muted paper washes for 보수/진보/경제.
+*/
+:root {
+  --bg: #F9F8F4;
+  --surface: #FFFFFF;
+  --ink: #141413;
+  --body: #1E1E1C;
+  --sub: #54524C;
+  --muted: #78756E;
+  --rule: #DAD6CE;
+  --rule-strong: #1F1E1C;
+  --c-cons-bg: #EEF2F6;
+  --c-cons-fg: #2B4B6B;
+  --c-prog-bg: #EDF3F0;
+  --c-prog-fg: #2B594C;
+  --c-econ-bg: #F5EFE6;
+  --c-econ-fg: #72532A;
+  --accent: #141413;
+  --accent-fg: #F9F8F4;
+  --check-done: #2B594C;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --surface: #1D1D1B;
+    --ink: #F2F0EA;
+    --body: #E6E3DC;
+    --sub: #B5B1A7;
+    --muted: #8E8A80;
+    --rule: #2D2C28;
+    --rule-strong: #D9D5CC;
+    --c-cons-bg: #1B2530;
+    --c-cons-fg: #90B4D8;
+    --c-prog-bg: #1A2823;
+    --c-prog-fg: #87BFA9;
+    --c-econ-bg: #2A2319;
+    --c-econ-fg: #D4B284;
+    --accent: #F2F0EA;
+    --accent-fg: #141413;
+    --check-done: #6DB39A;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 18px calc(32px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 720px) {
+  .wrap { padding: 28px 32px calc(48px + env(safe-area-inset-bottom)); }
+}
+
+.masthead {
+  border-bottom: 1.5px solid var(--rule-strong);
+  padding-bottom: 14px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-family: Hahmlet, serif;
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.progress-note {
+  font-size: 13px;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.tabs-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  margin: 0 -18px 18px;
+  padding: 0 18px;
+}
+
+@media (min-width: 720px) {
+  .tabs-wrap { margin: 0 -32px 24px; padding: 0 32px; }
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 13px 14px 11px;
+  min-height: 46px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 1 0 auto;
+  text-align: center;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab.active {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--ink);
+}
+.tab:active { opacity: 0.65; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.filters::-webkit-scrollbar { display: none; }
+
+.chip {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--sub);
+  border-radius: 999px;
+  padding: 0 15px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.chip.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.chip:active { transform: scale(0.97); }
+
+/* Sections & News rows */
+.sec-block { margin-bottom: 28px; }
+.sec-head {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sub);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-strong);
+  margin: 0 0 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.sec-count { font-weight: 400; color: var(--muted); font-size: 13px; }
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.news-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 82px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px 10px 10px;
+  border-bottom: 1px solid var(--rule);
+  transition: opacity 0.18s;
+}
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+}
+.go-link {
+  width: 40px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sub);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+}
+.go-link:active {
+  background: rgba(127, 127, 127, 0.14);
+  color: var(--ink);
+}
+.go-link svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.news-row:last-child { border-bottom: none; }
+.news-row.read { opacity: 0.5; }
+.news-row.read .headline { text-decoration: line-through; text-decoration-color: var(--muted); }
+
+.press {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.headline-link {
+  color: var(--body);
+  text-decoration: none;
+  display: block;
+  min-width: 0;
+  padding: 2px 0;
+}
+.headline-link:active { opacity: 0.6; }
+.headline {
+  font-family: Hahmlet, serif;
+  font-size: 16px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.read-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--muted);
+}
+.read-btn:active { transform: scale(0.9); }
+.read-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.6px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.news-row.read .read-circle {
+  background: var(--check-done);
+  border-color: var(--check-done);
+  color: #FFFFFF;
+}
+
+/* Schedule panel */
+.sched-section {
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 0;
+}
+.sched-section:last-child { border-bottom: none; }
+.sched-title {
+  font-family: Hahmlet, serif;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.sched-sub {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sub);
+  margin: 14px 0 6px;
+}
+.sched-sub:first-of-type { margin-top: 0; }
+.sched-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.sched-list li {
+  font-size: 15px;
+  color: var(--body);
+  padding-left: 14px;
+  position: relative;
+  word-break: keep-all;
+}
+.sched-list li::before {
+  content: "·";
+  position: absolute;
+  left: 2px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.insa-group {
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--body);
+}
+.insa-group strong { color: var(--ink); }
+
+/* Weather & Fortune */
+.wf-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 720px) {
+  .wf-stack { grid-template-columns: repeat(3, 1fr); align-items: start; }
+}
+.img-card {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.img-card:active { opacity: 0.85; }
+.img-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.img-cap {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--sub);
+  border-top: 1px solid var(--rule);
+  word-break: keep-all;
+}
+
+/* Graphic gallery */
+.graphic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .graphic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+.g-card {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.g-card:active { opacity: 0.85; }
+.g-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  background: var(--bg);
+}
+.g-cap {
+  padding: 9px 10px;
+  font-size: 13px;
+  line-height: 1.38;
+  color: var(--body);
+  word-break: keep-all;
+  border-top: 1px solid var(--rule);
+}
+.g-src {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.92);
+  display: none;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.lightbox.open { display: flex; }
+.lb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  color: #F4F2ED;
+  font-size: 14px;
+  gap: 12px;
+}
+.lb-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lb-close {
+  appearance: none;
+  background: rgba(255,255,255,0.16);
+  border: none;
+  color: #FFFFFF;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.lb-body {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px 20px;
+}
+.lb-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.foot {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="meta-row">
+      <span>2026. 12. 28. 월</span>
+      <span>11:54 갱신</span>
+    </div>
+    <div class="title-row">
+      <h1>조간 브리프 보드</h1>
+      <span class="progress-note" id="readProgress">읽음 0 / 14</span>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="브리프 분류">
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button" role="tab" data-tab="wf">날씨·운세</button>
+      <button class="tab" type="button" role="tab" data-tab="graphic">그래픽 (9)</button>
+      <button class="tab" type="button" role="tab" data-tab="schedule">일정</button>
+      <button class="tab" type="button" role="tab" data-tab="news">1면·사설</button>
+    </div>
+  </nav>
+
+  <!-- Tab 1: Weather & Fortune -->
+  <section class="panel active" id="panel-wf">
+    <div class="wf-stack">
+      <figure class="img-card" data-src="img/weather.jpg" data-cap="오늘의 날씨 · 2026년 12월 28일 월">
+        <img src="img/weather.jpg" alt="오늘의 날씨 28일 월">
+        <figcaption class="img-cap">오늘의 날씨 (눌러서 크게 보기)</figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/fortune1.jpg" data-cap="오늘의 운세 · 쥐~뱀 (12월 28일)">
+        <img src="img/fortune1.jpg" alt="오늘의 운세 쥐~뱀">
+        <figcaption class="img-cap">오늘의 운세 · 쥐~뱀</figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/fortune2.jpg" data-cap="오늘의 운세 · 말~돼지 (12월 28일)">
+        <img src="img/fortune2.jpg" alt="오늘의 운세 말~돼지">
+        <figcaption class="img-cap">오늘의 운세 · 말~돼지</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Tab 2: Graphic News -->
+  <section class="panel" id="panel-graphic">
+    <div class="graphic-grid">
+      <figure class="g-card" data-src="img/yna_1.jpg" data-cap="2027 한국 경제 전망 (연합뉴스)">
+        <img class="g-thumb" src="img/yna_1.jpg" alt="2027 한국 경제 전망">
+        <figcaption class="g-cap">2027 한국 경제 전망<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="g-card" data-src="img/yna_2.jpg" data-cap="SK하이닉스 HBM4E 8단 양산 (연합뉴스)">
+        <img class="g-thumb" src="img/yna_2.jpg" alt="SK하이닉스 HBM4E 8단 양산">
+        <figcaption class="g-cap">SK하이닉스 HBM4E 8단 양산<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="g-card" data-src="img/yna_3.jpg" data-cap="부동산 자산 상위 5% 기준선 추이 (연합뉴스)">
+        <img class="g-thumb" src="img/yna_3.jpg" alt="부동산 자산 상위 5% 기준선 추이">
+        <figcaption class="g-cap">부동산 자산 상위 5% 기준선 추이<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="g-card" data-src="img/yna_4.jpg" data-cap="서해선~경부선 연결선 (연합뉴스)">
+        <img class="g-thumb" src="img/yna_4.jpg" alt="서해선~경부선 연결선">
+        <figcaption class="g-cap">서해선~경부선 연결선<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="g-card" data-src="img/yna_5.jpg" data-cap="고등학생 법·정치 신뢰 조사 결과 (연합뉴스)">
+        <img class="g-thumb" src="img/yna_5.jpg" alt="고등학생 법·정치 신뢰 조사 결과">
+        <figcaption class="g-cap">고등학생 법·정치 신뢰 조사 결과<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="g-card" data-src="img/yna_6.jpg" data-cap="쿠바 인근 미국 병력 집결 현황 (연합뉴스)">
+        <img class="g-thumb" src="img/yna_6.jpg" alt="쿠바 인근 미국 병력 집결 현황">
+        <figcaption class="g-cap">쿠바 인근 미국 병력 집결 현황<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="g-card" data-src="img/news1_1.jpg" data-cap="연고대 반도체 붙고도 10명 중 6명 이탈 (뉴스1)">
+        <img class="g-thumb" src="img/news1_1.jpg" alt="연고대 반도체 붙고도 10명 중 6명 이탈">
+        <figcaption class="g-cap">연고대 반도체 붙고도 10명 중 6명 이탈<span class="g-src">뉴스1</span></figcaption>
+      </figure>
+      <figure class="g-card" data-src="img/news1_2.jpg" data-cap="울산 동구 동쪽 83㎞ 해역 규모 2.1 지진 (뉴스1)">
+        <img class="g-thumb" src="img/news1_2.jpg" alt="울산 동구 해역 규모 2.1 지진">
+        <figcaption class="g-cap">울산 동구 동쪽 83㎞ 해역 규모 2.1 지진<span class="g-src">뉴스1</span></figcaption>
+      </figure>
+      <figure class="g-card" data-src="img/news1_3.jpg" data-cap="요일별 주요 일정 12/28~1/1 (뉴스1)">
+        <img class="g-thumb" src="img/news1_3.jpg" alt="요일별 주요 일정">
+        <figcaption class="g-cap">요일별 주요 일정 (12/28~1/1)<span class="g-src">뉴스1</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Tab 3: Schedule -->
+  <section class="panel" id="panel-schedule">
+    <div class="sched-section">
+      <h2 class="sched-title">❏ 국회</h2>
+      <div class="sched-sub">▲ 국토교통위원회</div>
+      <ul class="sched-list">
+        <li>청사의 체계적 관리와 성능개선을 위한 정책토론회 (14:00, 의원회관 신관 제2세미나실, 복기왕 간사 등 공동주최)</li>
+      </ul>
+    </div>
+
+    <div class="sched-section">
+      <h2 class="sched-title">❏ 정부</h2>
+      <div class="sched-sub">▲ 주요 일정</div>
+      <ul class="sched-list">
+        <li>외교부 실국장 회의 (16:00)</li>
+        <li>국방부 정책자문위 전체회의 (10:00)</li>
+        <li>보훈부 출입기자단 정책간담회 (11:30)</li>
+      </ul>
+      <div class="sched-sub">▲ 재정경제부</div>
+      <ul class="sched-list">
+        <li>1차관 주가 누르기 방지 전문가 TF 킥오프 회의 (08:00)</li>
+        <li>하반기 청년인턴 수료식 (13:20)</li>
+        <li>2025년 기준 경제총조사 결과 잠정 발표 (12:00)</li>
+      </ul>
+      <div class="sched-sub">▲ 기획예산처</div>
+      <ul class="sched-list">
+        <li>장관 제22차 배출권 할당위원회 (14:50, 무역보험공사)</li>
+        <li>지역활성화 투자 펀드 제13호 선정 (10:00)</li>
+      </ul>
+    </div>
+
+    <div class="sched-section">
+      <h2 class="sched-title">❏ 국토교통부</h2>
+      <div class="sched-sub">▲ 조간·주요 보도자료</div>
+      <ul class="sched-list">
+        <li>서울~홍성 40분대… 서해안 고속철도 시대 열린다 (철도건설과)</li>
+        <li>경의중앙선, 출퇴근길 기다림 줄이고 이용은 더 편리하게 (철도운영과)</li>
+        <li>전국 7개 지역 4개 국도사업, 29일부터 순차 개통</li>
+        <li>제3차 특별성과포상 ‘주택 공급·고속철도 서비스 혁신’ 등 16건 선정 (11:00)</li>
+        <li>[추가] 국제선 항공편 지속가능항공유(SAF) 의무화 세부 청사진 마련 (2030년 혼합비율 3% 확정)</li>
+        <li>[추가] 강원 양구·횡성, 전북 전주 투자선도지구 3곳 지정</li>
+        <li>[추가] 청년의 목소리, 국토교통 정책을 바꾸다</li>
+        <li>[추가] 여객자동차 운수사업법 시행규칙 일부개정령안 입법예고 (12/28~2/10)</li>
+      </ul>
+      <div class="sched-sub">▲ 인사발령</div>
+      <div class="insa-group">
+        <strong>◇ 과장급 전보 (28일자)</strong><br>
+        국토교통인재개발원장 안병룡<br><br>
+        <strong>◇ 정년퇴직 (31일자 · 원주지방국토관리청)</strong><br>
+        원주지방국토관리청 행정주사 황희욱 / 홍천국토관리사무소 시설안전관리과 토목운영주사 김민호 / 홍천국토관리사무소 도로안전운영과 공업주사보 승봉배<br><br>
+        <strong>◇ 정년퇴직 (31일자 · 대전지방국토관리청)</strong><br>
+        논산국토관리사무소 도로안전운영과 운전주사보 최기범 / 예산국토관리사무소 도로안전운영과 기계운영주사보 이명선
+      </div>
+    </div>
+
+    <div class="sched-section">
+      <h2 class="sched-title">❏ 코레일 (한국철도공사)</h2>
+      <ul class="sched-list">
+        <li>부산범천철도차량정비단 부지 개발 사업설명회 (14:00, 코레일 서울본부 1층 대강당)</li>
+        <li>대설주의보 관련 수도권전철 13회 추가 운행 안내 (12/27 등록)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Tab 4: Front page & Editorials -->
+  <section class="panel" id="panel-news">
+    <div class="sec-block">
+      <h2 class="sec-head">1면 탑기사 <span class="sec-count" id="countTop">7건</span></h2>
+      <div class="news-list" id="listTop">
+        <div class="news-row" data-key="read:20261228:top:0">
+          <span class="press">조선</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/023/0004017840"><span class="headline">한은·예보 등 6곳 노조, 지방 이전 공동대응</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004017840" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:top:1">
+          <span class="press">중앙</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/025/0003575492"><span class="headline">북 해커, 얼굴까지 도둑질…수천억 훔쳤다</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/025/0003575492" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:top:2">
+          <span class="press">동아</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/020/0003772806"><span class="headline">기부를 낳은 기부, 서로 ‘난로’가 되다</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003772806" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:top:3">
+          <span class="press">한겨레</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/028/0002838674"><span class="headline">“1시간 만에 도로 뒤덮을 눈”…밤새 오더니 오늘 아침까지 쏟아진다</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/028/0002838674" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:top:4">
+          <span class="press">경향</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/032/0003491548"><span class="headline">청년이 불러낸 ‘86세대 한계론’</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/032/0003491548" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:top:5">
+          <span class="press">매경</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/009/0005783308"><span class="headline">[2027 신년기획] 밸류업·稅혜택이 日증시 7배 키웠다</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005783308" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:top:6">
+          <span class="press">한경</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/015/0005370161"><span class="headline">그날 이후, 우리는 강해졌지만…위기는 다른 얼굴로 온다</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005370161" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-block">
+      <h2 class="sec-head">사설 <span class="sec-count" id="countEd">7건</span></h2>
+      <div class="news-list" id="listEd">
+        <div class="news-row" data-key="read:20261228:ed:0">
+          <span class="press">조선</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/023/0004017778"><span class="headline">영하 20도 광장의 외침, 귀 닫은 대통령의 공허한 딴청</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004017778" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:ed:1">
+          <span class="press">중앙</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/025/0003575500"><span class="headline">대통령에겐 강제할 권한보다 타협의 리더십이 필요하다</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/025/0003575500" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:ed:2">
+          <span class="press">동아</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/020/0003772715"><span class="headline">李 “권한은 의사 반해 강제할 수 있는 힘”… 설득부터 하고 할 말</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003772715" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:ed:3">
+          <span class="press">한겨레</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/028/0002838716"><span class="headline">한은 새해도 ‘금리인상’ 시사, 취약계층 고통 살피길</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/028/0002838716" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:ed:4">
+          <span class="press">경향</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/032/0003491475"><span class="headline">여야, 조희대 탄핵과 무관한 일몰법안에 입법 책임 다하라</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/032/0003491475" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:ed:5">
+          <span class="press">매경</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/009/0005783244"><span class="headline">“물가 상당기간 2% 웃돌 것”이라는 한은의 경고</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005783244" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+        <div class="news-row" data-key="read:20261228:ed:6">
+          <span class="press">한경</span>
+          <a class="headline-link" href="https://n.news.naver.com/article/015/0005370237"><span class="headline">자영업자 빚 1100조…선별지원과 구조조정 서둘러야</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005370237" aria-label="기사 읽기" title="기사 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a><button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>네이버 뉴스보기 · 매일경제 · 연합뉴스 · 뉴스1</span>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="lb-top">
+    <span class="lb-title" id="lbTitle"></span>
+    <button class="lb-close" id="lbClose" type="button" aria-label="닫기">×</button>
+  </div>
+  <div class="lb-body" id="lbBody">
+    <img id="lbImg" src="" alt="">
+  </div>
+</div>
+
+<script>
+(function() {
+  // Tabs (device-local sessionStorage)
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.panel');
+  function switchTab(name) {
+    tabs.forEach(function(t) { t.classList.toggle('active', t.dataset.tab === name); });
+    panels.forEach(function(p) { p.classList.toggle('active', p.id === 'panel-' + name); });
+    try { sessionStorage.setItem('activeTab', name); } catch (e) {}
+  }
+  tabs.forEach(function(t) {
+    t.addEventListener('click', function() { switchTab(t.dataset.tab); });
+  });
+  try {
+    var savedTab = sessionStorage.getItem('activeTab');
+    if (savedTab && document.getElementById('panel-' + savedTab)) switchTab(savedTab);
+  } catch (e) {}
+
+  var rows = document.querySelectorAll('.news-row');
+
+  // Read state (persisted per key in localStorage)
+  var progressEl = document.getElementById('readProgress');
+  function refreshProgress() {
+    var done = 0;
+    rows.forEach(function(r) {
+      var isRead = false;
+      try { isRead = localStorage.getItem(r.dataset.key) === '1'; } catch (e) {}
+      r.classList.toggle('read', isRead);
+      var circle = r.querySelector('.read-circle');
+      circle.textContent = isRead ? '✓' : '';
+      if (isRead) done++;
+    });
+    progressEl.textContent = '읽음 ' + done + ' / ' + rows.length;
+  }
+  rows.forEach(function(r) {
+    var btn = r.querySelector('.read-btn');
+    btn.addEventListener('click', function() {
+      var next = !r.classList.contains('read');
+      try {
+        if (next) localStorage.setItem(r.dataset.key, '1');
+        else localStorage.removeItem(r.dataset.key);
+      } catch (e) {}
+      refreshProgress();
+    });
+  });
+  refreshProgress();
+
+  // Lightbox for weather / fortune / graphics
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbTitle = document.getElementById('lbTitle');
+  var lbClose = document.getElementById('lbClose');
+  function openLb(src, cap) {
+    lbImg.src = src;
+    lbTitle.textContent = cap || '';
+    lb.classList.add('open');
+  }
+  function closeLb() {
+    lb.classList.remove('open');
+    lbImg.src = '';
+  }
+  document.querySelectorAll('.img-card, .g-card').forEach(function(el) {
+    el.addEventListener('click', function() { openLb(el.dataset.src, el.dataset.cap); });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e) {
+    if (e.target === lb || e.target.id === 'lbBody') closeLb();
+  });
+})();
+</script>
+</body>
+</html>
