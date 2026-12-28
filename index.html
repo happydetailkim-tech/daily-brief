@@ -507,81 +507,6 @@ h1 {
   gap: 12px;
   flex-wrap: wrap;
 }
-
-/* 국토위 tab */
-.nat-basis { font-size: 12px; color: var(--muted); margin: 0 0 14px; line-height: 1.6; word-break: keep-all; }
-.nat-basis a, .nat-inline-link { color: var(--sub); text-decoration: underline; text-underline-offset: 2px; }
-.nat-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 14px 12px; margin-bottom: 14px; }
-.nat-box-title { font-family: Hahmlet, serif; font-size: 18px; font-weight: 700; margin: 0 0 10px; color: var(--ink); }
-.nat-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--body); margin: 0 0 8px; }
-.nat-stats strong { color: var(--ink); }
-.nat-legend { display: flex; flex-wrap: wrap; gap: 5px 6px; margin: 0 0 10px; }
-.nat-pbadge { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.4; padding: 2px 8px; border-radius: 4px; color: #FFFFFF; background: #5F6368; white-space: nowrap; }
-.nat-pbadge strong { color: #FFFFFF; font-weight: 800; }
-.nat-pbadge.p-dp { background: #003B95; }
-.nat-pbadge.p-pp { background: #E61E2B; }
-.nat-pbadge.p-rkp { background: #004098; }
-.nat-pbadge.p-jb { background: #D50000; }
-.nat-pbadge.p-ind { background: #5F6368; }
-.nat-line { font-size: 14px; color: var(--body); margin: 4px 0; line-height: 1.55; word-break: keep-all; }
-.nat-line .nat-k { color: var(--sub); font-weight: 700; margin-right: 6px; }
-.nat-sched { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-.nat-sched li { font-size: 14px; line-height: 1.55; color: var(--body); padding-left: 14px; position: relative; word-break: keep-all; }
-.nat-sched li::before { content: "·"; position: absolute; left: 2px; color: var(--muted); font-weight: 700; }
-.nat-date { font-weight: 700; color: var(--ink); margin-right: 6px; white-space: nowrap; }
-.nat-pending { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--sub); line-height: 1.55; word-break: keep-all; }
-.nat-sub { font-size: 13px; font-weight: 700; color: var(--sub); margin: 14px 0 2px; }
-.nat-press { list-style: none; margin: 0; padding: 0; }
-.nat-press li { border-bottom: 1px solid var(--rule); }
-.nat-press li:last-child { border-bottom: none; }
-.nat-art { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 44px; padding: 8px 2px; color: var(--body); text-decoration: none; }
-.nat-art:active { background: rgba(127, 127, 127, 0.12); }
-.nat-title { font-family: Hahmlet, serif; font-size: 15px; line-height: 1.45; word-break: keep-all; }
-.nat-src { font-size: 12px; color: var(--muted); }
-.nat-tools { margin: 18px 0 0; }
-.nat-search { display: block; width: 100%; min-height: 44px; padding: 0 12px; font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; appearance: none; }
-.nat-search::placeholder { color: var(--muted); }
-.nat-search:focus { outline: 2px solid var(--rule-strong); outline-offset: -1px; }
-.nat-tools .filters { margin: 10px 0 0; }
-.nat-tools .chip { min-height: 44px; }
-.nat-count { font-size: 13px; color: var(--muted); margin: 10px 0 2px; }
-.nat-list { margin-top: 4px; }
-.nat-card { padding: 16px 0 14px; border-bottom: 1px solid var(--rule); border-top: 1px solid var(--rule-strong); }
-.nat-card + .nat-card { border-top: none; }
-.nat-card[hidden] { display: none; }
-.nat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.nat-name { font-family: Hahmlet, serif; font-size: 21px; font-weight: 700; margin: 0; color: var(--ink); line-height: 1.25; }
-.nat-role { font-size: 12px; font-weight: 700; color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
-.nat-party { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.4; padding: 2px 8px; border-radius: 4px; color: #FFFFFF; background: #5F6368; white-space: nowrap; }
-.nat-party.p-dp { background: #003B95; }
-.nat-party.p-pp { background: #E61E2B; }
-.nat-party.p-rkp { background: #004098; }
-.nat-party.p-jb { background: #D50000; }
-.nat-party.p-ind { background: #5F6368; }
-.nat-meta { font-size: 13px; color: var(--muted); margin: 4px 0 4px; word-break: keep-all; }
-.nat-conc { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin: 0 0 8px; font-size: 12px; }
-.nat-conc-k { color: var(--muted); font-weight: 700; margin-right: 2px; }
-.nat-tag { display: inline-block; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; font-size: 12px; line-height: 1.4; color: var(--sub); background: transparent; white-space: nowrap; }
-.nat-conc-sep { color: var(--muted); }
-.nat-col { font-size: 12px; font-weight: 700; color: var(--sub); margin: 10px 0 0; }
-.nat-news { list-style: none; margin: 0; padding: 0; }
-.nat-news li { border-bottom: 1px solid var(--rule); }
-.nat-news li:last-child { border-bottom: none; }
-.nat-act { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--body); word-break: keep-all; }
-.nat-act .nat-k { color: var(--sub); font-weight: 700; margin-right: 6px; }
-.nat-empty { padding: 24px 0; text-align: center; font-size: 14px; color: var(--muted); }
-.nat-foot { margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.6; word-break: keep-all; }
-
-/* 국토위 전일자 주요 기사 목록 */
-.nat-arts { list-style: none; margin: 0; padding: 0; }
-.nat-arts > li { padding: 12px 0 2px; border-bottom: 1px solid var(--rule); }
-.nat-arts > li:first-child { border-top: 1px solid var(--rule-strong); }
-.nat-arts > li:last-child { border-bottom: none; }
-.nat-arts .nat-head { margin-bottom: 0; row-gap: 4px; }
-.nat-mem { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
-.nat-arts .nat-name { font-size: 17px; line-height: 1.2; }
-.nat-arts .nat-art { padding: 2px 2px 8px; }
-.nat-arts .nat-src { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -603,7 +528,6 @@ h1 {
       <button class="tab" type="button" role="tab" data-tab="graphic">그래픽 (9)</button>
       <button class="tab" type="button" role="tab" data-tab="schedule">일정</button>
       <button class="tab" type="button" role="tab" data-tab="news">1면·사설</button>
-      <button class="tab" type="button" role="tab" data-tab="national">국토위</button>
     </div>
   </nav>
 
@@ -816,115 +740,6 @@ h1 {
     </div>
   </section>
 
-      <!-- Tab 5: 국토위 (국회 국토교통위원회 30명) -->
-  <section class="panel" id="panel-national">
-    <p class="nat-basis">기준일 2026. 12. 27.(일) 전일자 · 출처: <a href="https://ltc.na.go.kr/">국회 국토교통위원회</a> · <a href="https://ltc.na.go.kr/cmmit/mem/cmmitMemList/list.do?menuNo=2000013">위원명단</a> · <a href="https://n.news.naver.com/">네이버 뉴스</a></p>
-    <div class="nat-box">
-      <h2 class="nat-box-title">국토교통위원회 전일자(12.27·일) 주요 기사</h2>
-      <p class="nat-stats"><span>전일자(12.27·일) 주요 기사 기준</span><span>주요 기사 <strong>24</strong>건</span><span>보도 위원 <strong>12</strong>명</span><span>국토위 <strong>30</strong>명</span></p>
-      <p class="nat-line"><span class="nat-k">선별 기준</span>네이버 뉴스(n.news.naver.com)에서 확인된 2026. 12. 27.(일) 00:00~23:59 발행 기사 중 국토위원이 법안·자료 공개·입장 표명 등으로 직접 관련된 주요 보도 · 최신순</p>
-    </div>
-    <ol class="nat-arts" id="natList">
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">황희</span><span class="nat-party p-dp">더불어민주당</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/056/0012320963"><span class="nat-title">강원 음주운전 적발 감소 추세</span><span class="nat-src">KBS · 12.27 21:56</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">황희</span><span class="nat-party p-dp">더불어민주당</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/021/0002842783"><span class="nat-title">179명 숨진 무안공항, 소방인력 2년째 ‘35명 그대로’… 충원 계획도 없다</span><span class="nat-src">문화일보 · 12.27 19:59</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">윤종군</span><span class="nat-party p-dp">더불어민주당</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/014/0005625043"><span class="nat-title">부동산 직거래 인기라던데…동·층수 안 밝히면 &#x27;벌금 500만원&#x27;</span><span class="nat-src">파이낸셜뉴스 · 12.27 18:40</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">김남근</span><span class="nat-party p-dp">더불어민주당</span><span class="nat-tag" title="겸임: 성평등가족위원회">겸임 성평등가족위</span><span class="nat-tag" title="겸임: 예산결산특별위원회">겸임 예결위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/014/0005625024"><span class="nat-title">[단독] 2기 신도시 교통난 장기화… 사업비 6조 미집행 [헛도는 신도시 교통]</span><span class="nat-src">파이낸셜뉴스 · 12.27 18:24</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">김남근</span><span class="nat-party p-dp">더불어민주당</span><span class="nat-tag" title="겸임: 성평등가족위원회">겸임 성평등가족위</span><span class="nat-tag" title="겸임: 예산결산특별위원회">겸임 예결위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/014/0005625019"><span class="nat-title">교통분담금 1900만원 냈는데… KTX역 가기도 힘든 평택고덕 [헛도는 신도시 교통]</span><span class="nat-src">파이낸셜뉴스 · 12.27 18:21</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">김미애</span><span class="nat-party p-pp">국민의힘</span><span class="nat-role">원내정책수석부대표</span><span class="nat-tag" title="겸임: 국회운영위원회">겸임 운영위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/055/0001413432"><span class="nat-title">민주 &quot;명분 없는 보이콧 중단&quot;…국힘 &quot;탄핵 취소안 상정하면 필버 철회&quot;</span><span class="nat-src">SBS · 12.27 18:14</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">정일영</span><span class="nat-party p-dp">더불어민주당</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/082/0001413632"><span class="nat-title">대한항공 정시운항률 대형 항공사 32곳 중 16위</span><span class="nat-src">부산일보 · 12.27 18:11</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">김은혜</span><span class="nat-party p-pp">국민의힘</span><span class="nat-role">경기도당위원장</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/666/0000138360"><span class="nat-title">송석준 국회의원과 국힘 이천시 당협, 대법원장 탄핵 반대 투쟁</span><span class="nat-src">경기일보 · 12.27 18:04</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">김남근</span><span class="nat-party p-dp">더불어민주당</span><span class="nat-tag" title="겸임: 성평등가족위원회">겸임 성평등가족위</span><span class="nat-tag" title="겸임: 예산결산특별위원회">겸임 예결위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/011/0004696901"><span class="nat-title">與 믿고 공공재개발 선택했는데…수도권 6.3만 가구 공급차질 우려</span><span class="nat-src">서울경제 · 12.27 17:34</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">박홍근</span><span class="nat-party p-dp">더불어민주당</span><span class="nat-role">기획예산처 장관</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/009/0005783314"><span class="nat-title">“300만원 벌면 82만원이 사회보험료”…20년뒤 한국서 벌어질 일</span><span class="nat-src">매일경제 · 12.27 17:24</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">부승찬</span><span class="nat-party p-dp">더불어민주당</span><span class="nat-tag" title="겸임: 순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회">겸임 순직해병 국조특위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/666/0000138344"><span class="nat-title">정쟁 속에서도 민생은 챙겼다…경기지역 여야 의원들 특교세 확보 성과</span><span class="nat-src">경기일보 · 12.27 17:04</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">김미애</span><span class="nat-party p-pp">국민의힘</span><span class="nat-role">원내정책수석부대표</span><span class="nat-tag" title="겸임: 국회운영위원회">겸임 운영위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/025/0003575416"><span class="nat-title">청년 고용 중단?…“탄핵철회”vs“필버철회” 여야 ‘일몰법 인질극’</span><span class="nat-src">중앙일보 · 12.27 16:57</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">김은혜</span><span class="nat-party p-pp">국민의힘</span><span class="nat-role">경기도당위원장</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/003/0014408430"><span class="nat-title">국힘, &#x27;曺 탄핵 규탄&#x27; 교복행진에 &quot;李대통령, 비겁한 침묵&quot;</span><span class="nat-src">뉴시스 · 12.27 16:52</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">허영</span><span class="nat-party p-dp">더불어민주당</span><span class="nat-tag" title="겸임: 예산결산특별위원회">겸임 예결위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/087/0001240704"><span class="nat-title">“공공기관 이전 배치, 원주 쏠림 아쉽고 송구”…허영 “춘천만의 발전 전략으로 도약”</span><span class="nat-src">강원일보 · 12.27 15:54</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">김미애</span><span class="nat-party p-pp">국민의힘</span><span class="nat-role">원내정책수석부대표</span><span class="nat-tag" title="겸임: 국회운영위원회">겸임 운영위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/119/0003170962"><span class="nat-title">與 &quot;피해는 국민&quot; 野 &quot;민생보다 탄핵 급급&quot;…일몰법안 책임 두고 삿대질</span><span class="nat-src">데일리안 · 12.27 15:24</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">허영</span><span class="nat-party p-dp">더불어민주당</span><span class="nat-tag" title="겸임: 예산결산특별위원회">겸임 예결위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/087/0001240695"><span class="nat-title">허영, 의료취약지 지정기준 개선·지역 의료 지원 강화 위한 ‘의료취약지 5법’ 대표발의</span><span class="nat-src">강원일보 · 12.27 14:52</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">김미애</span><span class="nat-party p-pp">국민의힘</span><span class="nat-role">원내정책수석부대표</span><span class="nat-tag" title="겸임: 국회운영위원회">겸임 운영위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/018/0006431238"><span class="nat-title">정점식 &quot;민생 미룬 건 민주당…曺 탄핵 취소안 상정 땐 필버 철회&quot;</span><span class="nat-src">이데일리 · 12.27 14:37</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">유상범</span><span class="nat-party p-pp">국민의힘</span><span class="nat-tag" title="겸임: 순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회">겸임 순직해병 국조특위</span><span class="nat-tag" title="겸임: 예산결산특별위원회 간사">겸임 예결위 간사</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/087/0001240691"><span class="nat-title">영화 ‘왕사남’ 흥행 잇는다…유상범 “영월중앙시장, 문화관광형 시장 선정”</span><span class="nat-src">강원일보 · 12.27 14:34</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">김미애</span><span class="nat-party p-pp">국민의힘</span><span class="nat-role">원내정책수석부대표</span><span class="nat-tag" title="겸임: 국회운영위원회">겸임 운영위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/421/0009366398"><span class="nat-title">여 &quot;국힘, 민생 볼모로 흥정&quot; 야 &quot;탄핵취소안 올리면 필버 철회&quot;</span><span class="nat-src">뉴스1 · 12.27 14:17</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">염태영</span><span class="nat-party p-dp">더불어민주당</span></span><span class="nat-mem"><span class="nat-name">엄태영</span><span class="nat-party p-pp">국민의힘</span><span class="nat-tag" title="겸임: 예산결산특별위원회">겸임 예결위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/081/0003712533"><span class="nat-title">다섯살 집주인이 전세금 못 돌려줘…부모도 책임 묻는 법 나왔다 [주목, 이 주의 법안]</span><span class="nat-src">서울신문 · 12.27 14:03</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">허영</span><span class="nat-party p-dp">더불어민주당</span><span class="nat-tag" title="겸임: 예산결산특별위원회">겸임 예결위</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/654/0000219153"><span class="nat-title">허영 의원, &#x27;의료취약지 5법&#x27; 대표발의...통계 가려진 의료 사각지대 해소 나선다</span><span class="nat-src">강원도민일보 · 12.27 13:42</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">염태영</span><span class="nat-party p-dp">더불어민주당</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/422/0000940121"><span class="nat-title">[프리즘] 여야 자성 남긴 2026년…흔들린 민심 성적표</span><span class="nat-src">연합뉴스TV · 12.27 12:37</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">황희</span><span class="nat-party p-dp">더불어민주당</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/009/0005783142"><span class="nat-title">‘12·29 여객기 참사’ 2주기인데…인력난 여전, 충원 계획조차 없어</span><span class="nat-src">매일경제 · 12.27 11:27</span></a>
-      </li>
-      <li>
-        <div class="nat-head"><span class="nat-mem"><span class="nat-name">황희</span><span class="nat-party p-dp">더불어민주당</span></span></div>
-        <a class="nat-art" href="https://n.news.naver.com/article/001/0016521375"><span class="nat-title">&#x27;여객기참사 2년&#x27; 안전불감증 그대로?…소방인력 부족, 충원 0명</span><span class="nat-src">연합뉴스 · 12.27 08:00</span></a>
-      </li>
-    </ol>
-    <p class="nat-foot">12.27 주요 기사 없음 (18명): 유의동 · 복기왕 · 정동만 · 강득구 · 모경종 · 문정복 · 안태준 · 이용선 · 장종태 · 조인철 · 강대식 · 김정재 · 김종양 · 신성범 · 정희용 · 황운하 · 윤종오 · 장경태</p>
-  </section>
-
   <footer class="foot">
     <span>네이버 뉴스보기 · 매일경제 · 연합뉴스 · 뉴스1</span>
   </footer>
@@ -1009,38 +824,6 @@ h1 {
     if (e.target === lb || e.target.id === 'lbBody') closeLb();
   });
 
-  // 국토위: 검색·필터 (클라이언트 사이드)
-  var natCards = document.querySelectorAll('.nat-card');
-  var natSearch = document.getElementById('natSearch');
-  var natChips = document.querySelectorAll('.nat-chip');
-  var natCount = document.getElementById('natCount');
-  var natEmpty = document.getElementById('natEmpty');
-  var natFilter = 'all';
-  function applyNat() {
-    var q = natSearch ? natSearch.value.trim().toLowerCase() : '';
-    var shown = 0;
-    natCards.forEach(function(c) {
-      var okFilter = natFilter === 'all'
-        || (natFilter === 'lead' && c.dataset.lead === '1')
-        || (natFilter === 'conc' && c.dataset.conc === '1')
-        || (natFilter === 'news' && c.dataset.news === '1');
-      var okQuery = !q || (c.dataset.search || '').indexOf(q) !== -1;
-      var show = okFilter && okQuery;
-      c.hidden = !show;
-      if (show) shown++;
-    });
-    if (natCount) natCount.textContent = shown + '명 표시 (전체 ' + natCards.length + '명)';
-    if (natEmpty) natEmpty.hidden = shown !== 0;
-  }
-  natChips.forEach(function(ch) {
-    ch.addEventListener('click', function() {
-      natFilter = ch.dataset.filter;
-      natChips.forEach(function(x) { x.classList.toggle('active', x === ch); });
-      applyNat();
-    });
-  });
-  if (natSearch) natSearch.addEventListener('input', applyNat);
-  applyNat();
 })();
 </script>
 </body>
