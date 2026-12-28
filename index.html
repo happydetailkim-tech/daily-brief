@@ -443,43 +443,8 @@ h1 {
   word-break: keep-all;
 }
 
-/* Graphic gallery */
-.graphic-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-@media (min-width: 720px) {
-  .graphic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-}
-.g-card {
-  margin: 0;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  overflow: hidden;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-}
-.g-card:active { opacity: 0.85; }
-.g-thumb {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  background: var(--bg);
-}
-.g-cap {
-  padding: 9px 10px;
-  font-size: 13px;
-  line-height: 1.38;
-  color: var(--body);
-  word-break: keep-all;
-  border-top: 1px solid var(--rule);
-}
-.g-src {
+/* Graphic news (same stack as weather & fortune) */
+.img-cap .g-src {
   display: block;
   font-size: 12px;
   color: var(--muted);
@@ -567,8 +532,8 @@ h1 {
   <nav class="tabs-wrap" aria-label="브리프 분류">
     <div class="tabs" role="tablist">
       <button class="tab active" type="button" role="tab" data-tab="wf">날씨·운세</button>
-      <button class="tab" type="button" role="tab" data-tab="graphic">그래픽 (9)</button>
-      <button class="tab" type="button" role="tab" data-tab="schedule">일정</button>
+      <button class="tab" type="button" role="tab" data-tab="graphic">그래픽 뉴스</button>
+      <button class="tab" type="button" role="tab" data-tab="schedule">주요 일정</button>
       <button class="tab" type="button" role="tab" data-tab="news">1면·사설</button>
     </div>
   </nav>
@@ -593,42 +558,42 @@ h1 {
 
   <!-- Tab 2: Graphic News -->
   <section class="panel" id="panel-graphic">
-    <div class="graphic-grid">
-      <figure class="g-card" data-src="img/yna_1.jpg" data-cap="2027 한국 경제 전망 (연합뉴스)">
-        <img class="g-thumb" src="img/yna_1.jpg" alt="2027 한국 경제 전망">
-        <figcaption class="g-cap">2027 한국 경제 전망<span class="g-src">연합뉴스</span></figcaption>
+    <div class="wf-stack">
+      <figure class="img-card" data-src="img/yna_1.jpg" data-cap="2027 한국 경제 전망 (연합뉴스)">
+        <img src="img/yna_1.jpg" alt="2027 한국 경제 전망">
+        <figcaption class="img-cap">2027 한국 경제 전망<span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="g-card" data-src="img/yna_2.jpg" data-cap="SK하이닉스 HBM4E 8단 양산 (연합뉴스)">
-        <img class="g-thumb" src="img/yna_2.jpg" alt="SK하이닉스 HBM4E 8단 양산">
-        <figcaption class="g-cap">SK하이닉스 HBM4E 8단 양산<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/yna_2.jpg" data-cap="SK하이닉스 HBM4E 8단 양산 (연합뉴스)">
+        <img src="img/yna_2.jpg" alt="SK하이닉스 HBM4E 8단 양산">
+        <figcaption class="img-cap">SK하이닉스 HBM4E 8단 양산<span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="g-card" data-src="img/yna_3.jpg" data-cap="부동산 자산 상위 5% 기준선 추이 (연합뉴스)">
-        <img class="g-thumb" src="img/yna_3.jpg" alt="부동산 자산 상위 5% 기준선 추이">
-        <figcaption class="g-cap">부동산 자산 상위 5% 기준선 추이<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/yna_3.jpg" data-cap="부동산 자산 상위 5% 기준선 추이 (연합뉴스)">
+        <img src="img/yna_3.jpg" alt="부동산 자산 상위 5% 기준선 추이">
+        <figcaption class="img-cap">부동산 자산 상위 5% 기준선 추이<span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="g-card" data-src="img/yna_4.jpg" data-cap="서해선~경부선 연결선 (연합뉴스)">
-        <img class="g-thumb" src="img/yna_4.jpg" alt="서해선~경부선 연결선">
-        <figcaption class="g-cap">서해선~경부선 연결선<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/yna_4.jpg" data-cap="서해선~경부선 연결선 (연합뉴스)">
+        <img src="img/yna_4.jpg" alt="서해선~경부선 연결선">
+        <figcaption class="img-cap">서해선~경부선 연결선<span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="g-card" data-src="img/yna_5.jpg" data-cap="고등학생 법·정치 신뢰 조사 결과 (연합뉴스)">
-        <img class="g-thumb" src="img/yna_5.jpg" alt="고등학생 법·정치 신뢰 조사 결과">
-        <figcaption class="g-cap">고등학생 법·정치 신뢰 조사 결과<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/yna_5.jpg" data-cap="고등학생 법·정치 신뢰 조사 결과 (연합뉴스)">
+        <img src="img/yna_5.jpg" alt="고등학생 법·정치 신뢰 조사 결과">
+        <figcaption class="img-cap">고등학생 법·정치 신뢰 조사 결과<span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="g-card" data-src="img/yna_6.jpg" data-cap="쿠바 인근 미국 병력 집결 현황 (연합뉴스)">
-        <img class="g-thumb" src="img/yna_6.jpg" alt="쿠바 인근 미국 병력 집결 현황">
-        <figcaption class="g-cap">쿠바 인근 미국 병력 집결 현황<span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card" data-src="img/yna_6.jpg" data-cap="쿠바 인근 미국 병력 집결 현황 (연합뉴스)">
+        <img src="img/yna_6.jpg" alt="쿠바 인근 미국 병력 집결 현황">
+        <figcaption class="img-cap">쿠바 인근 미국 병력 집결 현황<span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="g-card" data-src="img/news1_1.jpg" data-cap="연고대 반도체 붙고도 10명 중 6명 이탈 (뉴스1)">
-        <img class="g-thumb" src="img/news1_1.jpg" alt="연고대 반도체 붙고도 10명 중 6명 이탈">
-        <figcaption class="g-cap">연고대 반도체 붙고도 10명 중 6명 이탈<span class="g-src">뉴스1</span></figcaption>
+      <figure class="img-card" data-src="img/news1_1.jpg" data-cap="연고대 반도체 붙고도 10명 중 6명 이탈 (뉴스1)">
+        <img src="img/news1_1.jpg" alt="연고대 반도체 붙고도 10명 중 6명 이탈">
+        <figcaption class="img-cap">연고대 반도체 붙고도 10명 중 6명 이탈<span class="g-src">뉴스1</span></figcaption>
       </figure>
-      <figure class="g-card" data-src="img/news1_2.jpg" data-cap="울산 동구 동쪽 83㎞ 해역 규모 2.1 지진 (뉴스1)">
-        <img class="g-thumb" src="img/news1_2.jpg" alt="울산 동구 해역 규모 2.1 지진">
-        <figcaption class="g-cap">울산 동구 동쪽 83㎞ 해역 규모 2.1 지진<span class="g-src">뉴스1</span></figcaption>
+      <figure class="img-card" data-src="img/news1_2.jpg" data-cap="울산 동구 동쪽 83㎞ 해역 규모 2.1 지진 (뉴스1)">
+        <img src="img/news1_2.jpg" alt="울산 동구 해역 규모 2.1 지진">
+        <figcaption class="img-cap">울산 동구 동쪽 83㎞ 해역 규모 2.1 지진<span class="g-src">뉴스1</span></figcaption>
       </figure>
-      <figure class="g-card" data-src="img/news1_3.jpg" data-cap="요일별 주요 일정 12/28~1/1 (뉴스1)">
-        <img class="g-thumb" src="img/news1_3.jpg" alt="요일별 주요 일정">
-        <figcaption class="g-cap">요일별 주요 일정 (12/28~1/1)<span class="g-src">뉴스1</span></figcaption>
+      <figure class="img-card" data-src="img/news1_3.jpg" data-cap="요일별 주요 일정 12/28~1/1 (뉴스1)">
+        <img src="img/news1_3.jpg" alt="요일별 주요 일정">
+        <figcaption class="img-cap">요일별 주요 일정 (12/28~1/1)<span class="g-src">뉴스1</span></figcaption>
       </figure>
     </div>
   </section>
@@ -872,7 +837,7 @@ h1 {
     lb.classList.remove('open');
     lbImg.src = '';
   }
-  document.querySelectorAll('.img-card, .g-card').forEach(function(el) {
+  document.querySelectorAll('.img-card').forEach(function(el) {
     el.addEventListener('click', function() { openLb(el.dataset.src, el.dataset.cap); });
   });
   lbClose.addEventListener('click', closeLb);
