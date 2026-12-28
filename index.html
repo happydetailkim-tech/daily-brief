@@ -515,6 +515,14 @@ h1 {
 .nat-box-title { font-family: Hahmlet, serif; font-size: 18px; font-weight: 700; margin: 0 0 10px; color: var(--ink); }
 .nat-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--body); margin: 0 0 8px; }
 .nat-stats strong { color: var(--ink); }
+.nat-legend { display: flex; flex-wrap: wrap; gap: 5px 6px; margin: 0 0 10px; }
+.nat-pbadge { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.4; padding: 2px 8px; border-radius: 4px; color: #FFFFFF; background: #5F6368; white-space: nowrap; }
+.nat-pbadge strong { color: #FFFFFF; font-weight: 800; }
+.nat-pbadge.p-dp { background: #003B95; }
+.nat-pbadge.p-pp { background: #E61E2B; }
+.nat-pbadge.p-rkp { background: #004098; }
+.nat-pbadge.p-jb { background: #D50000; }
+.nat-pbadge.p-ind { background: #5F6368; }
 .nat-line { font-size: 14px; color: var(--body); margin: 4px 0; line-height: 1.55; word-break: keep-all; }
 .nat-line .nat-k { color: var(--sub); font-weight: 700; margin-right: 6px; }
 .nat-sched { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
@@ -541,11 +549,20 @@ h1 {
 .nat-card { padding: 16px 0 14px; border-bottom: 1px solid var(--rule); border-top: 1px solid var(--rule-strong); }
 .nat-card + .nat-card { border-top: none; }
 .nat-card[hidden] { display: none; }
-.nat-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.nat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .nat-name { font-family: Hahmlet, serif; font-size: 21px; font-weight: 700; margin: 0; color: var(--ink); line-height: 1.25; }
 .nat-role { font-size: 12px; font-weight: 700; color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
-.nat-party { font-size: 13px; color: var(--sub); }
-.nat-meta { font-size: 13px; color: var(--muted); margin: 4px 0 10px; word-break: keep-all; }
+.nat-party { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.4; padding: 2px 8px; border-radius: 4px; color: #FFFFFF; background: #5F6368; white-space: nowrap; }
+.nat-party.p-dp { background: #003B95; }
+.nat-party.p-pp { background: #E61E2B; }
+.nat-party.p-rkp { background: #004098; }
+.nat-party.p-jb { background: #D50000; }
+.nat-party.p-ind { background: #5F6368; }
+.nat-meta { font-size: 13px; color: var(--muted); margin: 4px 0 4px; word-break: keep-all; }
+.nat-conc { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin: 0 0 8px; font-size: 12px; }
+.nat-conc-k { color: var(--muted); font-weight: 700; margin-right: 2px; }
+.nat-tag { display: inline-block; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; font-size: 12px; line-height: 1.4; color: var(--sub); background: transparent; white-space: nowrap; }
+.nat-conc-sep { color: var(--muted); }
 .nat-col { font-size: 12px; font-weight: 700; color: var(--sub); margin: 10px 0 0; }
 .nat-news { list-style: none; margin: 0; padding: 0; }
 .nat-news li { border-bottom: 1px solid var(--rule); }
@@ -561,7 +578,7 @@ h1 {
   <header class="masthead">
     <div class="meta-row">
       <span>2026. 12. 28. 월</span>
-      <span>15:16 갱신</span>
+      <span>16:28 갱신</span>
     </div>
     <div class="title-row">
       <h1>일일 브리핑</h1>
@@ -788,15 +805,17 @@ h1 {
     </div>
   </section>
 
-  <!-- Tab 5: 국토위 (국회 국토교통위원회 30명) -->
+      <!-- Tab 5: 국토위 (국회 국토교통위원회 30명) -->
   <section class="panel" id="panel-national">
-    <p class="nat-basis">기준일 2026. 12. 28. · 출처: <a href="https://ltc.na.go.kr/">국회 국토교통위원회</a> · <a href="https://ltc.na.go.kr/cmmit/mem/cmmitMemList/list.do?menuNo=2000013">위원명단</a> · <a href="https://ltc.na.go.kr/cmmit/schl/cmitSchl/schlList.do?menuNo=2000048">위원회 일정</a> · <a href="https://committee.na.go.kr/cmmit/cmitInfo/cmmitInfoList/list.do?menuNo=2000099">위원회 구성 현황</a></p>
+    <p class="nat-basis">기준일 2026. 12. 28. · 출처: <a href="https://ltc.na.go.kr/">국회 국토교통위원회</a> · <a href="https://ltc.na.go.kr/cmmit/mem/cmmitMemList/list.do?menuNo=2000013">위원명단</a> · <a href="https://ltc.na.go.kr/cmmit/schl/cmitSchl/schlList.do?menuNo=2000048">위원회 일정</a> · <a href="https://committee.na.go.kr/cmmit/cmitInfo/cmmitInfoList/list.do?menuNo=2000099">위원회 구성 현황</a> · <a href="https://www.assembly.go.kr/portal/assm/assmMemb/memberProfile.do?monaCd=MRK4871S&amp;st=22">의원 프로필(소속위원회)</a> · <a href="https://n.news.naver.com/">네이버 뉴스</a></p>
     <div class="nat-box">
       <h2 class="nat-box-title">국토교통위원회 구성 현황</h2>
-      <p class="nat-stats"><span>위원정수 <strong>30</strong>명</span><span>현원 <strong>30</strong>명</span><span>더불어민주당 <strong>16</strong></span><span>국민의힘 <strong>11</strong></span><span>비교섭단체 <strong>3</strong>(조국혁신당 1 · 진보당 1 · 무소속 1)</span></p>
+      <p class="nat-stats"><span>위원정수 <strong>30</strong>명</span><span>현원 <strong>30</strong>명</span><span>국토교통위원회 단독 <strong>17</strong>명 · 겸임 <strong>13</strong>명</span></p>
+      <p class="nat-legend" aria-label="정당별 구성"><span class="nat-pbadge p-dp">더불어민주당 <strong>16</strong></span><span class="nat-pbadge p-pp">국민의힘 <strong>11</strong></span><span class="nat-pbadge p-rkp">조국혁신당 <strong>1</strong></span><span class="nat-pbadge p-jb">진보당 <strong>1</strong></span><span class="nat-pbadge p-ind">무소속 <strong>1</strong></span></p>
       <p class="nat-line"><span class="nat-k">위원장</span>유의동 (국민의힘 · 경기 평택시을)</p>
       <p class="nat-line"><span class="nat-k">간사</span>복기왕 (더불어민주당 · 충남 아산시갑) · 정동만 (국민의힘 · 부산 기장군)</p>
       <p class="nat-line"><span class="nat-k">소위원회</span>국토법안심사(위원장 복기왕) · 교통법안심사(위원장 정동만) · 예산결산기금심사(위원장 엄태영) · 청원심사(위원장 문정복)</p>
+      <p class="nat-line"><span class="nat-k">겸임 위원회</span>예결위 6(간사 유상범) · 국회운영위 3(장종태·김미애·윤종오) · 성평등가족위 2(김정재 위원장) · 특별위·국조특위 5(모경종 연금개혁 특위 · 부승찬·유상범·장경태 순직해병 국조특위 · 강대식 초광역권전략산업특구 특위) — 총 13명(중복 포함)</p>
     </div>
     <div class="nat-box">
       <h2 class="nat-box-title">주요 일정·현안 (2026년 12월 말)</h2>
@@ -811,448 +830,462 @@ h1 {
         <li><span class="nat-date">12. 28.</span>국토위 공식 일정 없음 · 복기왕·김영배·이재관 의원 공동주최 ‘청사의 체계적 관리와 성능개선을 위한 정책토론회’(14:00 의원회관 제2세미나실)</li>
       </ul>
       <p class="nat-pending"><strong>계류 법안</strong> — 가덕도신공항 특별법 개정안(공사비 조정 특례) · 행정수도특별법·행복도시법 개정안 · 우주항공복합도시특별법 · 건설안전특별법 — 연초 국토위 재개 시 심사 대기</p>
-      <div class="nat-sub">주요 보도</div>
+      <div class="nat-sub">주요 보도 (최신순)</div>
       <ul class="nat-press">
-        <li><a class="nat-art" href="https://www.etoday.co.kr/news/view/2656588"><span class="nat-title">국토위, 가덕도신공항·우주항공복합도시법 심사…행정수도·건설안전법 또 밀려</span><span class="nat-src">이투데이 · 12.03</span></a></li>
-        <li><a class="nat-art" href="https://www.newspim.com/news/view/20261222000381"><span class="nat-title">행정수도특별법 결국 해 넘겨...세종시 “지역소멸 시계 멈추지 않아”</span><span class="nat-src">뉴스핌 · 12.22</span></a></li>
-        <li><a class="nat-art" href="https://n.news.naver.com/article/421/0009366899?sid=101"><span class="nat-title">가덕도신공항 우선시공분 계약 해 넘길 듯…공사비 보전 법안 표류</span><span class="nat-src">뉴스1 · 12.28</span></a></li>
-        <li><a class="nat-art" href="https://www.dynews.co.kr/news/articleView.html?idxno=880250"><span class="nat-title">국가기능은 세종으로, 특별법은 국회에…행정수도 완성 ‘엇박자’</span><span class="nat-src">동양일보 · 12.28</span></a></li>
+        <li><a class="nat-art" href="https://n.news.naver.com/article/003/0014408719"><span class="nat-title">조상호 시장 “행정수도 완성 위해 행정수도특별법 제정 시급”[신년인터뷰]</span><span class="nat-src">뉴시스 · 12.28</span></a></li>
+        <li><a class="nat-art" href="https://n.news.naver.com/article/421/0009366899"><span class="nat-title">가덕도신공항 우선시공분 계약 해 넘길 듯…공사비 보전 법안 표류</span><span class="nat-src">뉴스1 · 12.28</span></a></li>
+        <li><a class="nat-art" href="https://n.news.naver.com/article/025/0003574358"><span class="nat-title">“550만 충청인 허탈”…행정수도특별법 연내 제정 무산에 “유감”</span><span class="nat-src">중앙일보 · 12.22</span></a></li>
+        <li><a class="nat-art" href="https://n.news.naver.com/article/056/0012305699"><span class="nat-title">행정수도특별법 소위 안건서 빠져…연내 처리 ‘빨간불’</span><span class="nat-src">KBS · 12.02</span></a></li>
       </ul>
     </div>
     <div class="nat-tools">
-      <label class="nat-basis" for="natSearch">의원 검색 (이름·지역구·정당·키워드)</label>
-      <input class="nat-search" id="natSearch" type="search" inputmode="search" autocomplete="off" placeholder="예: 평택, 철도, 여성, 서울">
+      <label class="nat-basis" for="natSearch">의원 검색 (이름·지역구·정당·겸임 위원회·키워드)</label>
+      <input class="nat-search" id="natSearch" type="search" inputmode="search" autocomplete="off" placeholder="예: 평택, 철도, 여성, 예결위, 서울">
       <div class="filters" role="group" aria-label="의원 필터">
         <button class="chip nat-chip active" type="button" data-filter="all">전체 30</button>
         <button class="chip nat-chip" type="button" data-filter="lead">위원장·간사</button>
+        <button class="chip nat-chip" type="button" data-filter="conc">겸임 13</button>
         <button class="chip nat-chip" type="button" data-filter="news">기사 있음</button>
       </div>
       <p class="nat-count" id="natCount">30명 표시 (전체 30명)</p>
     </div>
     <div class="nat-list" id="natList">
-      <article class="nat-card" data-lead="1" data-news="1" data-search="유의동 위원장 국민의힘 경기 평택시을 4선 12.14 평택시 정책협의회(gtx-c 서정리역 정차·ktx 경기남부역사 등 논의) · 12.21~22 ‘2026 대한민국 도시·주거 컨퍼런스’ 주최 · 12.23 경기지역 국민의힘 의원 7명 공공기관 이전 재검토 성명 참여 · 12.28 제28회 백봉신사상 수상 28회 백봉신사상 받는 유의동 의원 연합뉴스 경기지역 野 의원들 “공공기관 지방 이전, 경기북부 ‘특별한 배제’” 이데일리">
+      <article class="nat-card" data-lead="1" data-news="1" data-conc="0" data-search="유의동 위원장 국민의힘 경기 평택시을 4선 12.14 평택시 정책협의회(gtx-c 서정리역 정차·ktx 경기남부역사 등 논의) · 12.21~22 ‘2026 대한민국 도시·주거 컨퍼런스’ 주최 · 12.23 경기지역 국민의힘 의원 7명 공공기관 이전 재검토 성명 참여 · 12.28 제28회 백봉신사상 수상  28회 백봉신사상 받는 유의동 의원 연합뉴스 경기지역 野 의원들 “공공기관 지방 이전, 경기북부 ‘특별한 배제’” 이데일리">
         <div class="nat-head">
           <h3 class="nat-name">유의동</h3>
           <span class="nat-role">위원장</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">경기 평택시을 · 4선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/001/0016523558?sid=100"><span class="nat-title">28회 백봉신사상 받는 유의동 의원</span><span class="nat-src">연합뉴스 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/018/0006430264?sid=100"><span class="nat-title">경기지역 野 의원들 “공공기관 지방 이전, 경기북부 ‘특별한 배제’”</span><span class="nat-src">이데일리 · 12.23</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/001/0016523558"><span class="nat-title">28회 백봉신사상 받는 유의동 의원</span><span class="nat-src">연합뉴스 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/018/0006430264"><span class="nat-title">경기지역 野 의원들 “공공기관 지방 이전, 경기북부 ‘특별한 배제’”</span><span class="nat-src">이데일리 · 12.23</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.14 평택시 정책협의회(GTX-C 서정리역 정차·KTX 경기남부역사 등 논의) · 12.21~22 ‘2026 대한민국 도시·주거 컨퍼런스’ 주최 · 12.23 경기지역 국민의힘 의원 7명 공공기관 이전 재검토 성명 참여 · 12.28 제28회 백봉신사상 수상</p>
       </article>
-      <article class="nat-card" data-lead="1" data-news="1" data-search="복기왕 간사 더불어민주당 충남 아산시갑 재선 국토법안심사소위원회 위원장 · 여당 간사 · 12.22 정동만 간사와 ‘국가인프라기본법안’ 공동 대표발의 · 12.28 ‘청사의 체계적 관리와 성능개선을 위한 정책토론회’ 공동주최(14:00 의원회관 제2세미나실) · 12.18 민주당 국정감사 우수의원(3년 연속) 가덕도신공항 우선시공분 계약 해 넘길 듯…공사비 보전 법안 표류 뉴스1 복기왕 의원, 주택공급 촉진 위한 지역주택조합 제도 개선 토론회 개최 충남일보">
+      <article class="nat-card" data-lead="1" data-news="1" data-conc="0" data-search="복기왕 간사 더불어민주당 충남 아산시갑 재선 국토법안심사소위원회 위원장 · 여당 간사 · 12.22 정동만 간사와 ‘국가인프라기본법안’ 공동 대표발의 · 12.28 ‘청사의 체계적 관리와 성능개선을 위한 정책토론회’ 공동주최(14:00 의원회관 제2세미나실) · 12.18 민주당 국정감사 우수의원(3년 연속)  가덕도신공항 우선시공분 계약 해 넘길 듯…공사비 보전 법안 표류 뉴스1 민병덕·복기왕 의원, 23일 주택공급 촉진 위한 지주택 제도 개선 토론회 한국일보">
         <div class="nat-head">
           <h3 class="nat-name">복기왕</h3>
           <span class="nat-role">간사</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">충남 아산시갑 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/421/0009366899?sid=101"><span class="nat-title">가덕도신공항 우선시공분 계약 해 넘길 듯…공사비 보전 법안 표류</span><span class="nat-src">뉴스1 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://www.chungnamilbo.co.kr/news/articleView.html?idxno=929024"><span class="nat-title">복기왕 의원, 주택공급 촉진 위한 지역주택조합 제도 개선 토론회 개최</span><span class="nat-src">충남일보 · 12.27</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/421/0009366899"><span class="nat-title">가덕도신공항 우선시공분 계약 해 넘길 듯…공사비 보전 법안 표류</span><span class="nat-src">뉴스1 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/469/0000972886"><span class="nat-title">민병덕·복기왕 의원, 23일 주택공급 촉진 위한 지주택 제도 개선 토론회</span><span class="nat-src">한국일보 · 12.22</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>국토법안심사소위원회 위원장 · 여당 간사 · 12.22 정동만 간사와 ‘국가인프라기본법안’ 공동 대표발의 · 12.28 ‘청사의 체계적 관리와 성능개선을 위한 정책토론회’ 공동주최(14:00 의원회관 제2세미나실) · 12.18 민주당 국정감사 우수의원(3년 연속)</p>
       </article>
-      <article class="nat-card" data-lead="1" data-news="1" data-search="정동만 간사 국민의힘 부산 기장군 재선 교통법안심사소위원회 위원장 · 야당 간사 · 12.22 ‘국가인프라기본법안’ 공동 대표발의 · 12.9 교통법안심사소위에서 가덕도신공항 특별법 개정안 의결 보류 가덕도신공항 우선시공분 계약 해 넘길 듯…공사비 보전 법안 표류 뉴스1 여야 국토위 간사, ‘국가인프라기본법안’ 발의 매일경제">
+      <article class="nat-card" data-lead="1" data-news="1" data-conc="0" data-search="정동만 간사 국민의힘 부산 기장군 재선 교통법안심사소위원회 위원장 · 야당 간사 · 12.22 ‘국가인프라기본법안’ 공동 대표발의 · 12.9 교통법안심사소위에서 가덕도신공항 특별법 개정안 의결 보류  가덕도신공항 우선시공분 계약 해 넘길 듯…공사비 보전 법안 표류 뉴스1 여야 국토위 간사, ‘국가인프라기본법안’ 발의 매일경제">
         <div class="nat-head">
           <h3 class="nat-name">정동만</h3>
           <span class="nat-role">간사</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">부산 기장군 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/421/0009366899?sid=101"><span class="nat-title">가덕도신공항 우선시공분 계약 해 넘길 듯…공사비 보전 법안 표류</span><span class="nat-src">뉴스1 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://www.mk.co.kr/news/realestate/12240665"><span class="nat-title">여야 국토위 간사, ‘국가인프라기본법안’ 발의</span><span class="nat-src">매일경제 · 12.22</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/421/0009366899"><span class="nat-title">가덕도신공항 우선시공분 계약 해 넘길 듯…공사비 보전 법안 표류</span><span class="nat-src">뉴스1 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/009/0005781499"><span class="nat-title">여야 국토위 간사, ‘국가인프라기본법안’ 발의</span><span class="nat-src">매일경제 · 12.22</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>교통법안심사소위원회 위원장 · 야당 간사 · 12.22 ‘국가인프라기본법안’ 공동 대표발의 · 12.9 교통법안심사소위에서 가덕도신공항 특별법 개정안 의결 보류</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="강득구 위원 더불어민주당 경기 안양시만안구 재선 12.18 국회의원연구단체 ‘약자의눈’ 범죄피해아동지원 성과포럼 주최 · 12.14 ‘2026 전기차리더스포럼’ 공동주최 · 12.22 국가인프라기본법안·12.15 물류시설법 공동발의 “아이는 안전, 부모는 안심”…‘어린이 통학용’ 스타렉스 전기차, 드디어 나왔다 매일경제 범죄피해아동 지원 제도화 논의…강득구 ‘약자의눈’ 성과포럼 베타뉴스">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="강득구 위원 더불어민주당 경기 안양시만안구 재선 12.18 국회의원연구단체 ‘약자의눈’ 범죄피해아동지원 성과포럼 주최 · 12.14 ‘2026 전기차리더스포럼’ 공동주최 · 12.22 국가인프라기본법안·12.15 물류시설법 공동발의  “아이는 안전, 부모는 안심”…‘어린이 통학용’ 스타렉스 전기차, 드디어 나왔다 매일경제 강득구, 11년 전 김치찌개 한 끼의 인연…국회 청소노동자에 감사의 밥상 경기일보">
         <div class="nat-head">
           <h3 class="nat-name">강득구</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">경기 안양시만안구 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/009/0005782489?sid=103"><span class="nat-title">“아이는 안전, 부모는 안심”…‘어린이 통학용’ 스타렉스 전기차, 드디어 나왔다</span><span class="nat-src">매일경제 · 12.24</span></a></li>
-          <li><a class="nat-art" href="https://www.betanews.net/article/view/beta202612180161"><span class="nat-title">범죄피해아동 지원 제도화 논의…강득구 ‘약자의눈’ 성과포럼</span><span class="nat-src">베타뉴스 · 12.19</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/009/0005782489"><span class="nat-title">“아이는 안전, 부모는 안심”…‘어린이 통학용’ 스타렉스 전기차, 드디어 나왔다</span><span class="nat-src">매일경제 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/666/0000137020"><span class="nat-title">강득구, 11년 전 김치찌개 한 끼의 인연…국회 청소노동자에 감사의 밥상</span><span class="nat-src">경기일보 · 12.16</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.18 국회의원연구단체 ‘약자의눈’ 범죄피해아동지원 성과포럼 주최 · 12.14 ‘2026 전기차리더스포럼’ 공동주최 · 12.22 국가인프라기본법안·12.15 물류시설법 공동발의</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="김남근 위원 더불어민주당 서울 성북구을 초선 12.18 공동주택 리모델링 정책간담회 개최 · 12.27 국토부 자료 ‘2기 신도시 광역교통개선대책 총사업비 18조5734억원 중 6조 미집행’ 공개 · 12.22 공동주택관리법·공인중개사법·감정평가법 대표발의 [단독] 2기 신도시 교통난 장기화… 사업비 6조 미집행 파이낸셜뉴스 국토부·서울시 이어 국회도 리모델링 제도 개선 나선다 mtn">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="김남근 위원 더불어민주당 서울 성북구을 초선 12.18 공동주택 리모델링 정책간담회 개최 · 12.27 국토부 자료 ‘2기 신도시 광역교통개선대책 총사업비 18조5734억원 중 6조 미집행’ 공개 · 12.22 공동주택관리법·공인중개사법·감정평가법 대표발의 성평등가족위원회 성평등가족위 예산결산특별위원회 예결위 겸임 [단독] 2기 신도시 교통난 장기화… 사업비 6조 미집행 파이낸셜뉴스 [현장] 규제에 발목 잡힌 리모델링…조합들, 특별법 제정·금융 규제 완화 촉구 데일리안">
         <div class="nat-head">
           <h3 class="nat-name">김남근</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">서울 성북구을 · 초선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="성평등가족위원회">성평등가족위</span><span class="nat-conc-sep">·</span><span class="nat-tag" title="예산결산특별위원회">예결위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/014/0005625024?sid=101"><span class="nat-title">[단독] 2기 신도시 교통난 장기화… 사업비 6조 미집행</span><span class="nat-src">파이낸셜뉴스 · 12.27</span></a></li>
-          <li><a class="nat-art" href="https://news.mtn.co.kr/article/2026121816031061088"><span class="nat-title">국토부·서울시 이어 국회도 리모델링 제도 개선 나선다</span><span class="nat-src">MTN · 12.18</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/014/0005625024"><span class="nat-title">[단독] 2기 신도시 교통난 장기화… 사업비 6조 미집행</span><span class="nat-src">파이낸셜뉴스 · 12.27</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/119/0003168130"><span class="nat-title">[현장] 규제에 발목 잡힌 리모델링…조합들, 특별법 제정·금융 규제 완화 촉구</span><span class="nat-src">데일리안 · 12.18</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.18 공동주택 리모델링 정책간담회 개최 · 12.27 국토부 자료 ‘2기 신도시 광역교통개선대책 총사업비 18조5734억원 중 6조 미집행’ 공개 · 12.22 공동주택관리법·공인중개사법·감정평가법 대표발의</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="모경종 위원 더불어민주당 인천 서구병 초선 12.23 ‘자율주행자동차 국내 안전기준과 제도화’ 정책토론회 공동개최(황운하 의원) · 12.15 건축법 개정안(농어촌도로 점용허가 의제) 대표발의 · 12.8 국토법안심사소위서 행정수도특별법 조속 심사 촉구 인천시 중재로 서해구·검단구 재정 갈등 봉합…정산금 451억원 합의 아이뉴스24 테슬라 fsd 국내 도입 속도 내나…황운하 “신속 심사, 안전 검증 철저” 스트레이트뉴스">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="모경종  더불어민주당 인천 서구병 초선 12.23 ‘자율주행자동차 국내 안전기준과 제도화’ 정책토론회 공동개최(황운하 의원) · 12.15 건축법 개정안(농어촌도로 점용허가 의제) 대표발의 · 12.8 국토법안심사소위서 행정수도특별법 조속 심사 촉구 연금개혁 특별위원회 연금개혁 특위 겸임 인천시 중재로 서해구·검단구 재정 갈등 봉합…정산금 451억원 합의 아이뉴스24 모경종, 국감 우수의원 선정…lh 예산 낭비 지적·검단 철도 예산 확보 헤럴드경제">
         <div class="nat-head">
           <h3 class="nat-name">모경종</h3>
-          <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-role"></span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">인천 서구병 · 초선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="연금개혁 특별위원회">연금개혁 특위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/031/0001087037?sid=102"><span class="nat-title">인천시 중재로 서해구·검단구 재정 갈등 봉합…정산금 451억원 합의</span><span class="nat-src">아이뉴스24 · 12.24</span></a></li>
-          <li><a class="nat-art" href="https://www.straightnews.co.kr/news/articleView.html?idxno=318478"><span class="nat-title">테슬라 FSD 국내 도입 속도 내나…황운하 “신속 심사, 안전 검증 철저”</span><span class="nat-src">스트레이트뉴스 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/031/0001087037"><span class="nat-title">인천시 중재로 서해구·검단구 재정 갈등 봉합…정산금 451억원 합의</span><span class="nat-src">아이뉴스24 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/016/0002737685"><span class="nat-title">모경종, 국감 우수의원 선정…LH 예산 낭비 지적·검단 철도 예산 확보</span><span class="nat-src">헤럴드경제 · 12.16</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.23 ‘자율주행자동차 국내 안전기준과 제도화’ 정책토론회 공동개최(황운하 의원) · 12.15 건축법 개정안(농어촌도로 점용허가 의제) 대표발의 · 12.8 국토법안심사소위서 행정수도특별법 조속 심사 촉구</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="문정복 위원 더불어민주당 경기 시흥시갑 재선 청원심사소위원회 위원장 · 12.23 ‘ai 시대 대학교육체제 재설계’ 국회토론회 공동주최 · 12.15 물류시설법 공동발의 · 11.10 공유토지분할에 관한 특례법안 대표발의 [르포]짓다 만 ‘도깨비 아파트’, 지방 현실은 30년 방치 비즈워치 ai 시대 대학 교육, 운영체계 전반 바꿔야…“교수 역할·교육 방식도 대전환 필요” 아주경제">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="문정복 위원 더불어민주당 경기 시흥시갑 재선 청원심사소위원회 위원장 · 12.23 ‘ai 시대 대학교육체제 재설계’ 국회토론회 공동주최 · 12.15 물류시설법 공동발의 · 11.10 공유토지분할에 관한 특례법안 대표발의  [르포]짓다 만 ‘도깨비 아파트’, 지방 현실은 30년 방치 비즈워치 “ai시대, 대학도 변해야”…교수들, 수업·평가 방식 등 논의 뉴시스">
         <div class="nat-head">
           <h3 class="nat-name">문정복</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">경기 시흥시갑 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/648/0000053792?sid=101"><span class="nat-title">[르포]짓다 만 ‘도깨비 아파트’, 지방 현실은 30년 방치</span><span class="nat-src">비즈워치 · 12.25</span></a></li>
-          <li><a class="nat-art" href="https://m.ajunews.com/view/20261223161823153"><span class="nat-title">AI 시대 대학 교육, 운영체계 전반 바꿔야…“교수 역할·교육 방식도 대전환 필요”</span><span class="nat-src">아주경제 · 12.23</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/648/0000053792"><span class="nat-title">[르포]짓다 만 ‘도깨비 아파트’, 지방 현실은 30년 방치</span><span class="nat-src">비즈워치 · 12.25</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/003/0014402792"><span class="nat-title">“AI시대, 대학도 변해야”…교수들, 수업·평가 방식 등 논의</span><span class="nat-src">뉴시스 · 12.23</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>청원심사소위원회 위원장 · 12.23 ‘AI 시대 대학교육체제 재설계’ 국회토론회 공동주최 · 12.15 물류시설법 공동발의 · 11.10 공유토지분할에 관한 특례법안 대표발의</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="박홍근 위원 더불어민주당 서울 중랑구을 4선 2026. 12. 국토교통위원회 위원 배정(전임 행정안전위원회) · 2026. 3.~ 기획예산처 장관 · 동물보호법 개정안(길고양이 무단 이주방사 처벌) 대표발의 · 12.23 동물복지기본법 농해수위 법안심사소위 통과(공동발의) 길고양이 잡아 버리고 오면 처벌한다지만…기준이 ‘현저히’ 벗어난 장소? 뉴시스 박승진 서울시의회 주택공간위원장 “중화5구역 통합심의 통과 환영… 최고 38층·1,720세대 신속 추진” 서울신문">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="박홍근 위원 더불어민주당 서울 중랑구을 4선 2026. 12. 국토교통위원회 위원 배정(전임 행정안전위원회) · 2026. 3.~ 기획예산처 장관 · 동물보호법 개정안(길고양이 무단 이주방사 처벌) 대표발의 · 12.23 동물복지기본법 농해수위 법안심사소위 통과(공동발의)  길고양이 잡아 버리고 오면 처벌한다지만…기준이 ‘현저히’ 벗어난 장소? 뉴시스 박승진 서울시의회 주택공간위원장 “중화5구역 통합심의 통과 환영… 최고 38층·1,720세대 신속 추진” 서울신문">
         <div class="nat-head">
           <h3 class="nat-name">박홍근</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">서울 중랑구을 · 4선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/003/0014407175?sid=102"><span class="nat-title">길고양이 잡아 버리고 오면 처벌한다지만…기준이 ‘현저히’ 벗어난 장소?</span><span class="nat-src">뉴시스 · 12.26</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/081/0003712171?sid=102"><span class="nat-title">박승진 서울시의회 주택공간위원장 “중화5구역 통합심의 통과 환영… 최고 38층·1,720세대 신속 추진”</span><span class="nat-src">서울신문 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/003/0014407175"><span class="nat-title">길고양이 잡아 버리고 오면 처벌한다지만…기준이 ‘현저히’ 벗어난 장소?</span><span class="nat-src">뉴시스 · 12.26</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/081/0003712171"><span class="nat-title">박승진 서울시의회 주택공간위원장 “중화5구역 통합심의 통과 환영… 최고 38층·1,720세대 신속 추진”</span><span class="nat-src">서울신문 · 12.24</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>2026. 12. 국토교통위원회 위원 배정(전임 행정안전위원회) · 2026. 3.~ 기획예산처 장관 · 동물보호법 개정안(길고양이 무단 이주방사 처벌) 대표발의 · 12.23 동물복지기본법 농해수위 법안심사소위 통과(공동발의)</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="부승찬 위원 더불어민주당 경기 용인시병 초선 12.28 여객자동차·화물자동차 운수사업법 개정안(운수종사자 범죄경력 조회 의무화) 대표발의 · 12.22 화물자동차 운수사업법 개정안 대표발의 · 12.15 물류시설법 공동발의 부승찬 의원, ‘운수종사자 범죄경력 조회 의무화’ 법 개정안 대표발의 프레시안 정쟁 속에서도 민생은 챙겼다…경기지역 여야 의원들 특교세 확보 성과 경기일보">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="부승찬  더불어민주당 경기 용인시병 초선 12.28 여객자동차·화물자동차 운수사업법 개정안(운수종사자 범죄경력 조회 의무화) 대표발의 · 12.22 화물자동차 운수사업법 개정안 대표발의 · 12.15 물류시설법 공동발의 순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회 순직해병 국조특위 겸임 부승찬 의원, ‘운수종사자 범죄경력 조회 의무화’ 법 개정안 대표발의 프레시안 정쟁 속에서도 민생은 챙겼다…경기지역 여야 의원들 특교세 확보 성과 경기일보">
         <div class="nat-head">
           <h3 class="nat-name">부승찬</h3>
-          <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-role"></span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">경기 용인시병 · 초선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회">순직해병 국조특위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/002/0002472302?sid=102"><span class="nat-title">부승찬 의원, ‘운수종사자 범죄경력 조회 의무화’ 법 개정안 대표발의</span><span class="nat-src">프레시안 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/666/0000138344?sid=100"><span class="nat-title">정쟁 속에서도 민생은 챙겼다…경기지역 여야 의원들 특교세 확보 성과</span><span class="nat-src">경기일보 · 12.27</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/002/0002472302"><span class="nat-title">부승찬 의원, ‘운수종사자 범죄경력 조회 의무화’ 법 개정안 대표발의</span><span class="nat-src">프레시안 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/666/0000138344"><span class="nat-title">정쟁 속에서도 민생은 챙겼다…경기지역 여야 의원들 특교세 확보 성과</span><span class="nat-src">경기일보 · 12.27</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.28 여객자동차·화물자동차 운수사업법 개정안(운수종사자 범죄경력 조회 의무화) 대표발의 · 12.22 화물자동차 운수사업법 개정안 대표발의 · 12.15 물류시설법 공동발의</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="안태준 위원 더불어민주당 경기 광주시을 초선 12.23 교통안전법·여객자동차 운수사업법 개정안 대표발의 · 12.10 개발이익 환수법 개정안(광역자치단체 20% 배분) 대표발의 · 12.18 팔당수질·자연보전권역 난개발 토론회 공동주최(소병훈 의원) 강남 첫 부담금 부과 초읽기인데...재초환 폐지법안 2년반째 ‘겨울잠’ 머니투데이 [경인어젠다] “철도 인근 사다리차 사고 예방 강화해야” 경인일보">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="안태준 위원 더불어민주당 경기 광주시을 초선 12.23 교통안전법·여객자동차 운수사업법 개정안 대표발의 · 12.10 개발이익 환수법 개정안(광역자치단체 20% 배분) 대표발의 · 12.18 팔당수질·자연보전권역 난개발 토론회 공동주최(소병훈 의원)  강남 첫 부담금 부과 초읽기인데...재초환 폐지법안 2년반째 ‘겨울잠’ 머니투데이 광주 오포 교통난 해소 청신호…능원ic-태재고개 지하화 본격 추진 아이뉴스24">
         <div class="nat-head">
           <h3 class="nat-name">안태준</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">경기 광주시을 · 초선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/008/0005460867?sid=102"><span class="nat-title">강남 첫 부담금 부과 초읽기인데...재초환 폐지법안 2년반째 ‘겨울잠’</span><span class="nat-src">머니투데이 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://www.kyeongin.com/article/1777333"><span class="nat-title">[경인어젠다] “철도 인근 사다리차 사고 예방 강화해야”</span><span class="nat-src">경인일보 · 12.22</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/008/0005460867"><span class="nat-title">강남 첫 부담금 부과 초읽기인데...재초환 폐지법안 2년반째 ‘겨울잠’</span><span class="nat-src">머니투데이 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/031/0001085770"><span class="nat-title">광주 오포 교통난 해소 청신호…능원IC-태재고개 지하화 본격 추진</span><span class="nat-src">아이뉴스24 · 12.21</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.23 교통안전법·여객자동차 운수사업법 개정안 대표발의 · 12.10 개발이익 환수법 개정안(광역자치단체 20% 배분) 대표발의 · 12.18 팔당수질·자연보전권역 난개발 토론회 공동주최(소병훈 의원)</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="염태영 위원 더불어민주당 경기 수원시무 초선 12.22~23 철도안전법·건축법·주택도시기금법·도로법 개정안 연속 대표발의 · 12.8 국토법안심사소위서 행정수도특별법 조속 심사 촉구 다섯살 집주인이 전세금 못 돌려줘…부모도 책임 묻는 법 나왔다 [주목, 이 주의 법안] 서울신문 염태영 의원, 열차 내 폭행·협박 방지 위한 철도안전법 개정안 대표발의 서울파이낸스">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="염태영 위원 더불어민주당 경기 수원시무 초선 12.22~23 철도안전법·건축법·주택도시기금법·도로법 개정안 연속 대표발의 · 12.8 국토법안심사소위서 행정수도특별법 조속 심사 촉구  다섯살 집주인이 전세금 못 돌려줘…부모도 책임 묻는 법 나왔다 [주목, 이 주의 법안] 서울신문 與염태영 ‘국감 우수의원’ 3년 연속 선정…“입법·제도 개선으로” 서울신문">
         <div class="nat-head">
           <h3 class="nat-name">염태영</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">경기 수원시무 · 초선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/081/0003712533?sid=100"><span class="nat-title">다섯살 집주인이 전세금 못 돌려줘…부모도 책임 묻는 법 나왔다 [주목, 이 주의 법안]</span><span class="nat-src">서울신문 · 12.27</span></a></li>
-          <li><a class="nat-art" href="https://www.seoulfn.com/news/articleView.html?idxno=646874"><span class="nat-title">염태영 의원, 열차 내 폭행·협박 방지 위한 철도안전법 개정안 대표발의</span><span class="nat-src">서울파이낸스 · 12.25</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/081/0003712533"><span class="nat-title">다섯살 집주인이 전세금 못 돌려줘…부모도 책임 묻는 법 나왔다 [주목, 이 주의 법안]</span><span class="nat-src">서울신문 · 12.27</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/081/0003709994"><span class="nat-title">與염태영 ‘국감 우수의원’ 3년 연속 선정…“입법·제도 개선으로”</span><span class="nat-src">서울신문 · 12.17</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.22~23 철도안전법·건축법·주택도시기금법·도로법 개정안 연속 대표발의 · 12.8 국토법안심사소위서 행정수도특별법 조속 심사 촉구</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="윤종군 위원 더불어민주당 경기 안성시 초선 12.23 ‘제5차 교통약자 이동편의증진계획(안)·교통약자법 전부개정안’ 공청회 개최 · 12.8 교통약자법 전부개정안 대표발의 · 12.21 공인중개사법 개정안(ai 매물사진 원본 공개 의무화) 대표발의 부동산 직거래 인기라던데…동·층수 안 밝히면 ‘벌금 500만원’ 파이낸셜뉴스 ‘편의’에서 ‘권리’로… 교통약자 이동권 보장의 과제 시사위크">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="윤종군 위원 더불어민주당 경기 안성시 초선 12.23 ‘제5차 교통약자 이동편의증진계획(안)·교통약자법 전부개정안’ 공청회 개최 · 12.8 교통약자법 전부개정안 대표발의 · 12.21 공인중개사법 개정안(ai 매물사진 원본 공개 의무화) 대표발의  부동산 직거래 인기라던데…동·층수 안 밝히면 ‘벌금 500만원’ 파이낸셜뉴스 “공문서 평가 미흡하면 개선계획 제출”…與윤종군, 국어기본법 개정안 발의 아시아경제">
         <div class="nat-head">
           <h3 class="nat-name">윤종군</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">경기 안성시 · 초선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/014/0005625043?sid=101"><span class="nat-title">부동산 직거래 인기라던데…동·층수 안 밝히면 ‘벌금 500만원’</span><span class="nat-src">파이낸셜뉴스 · 12.27</span></a></li>
-          <li><a class="nat-art" href="https://www.sisaweek.com/news/articleView.html?idxno=239735"><span class="nat-title">‘편의’에서 ‘권리’로… 교통약자 이동권 보장의 과제</span><span class="nat-src">시사위크 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/014/0005625043"><span class="nat-title">부동산 직거래 인기라던데…동·층수 안 밝히면 ‘벌금 500만원’</span><span class="nat-src">파이낸셜뉴스 · 12.27</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/277/0005857839"><span class="nat-title">“공문서 평가 미흡하면 개선계획 제출”…與윤종군, 국어기본법 개정안 발의</span><span class="nat-src">아시아경제 · 12.17</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.23 ‘제5차 교통약자 이동편의증진계획(안)·교통약자법 전부개정안’ 공청회 개최 · 12.8 교통약자법 전부개정안 대표발의 · 12.21 공인중개사법 개정안(AI 매물사진 원본 공개 의무화) 대표발의</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="이용선 위원 더불어민주당 서울 양천구을 재선 12.23 공공건설 상생협력·모범거래 협약식(품격민생위원회 부위원장) · 11.30 유료도로법 개정안(부가통행료 상한 10→30배) 대표발의 · 국회환경포럼 회장 日 대학서 동포 학생 찾는 조총련 ‘유학동’…한국 유학생 주의 요망 헤럴드경제 민주당, 공공건설 상생협력·모범 거래 협약… 공사대금 30일 내 현금 지급 브릿지경제">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="이용선 위원 더불어민주당 서울 양천구을 재선 12.23 공공건설 상생협력·모범거래 협약식(품격민생위원회 부위원장) · 11.30 유료도로법 개정안(부가통행료 상한 10→30배) 대표발의 · 국회환경포럼 회장  日 대학서 동포 학생 찾는 조총련 ‘유학동’…한국 유학생 주의 요망 헤럴드경제 서울 2호선 김포 연장안 ‘5차 국가철도망 계획’ 반영…황희·이용선·김주영 “후속 절차 끝까지 챙길 것” 헤럴드경제">
         <div class="nat-head">
           <h3 class="nat-name">이용선</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">서울 양천구을 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/016/0002742368?sid=104"><span class="nat-title">日 대학서 동포 학생 찾는 조총련 ‘유학동’…한국 유학생 주의 요망</span><span class="nat-src">헤럴드경제 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://www.viva100.com/article/20261223500730"><span class="nat-title">민주당, 공공건설 상생협력·모범 거래 협약… 공사대금 30일 내 현금 지급</span><span class="nat-src">브릿지경제 · 12.23</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/016/0002742368"><span class="nat-title">日 대학서 동포 학생 찾는 조총련 ‘유학동’…한국 유학생 주의 요망</span><span class="nat-src">헤럴드경제 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/016/0002732577"><span class="nat-title">서울 2호선 김포 연장안 ‘5차 국가철도망 계획’ 반영…황희·이용선·김주영 “후속 절차 끝까지 챙길 것”</span><span class="nat-src">헤럴드경제 · 12.04</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.23 공공건설 상생협력·모범거래 협약식(품격민생위원회 부위원장) · 11.30 유료도로법 개정안(부가통행료 상한 10→30배) 대표발의 · 국회환경포럼 회장</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="장종태 위원 더불어민주당 대전 서구갑 초선 12.24 ‘미래차 후방산업의 대전환’ 국회 세미나 공동개최(황운하 의원, 국토부 주관) · 12.22 철도안전법 개정안 대표발의 · 12.23 대전 공공기관 19곳 이전 환영 논평(민주당 대전시당위원장) 전기차 정비 가능 업체 8.3%... 황운하·장종태, 제도 개선 모색 충남일보 공공기관 유치 결실…대전 5개 구 속내는 굿모닝충청">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="장종태 위원 더불어민주당 대전 서구갑 초선 12.24 ‘미래차 후방산업의 대전환’ 국회 세미나 공동개최(황운하 의원, 국토부 주관) · 12.22 철도안전법 개정안 대표발의 · 12.23 대전 공공기관 19곳 이전 환영 논평(민주당 대전시당위원장) 국회운영위원회 운영위 겸임 장종태·황정아 의원, 민주당 국정감사 우수의원 3년 연속 선정 대전일보 장종태 의원, 대전시 서구갑 지역 행안부 특교 20억 원 확보 더팩트">
         <div class="nat-head">
           <h3 class="nat-name">장종태</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">대전 서구갑 · 초선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="국회운영위원회">운영위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://www.chungnamilbo.co.kr/news/articleView.html?idxno=928992"><span class="nat-title">전기차 정비 가능 업체 8.3%... 황운하·장종태, 제도 개선 모색</span><span class="nat-src">충남일보 · 12.27</span></a></li>
-          <li><a class="nat-art" href="https://www.goodmorningcc.com/news/articleView.html?idxno=458269"><span class="nat-title">공공기관 유치 결실…대전 5개 구 속내는</span><span class="nat-src">굿모닝충청 · 12.23</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/656/0000195872"><span class="nat-title">장종태·황정아 의원, 민주당 국정감사 우수의원 3년 연속 선정</span><span class="nat-src">대전일보 · 12.17</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/629/0000561120"><span class="nat-title">장종태 의원, 대전시 서구갑 지역 행안부 특교 20억 원 확보</span><span class="nat-src">더팩트 · 12.13</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.24 ‘미래차 후방산업의 대전환’ 국회 세미나 공동개최(황운하 의원, 국토부 주관) · 12.22 철도안전법 개정안 대표발의 · 12.23 대전 공공기관 19곳 이전 환영 논평(민주당 대전시당위원장)</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="정일영 위원 더불어민주당 인천 연수구을 재선 12.23 제2차 공공기관 지방이전에서 극지연구소 송도 존치 환영 · 12.27 국토부 자료 ‘국적 항공사 운송 불이행·지연 피해구제 신청 2년 새 두 배’ 공개 · 12.22 국가인프라기본법안·12.15 물류시설법 공동발의 대한항공 정시운항률 대형 항공사 32곳 중 16위 부산일보 정일영 의원, 극지연구소 공공기관 지방이전 대상 제외 환영 로이슈">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="정일영 위원 더불어민주당 인천 연수구을 재선 12.23 제2차 공공기관 지방이전에서 극지연구소 송도 존치 환영 · 12.27 국토부 자료 ‘국적 항공사 운송 불이행·지연 피해구제 신청 2년 새 두 배’ 공개 · 12.22 국가인프라기본법안·12.15 물류시설법 공동발의  대한항공 정시운항률 대형 항공사 32곳 중 16위 부산일보 극지연구소 송도 남는다…인천, 글로벌 극지연구 위상 강화 데일리안">
         <div class="nat-head">
           <h3 class="nat-name">정일영</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">인천 연수구을 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/082/0001413632?sid=101"><span class="nat-title">대한항공 정시운항률 대형 항공사 32곳 중 16위</span><span class="nat-src">부산일보 · 12.27</span></a></li>
-          <li><a class="nat-art" href="https://m.lawissue.co.kr/view.php?ud=202612231918122274f34b3b3f63_12"><span class="nat-title">정일영 의원, 극지연구소 공공기관 지방이전 대상 제외 환영</span><span class="nat-src">로이슈 · 12.23</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/082/0001413632"><span class="nat-title">대한항공 정시운항률 대형 항공사 32곳 중 16위</span><span class="nat-src">부산일보 · 12.27</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/119/0003169794"><span class="nat-title">극지연구소 송도 남는다…인천, 글로벌 극지연구 위상 강화</span><span class="nat-src">데일리안 · 12.23</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.23 제2차 공공기관 지방이전에서 극지연구소 송도 존치 환영 · 12.27 국토부 자료 ‘국적 항공사 운송 불이행·지연 피해구제 신청 2년 새 두 배’ 공개 · 12.22 국가인프라기본법안·12.15 물류시설법 공동발의</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="조인철 위원 더불어민주당 전남광주통합특별시 서구갑 초선 12.22 물류정책기본법·녹색건축물 조성 지원법 개정안(ai 부정행위 시험 응시제한 10년) 대표발의 · 12.10 공인중개사법 개정안 대표발의 건축물에너지평가사·물류관리사 시험, ai 부정행위 응시 제한 10년 추진 에너지데일리 광주신세계, 미취학아동 200명에 ‘안심목걸이’ 지원 뉴스1">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="조인철 위원 더불어민주당 전남광주통합특별시 서구갑 초선 12.22 물류정책기본법·녹색건축물 조성 지원법 개정안(ai 부정행위 시험 응시제한 10년) 대표발의 · 12.10 공인중개사법 개정안 대표발의 예산결산특별위원회 예결위 겸임 광주신세계, 미취학아동 200명에 ‘안심목걸이’ 지원 뉴스1 조인철, 민주당 국감 우수의원 3년 연속 선정 아시아경제">
         <div class="nat-head">
           <h3 class="nat-name">조인철</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">전남광주통합특별시 서구갑 · 초선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="예산결산특별위원회">예결위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://www.energydaily.co.kr/news/articleView.html?idxno=206463"><span class="nat-title">건축물에너지평가사·물류관리사 시험, AI 부정행위 응시 제한 10년 추진</span><span class="nat-src">에너지데일리 · 12.23</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/421/0009361827?sid=102"><span class="nat-title">광주신세계, 미취학아동 200명에 ‘안심목걸이’ 지원</span><span class="nat-src">뉴스1 · 12.23</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/421/0009361827"><span class="nat-title">광주신세계, 미취학아동 200명에 ‘안심목걸이’ 지원</span><span class="nat-src">뉴스1 · 12.23</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/277/0005857943"><span class="nat-title">조인철, 민주당 국감 우수의원 3년 연속 선정</span><span class="nat-src">아시아경제 · 12.17</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.22 물류정책기본법·녹색건축물 조성 지원법 개정안(AI 부정행위 시험 응시제한 10년) 대표발의 · 12.10 공인중개사법 개정안 대표발의</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="허영 위원 더불어민주당 강원 춘천시철원군화천군양구군갑 재선 12.24 ‘의료취약지 5법’ 대표발의 · 12.23 제2차 공공기관 이전 배치(원주 집중) 관련 입장 표명 · 춘천 수열에너지 기반 ai 데이터센터 용지 공모에 코람코 컨소시엄 선정(국토부 설득 공조) 춘천, 4조원 규모 ai dc 품는다…코람코 컨소시엄 선정 강원도민일보 gtx-b 연장, 결국 시군 부담…춘천시비 부담 최소화 추진 kbs">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="허영 위원 더불어민주당 강원 춘천시철원군화천군양구군갑 재선 12.24 ‘의료취약지 5법’ 대표발의 · 12.23 제2차 공공기관 이전 배치(원주 집중) 관련 입장 표명 · 춘천 수열에너지 기반 ai 데이터센터 용지 공모에 코람코 컨소시엄 선정(국토부 설득 공조) 예산결산특별위원회 예결위 겸임 춘천, 4조원 규모 ai dc 품는다…코람코 컨소시엄 선정 강원도민일보 gtx-b 연장, 결국 시군 부담…춘천시비 부담 최소화 추진 kbs">
         <div class="nat-head">
           <h3 class="nat-name">허영</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">강원 춘천시철원군화천군양구군갑 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="예산결산특별위원회">예결위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/654/0000219283?sid=102"><span class="nat-title">춘천, 4조원 규모 AI DC 품는다…코람코 컨소시엄 선정</span><span class="nat-src">강원도민일보 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/056/0012320550?sid=101"><span class="nat-title">GTX-B 연장, 결국 시군 부담…춘천시비 부담 최소화 추진</span><span class="nat-src">KBS · 12.25</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/654/0000219283"><span class="nat-title">춘천, 4조원 규모 AI DC 품는다…코람코 컨소시엄 선정</span><span class="nat-src">강원도민일보 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/056/0012320550"><span class="nat-title">GTX-B 연장, 결국 시군 부담…춘천시비 부담 최소화 추진</span><span class="nat-src">KBS · 12.25</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.24 ‘의료취약지 5법’ 대표발의 · 12.23 제2차 공공기관 이전 배치(원주 집중) 관련 입장 표명 · 춘천 수열에너지 기반 AI 데이터센터 용지 공모에 코람코 컨소시엄 선정(국토부 설득 공조)</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="황희 위원 더불어민주당 서울 양천구갑 3선 12.22 ‘2026 입법콘서트’ 의정보고회 개최(대표발의 159건 중 33건 본회의 통과) · 12.28 국토부 자료 ‘운행정지명령 차량 고속도로 통행 올해 80만건’ 공개 · 12.25 경찰청 자료 ‘만취운전 비중 2021년 이후 최고’ 공개 운행정지명령에도 고속도로 질주…올해 11월까지 통행 80만 건 스포츠서울 황희 “국회의원의 본질은 입법” 오마이뉴스">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="황희 위원 더불어민주당 서울 양천구갑 3선 12.22 ‘2026 입법콘서트’ 의정보고회 개최(대표발의 159건 중 33건 본회의 통과) · 12.28 국토부 자료 ‘운행정지명령 차량 고속도로 통행 올해 80만건’ 공개 · 12.25 경찰청 자료 ‘만취운전 비중 2021년 이후 최고’ 공개  운행정지명령에도 고속도로 질주…올해 11월까지 통행 80만 건 스포츠서울 황희 “국회의원의 본질은 입법” 오마이뉴스">
         <div class="nat-head">
           <h3 class="nat-name">황희</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">더불어민주당</span>
+          <span class="nat-party p-dp">더불어민주당</span>
         </div>
         <p class="nat-meta">서울 양천구갑 · 3선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/468/0001290297?sid=100"><span class="nat-title">운행정지명령에도 고속도로 질주…올해 11월까지 통행 80만 건</span><span class="nat-src">스포츠서울 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/047/0002540499?sid=100"><span class="nat-title">황희 “국회의원의 본질은 입법”</span><span class="nat-src">오마이뉴스 · 12.23</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/468/0001290297"><span class="nat-title">운행정지명령에도 고속도로 질주…올해 11월까지 통행 80만 건</span><span class="nat-src">스포츠서울 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/047/0002540499"><span class="nat-title">황희 “국회의원의 본질은 입법”</span><span class="nat-src">오마이뉴스 · 12.23</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.22 ‘2026 입법콘서트’ 의정보고회 개최(대표발의 159건 중 33건 본회의 통과) · 12.28 국토부 자료 ‘운행정지명령 차량 고속도로 통행 올해 80만건’ 공개 · 12.25 경찰청 자료 ‘만취운전 비중 2021년 이후 최고’ 공개</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="강대식 위원 국민의힘 대구 동구군위군을 재선 12.23 도시 및 주거환경정비법 개정안 대표발의 · 12.2 공항시설법 개정안 본회의 가결(대표발의) · 12.23 대구 군위 농축협 초청 농정간담회 [단독] 안전벨트 없는 시내버스 강변북로·고속도로 못 달린다 sbs biz 대구 군위지역 농축협, 강대식 의원 초청 농정 간담회 농민신문">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="강대식  국민의힘 대구 동구군위군을 재선 12.23 도시 및 주거환경정비법 개정안 대표발의 · 12.2 공항시설법 개정안 본회의 가결(대표발의) · 12.23 대구 군위 농축협 초청 농정간담회 예산결산특별위원회 예결위 지방주도성장을 위한 초광역권전략산업특구 특별위원회 초광역권전략산업특구 특위 겸임 대구 군위지역 농축협, 강대식 의원 초청 농정 간담회 농민신문 [단독] 안전벨트 없는 시내버스 강변북로·고속도로 못 달린다 sbs biz">
         <div class="nat-head">
           <h3 class="nat-name">강대식</h3>
-          <span class="nat-role">위원</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-role"></span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">대구 동구군위군을 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="예산결산특별위원회">예결위</span><span class="nat-conc-sep">·</span><span class="nat-tag" title="지방주도성장을 위한 초광역권전략산업특구 특별위원회">초광역권전략산업특구 특위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/374/0000551581?sid=101"><span class="nat-title">[단독] 안전벨트 없는 시내버스 강변북로·고속도로 못 달린다</span><span class="nat-src">SBS Biz · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/662/0000111493?sid=102"><span class="nat-title">대구 군위지역 농축협, 강대식 의원 초청 농정 간담회</span><span class="nat-src">농민신문 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/662/0000111493"><span class="nat-title">대구 군위지역 농축협, 강대식 의원 초청 농정 간담회</span><span class="nat-src">농민신문 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/374/0000551581"><span class="nat-title">[단독] 안전벨트 없는 시내버스 강변북로·고속도로 못 달린다</span><span class="nat-src">SBS Biz · 12.28</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.23 도시 및 주거환경정비법 개정안 대표발의 · 12.2 공항시설법 개정안 본회의 가결(대표발의) · 12.23 대구 군위 농축협 초청 농정간담회</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="김미애 위원 국민의힘 부산 해운대구을 재선 원내정책수석부대표 · 12.26~28 일몰법·필리버스터 관련 당 입장 발표 · 12.28 부산 해운대 운봉종합사회복지관 후원금 전달식 참석 여야 ‘일몰법 인질극’…애꿎은 청년 일자리 줄게 생겼다 중앙일보 홀트 산하 운봉종합사회복지관, 대한전문건설협회 부산광역시회서 후원금 전달받아 메가경제">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="김미애 위원 국민의힘 부산 해운대구을 재선 원내정책수석부대표 · 12.26~28 일몰법·필리버스터 관련 당 입장 발표 · 12.28 부산 해운대 운봉종합사회복지관 후원금 전달식 참석 국회운영위원회 운영위 겸임 여야 ‘일몰법 인질극’…애꿎은 청년 일자리 줄게 생겼다 중앙일보 [단독]김미애 “국가가 이주시킨 마을, 국가가 책임”…국고 70% 정비 지원 추진 아시아경제">
         <div class="nat-head">
           <h3 class="nat-name">김미애</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">부산 해운대구을 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="국회운영위원회">운영위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/025/0003575486?sid=100"><span class="nat-title">여야 ‘일몰법 인질극’…애꿎은 청년 일자리 줄게 생겼다</span><span class="nat-src">중앙일보 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://m.megaeconomy.co.kr/news/newsview.php?ncode=1065579472565684"><span class="nat-title">홀트 산하 운봉종합사회복지관, 대한전문건설협회 부산광역시회서 후원금 전달받아</span><span class="nat-src">메가경제 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/025/0003575486"><span class="nat-title">여야 ‘일몰법 인질극’…애꿎은 청년 일자리 줄게 생겼다</span><span class="nat-src">중앙일보 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/277/0005859198"><span class="nat-title">[단독]김미애 “국가가 이주시킨 마을, 국가가 책임”…국고 70% 정비 지원 추진</span><span class="nat-src">아시아경제 · 12.21</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>원내정책수석부대표 · 12.26~28 일몰법·필리버스터 관련 당 입장 발표 · 12.28 부산 해운대 운봉종합사회복지관 후원금 전달식 참석</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="김은혜 위원 국민의힘 경기 성남시분당구을 재선 2024. 6. 재건축 초과이익 환수제(재초환) 폐지 법안 1호 대표발의(국토위 소위 계류) · 12.23 경기지역 국민의힘 의원 7명 공공기관 이전 재검토 성명 참여 · 12.28 대통령 관련 논평 강남 첫 부담금 부과 초읽기인데...재초환 폐지법안 2년반째 ‘겨울잠’ 머니투데이 김은혜 “‘어쩌라고요 정권’ 李, 과거 자신부터 이겨보라” 이데일리">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="김은혜 위원 국민의힘 경기 성남시분당구을 재선 2024. 6. 재건축 초과이익 환수제(재초환) 폐지 법안 1호 대표발의(국토위 소위 계류) · 12.23 경기지역 국민의힘 의원 7명 공공기관 이전 재검토 성명 참여 · 12.28 대통령 관련 논평  강남 첫 부담금 부과 초읽기인데...재초환 폐지법안 2년반째 ‘겨울잠’ 머니투데이 김은혜 “‘어쩌라고요 정권’ 李, 과거 자신부터 이겨보라” 이데일리">
         <div class="nat-head">
           <h3 class="nat-name">김은혜</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">경기 성남시분당구을 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/008/0005460867?sid=102"><span class="nat-title">강남 첫 부담금 부과 초읽기인데...재초환 폐지법안 2년반째 ‘겨울잠’</span><span class="nat-src">머니투데이 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/018/0006431633?sid=100"><span class="nat-title">김은혜 “‘어쩌라고요 정권’ 李, 과거 자신부터 이겨보라”</span><span class="nat-src">이데일리 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/008/0005460867"><span class="nat-title">강남 첫 부담금 부과 초읽기인데...재초환 폐지법안 2년반째 ‘겨울잠’</span><span class="nat-src">머니투데이 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/018/0006431633"><span class="nat-title">김은혜 “‘어쩌라고요 정권’ 李, 과거 자신부터 이겨보라”</span><span class="nat-src">이데일리 · 12.28</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>2024. 6. 재건축 초과이익 환수제(재초환) 폐지 법안 1호 대표발의(국토위 소위 계류) · 12.23 경기지역 국민의힘 의원 7명 공공기관 이전 재검토 성명 참여 · 12.28 대통령 관련 논평</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="김정재 위원 국민의힘 경북 포항시북구 3선 12.22 고등교육법 개정안(연구중심의대 정원 별도 배정) 대표발의 · 12.8 국토법안심사소위서 행정수도특별법 관련 당 지도부 협의 필요 입장 · 12.28 포항 기계면 기초생활거점조성사업 준공식 참석 김정재 의원, 국정감사 ngo 모니터단 선정 ‘국정감사 우수의원’ 수상 세계일보 김정재, 국정감사 우수의원 11년 연속 수상…lh 실적 부풀리기·항공안전법 집중 질타 이투데이">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="김정재 위원장 국민의힘 경북 포항시북구 3선 12.22 고등교육법 개정안(연구중심의대 정원 별도 배정) 대표발의 · 12.8 국토법안심사소위서 행정수도특별법 관련 당 지도부 협의 필요 입장 · 12.28 포항 기계면 기초생활거점조성사업 준공식 참석 성평등가족위원회 성평등가족위 위원장 겸임 김정재 의원, 국정감사 ngo 모니터단 선정 ‘국정감사 우수의원’ 수상 세계일보 김정재 의원, 포스텍 연구중심의대 설립 위한 ‘고등교육법’ 개정안 대표발의 헤럴드경제">
         <div class="nat-head">
           <h3 class="nat-name">김정재</h3>
-          <span class="nat-role">위원</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-role">위원장</span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">경북 포항시북구 · 3선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="성평등가족위원회">성평등가족위 위원장</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/022/0004185759?sid=102"><span class="nat-title">김정재 의원, 국정감사 NGO 모니터단 선정 ‘국정감사 우수의원’ 수상</span><span class="nat-src">세계일보 · 12.24</span></a></li>
-          <li><a class="nat-art" href="https://m.etoday.co.kr/news/view/2665082"><span class="nat-title">김정재, 국정감사 우수의원 11년 연속 수상…LH 실적 부풀리기·항공안전법 집중 질타</span><span class="nat-src">이투데이 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/022/0004185759"><span class="nat-title">김정재 의원, 국정감사 NGO 모니터단 선정 ‘국정감사 우수의원’ 수상</span><span class="nat-src">세계일보 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/016/0002740773"><span class="nat-title">김정재 의원, 포스텍 연구중심의대 설립 위한 ‘고등교육법’ 개정안 대표발의</span><span class="nat-src">헤럴드경제 · 12.23</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.22 고등교육법 개정안(연구중심의대 정원 별도 배정) 대표발의 · 12.8 국토법안심사소위서 행정수도특별법 관련 당 지도부 협의 필요 입장 · 12.28 포항 기계면 기초생활거점조성사업 준공식 참석</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="김종양 위원 국민의힘 경남 창원시의창구 초선 12.22 경남도 국회 방문 철도 현안 건의 수용(국토위원실) · 12.24 경남 국민의힘 의원 공공기관 이전 규탄 기자회견 · 지방세징수법 개정안(공인중개사 미납지방세 열람) 대표발의 김종양, 공인중개사도 임대인 동의 없이 미납지방세 열람…법 개정 추진 세정일보 경남도, 철도 4개 노선 사전타당성조사 촉구 메트로신문">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="김종양 위원 국민의힘 경남 창원시의창구 초선 12.22 경남도 국회 방문 철도 현안 건의 수용(국토위원실) · 12.24 경남 국민의힘 의원 공공기관 이전 규탄 기자회견 · 지방세징수법 개정안(공인중개사 미납지방세 열람) 대표발의  경남도, 국회 찾아 &#x27;철도 분야 3대 현안&#x27; 해결 협력 건의 뉴시스 김종양 의원 “경남 철도 노선 국가계획 반영 환영” 뉴시스">
         <div class="nat-head">
           <h3 class="nat-name">김종양</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">경남 창원시의창구 · 초선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://www.sejungilbo.com/news/articleView.html?idxno=61740"><span class="nat-title">김종양, 공인중개사도 임대인 동의 없이 미납지방세 열람…법 개정 추진</span><span class="nat-src">세정일보 · 12.25</span></a></li>
-          <li><a class="nat-art" href="https://m.metroseoul.co.kr/article/20261223501139"><span class="nat-title">경남도, 철도 4개 노선 사전타당성조사 촉구</span><span class="nat-src">메트로신문 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/003/0014402399"><span class="nat-title">경남도, 국회 찾아 &#x27;철도 분야 3대 현안&#x27; 해결 협력 건의</span><span class="nat-src">뉴시스 · 12.23</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/003/0014363718"><span class="nat-title">김종양 의원 “경남 철도 노선 국가계획 반영 환영”</span><span class="nat-src">뉴시스 · 12.04</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.22 경남도 국회 방문 철도 현안 건의 수용(국토위원실) · 12.24 경남 국민의힘 의원 공공기관 이전 규탄 기자회견 · 지방세징수법 개정안(공인중개사 미납지방세 열람) 대표발의</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="신성범 위원 국민의힘 경남 산청군함양군거창군합천군 3선 12.15 물류시설법 개정안(물류창고 화재안전관리계획 법제화) 대표발의 · 12.22 대한의사협회 천막농성장 방문 · 12월 제2차 공공기관 이전 계획 관련 ‘경남 홀대’ 비판 입장 표명 대학가 시국선언에 기세 오른 국힘, ‘曺 탄핵철회’ 총공세 연합뉴스 [제2차 공공기관 이전 ‘경남 홀대’ 논란] 경남 여야 의원 경남신문">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="신성범 위원 국민의힘 경남 산청군함양군거창군합천군 3선 12.15 물류시설법 개정안(물류창고 화재안전관리계획 법제화) 대표발의 · 12.22 대한의사협회 천막농성장 방문 · 12월 제2차 공공기관 이전 계획 관련 ‘경남 홀대’ 비판 입장 표명  대학가 시국선언에 기세 오른 국힘, ‘曺 탄핵철회’ 총공세 연합뉴스 신성범 의원 “남북6축 고속도로 합천~함안 구간 국가계획 반영” 아시아경제">
         <div class="nat-head">
           <h3 class="nat-name">신성범</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">경남 산청군함양군거창군합천군 · 3선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/001/0016522806?sid=102"><span class="nat-title">대학가 시국선언에 기세 오른 국힘, ‘曺 탄핵철회’ 총공세</span><span class="nat-src">연합뉴스 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://m.knnews.co.kr/mView.php?idxno=1558299"><span class="nat-title">[제2차 공공기관 이전 ‘경남 홀대’ 논란] 경남 여야 의원</span><span class="nat-src">경남신문 · 12.23</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/001/0016522806"><span class="nat-title">대학가 시국선언에 기세 오른 국힘, ‘曺 탄핵철회’ 총공세</span><span class="nat-src">연합뉴스 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/277/0005857399"><span class="nat-title">신성범 의원 “남북6축 고속도로 합천~함안 구간 국가계획 반영”</span><span class="nat-src">아시아경제 · 12.16</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.15 물류시설법 개정안(물류창고 화재안전관리계획 법제화) 대표발의 · 12.22 대한의사협회 천막농성장 방문 · 12월 제2차 공공기관 이전 계획 관련 ‘경남 홀대’ 비판 입장 표명</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="엄태영 위원 국민의힘 충북 제천시단양군 재선 예산결산기금심사소위원회 위원장 · 12.28 충북 국민의힘 의원 공동 기자회견(공공기관 이전 재검토) · 12.22 공공보건의료법 개정안 대표발의 · 12.8 행정수도특별법 제정안 공동 대표발의(복기왕 의원) ‘공공기관 이전배제’ 충북 북부 반발 지속…“우린 도민 아니냐”(종합) 연합뉴스 다섯살 집주인이 전세금 못 돌려줘…부모도 책임 묻는 법 나왔다 [주목, 이 주의 법안] 서울신문">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="엄태영 위원 국민의힘 충북 제천시단양군 재선 예산결산기금심사소위원회 위원장 · 12.28 충북 국민의힘 의원 공동 기자회견(공공기관 이전 재검토) · 12.22 공공보건의료법 개정안 대표발의 · 12.8 행정수도특별법 제정안 공동 대표발의(복기왕 의원) 예산결산특별위원회 예결위 겸임 ‘공공기관 이전배제’ 충북 북부 반발 지속…“우린 도민 아니냐”(종합) 연합뉴스 다섯살 집주인이 전세금 못 돌려줘…부모도 책임 묻는 법 나왔다 [주목, 이 주의 법안] 서울신문">
         <div class="nat-head">
           <h3 class="nat-name">엄태영</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">충북 제천시단양군 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="예산결산특별위원회">예결위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/001/0016523560?sid=101"><span class="nat-title">‘공공기관 이전배제’ 충북 북부 반발 지속…“우린 도민 아니냐”(종합)</span><span class="nat-src">연합뉴스 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/081/0003712533?sid=100"><span class="nat-title">다섯살 집주인이 전세금 못 돌려줘…부모도 책임 묻는 법 나왔다 [주목, 이 주의 법안]</span><span class="nat-src">서울신문 · 12.27</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/001/0016523560"><span class="nat-title">‘공공기관 이전배제’ 충북 북부 반발 지속…“우린 도민 아니냐”(종합)</span><span class="nat-src">연합뉴스 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/081/0003712533"><span class="nat-title">다섯살 집주인이 전세금 못 돌려줘…부모도 책임 묻는 법 나왔다 [주목, 이 주의 법안]</span><span class="nat-src">서울신문 · 12.27</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>예산결산기금심사소위원회 위원장 · 12.28 충북 국민의힘 의원 공동 기자회견(공공기관 이전 재검토) · 12.22 공공보건의료법 개정안 대표발의 · 12.8 행정수도특별법 제정안 공동 대표발의(복기왕 의원)</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="유상범 위원 국민의힘 강원 홍천군횡성군영월군평창군 재선 12.9 교통법안심사소위서 가덕도신공항 특별법 공사비 특례 형평성 질의 · 12.24 한국은행법 개정안(이전 대상 제외) 공동발의 · 12.25 국토부 자료 ‘1차 이전기관 기혼자 가족 동반 이주율 평균 60.6%’ 공개 정부, 公기관 이전 속도전… 1차때 59%가 교통-의료 등 불만족 동아일보 여야, ‘한은 이전’ 입법 공방…“주소지 세종으로” vs “이전 제외” 연합뉴스tv">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="유상범 간사 국민의힘 강원 홍천군횡성군영월군평창군 재선 12.9 교통법안심사소위서 가덕도신공항 특별법 공사비 특례 형평성 질의 · 12.24 한국은행법 개정안(이전 대상 제외) 공동발의 · 12.25 국토부 자료 ‘1차 이전기관 기혼자 가족 동반 이주율 평균 60.6%’ 공개 순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회 순직해병 국조특위 예산결산특별위원회 예결위 간사 겸임 정부, 公기관 이전 속도전… 1차때 59%가 교통-의료 등 불만족 동아일보 여야, ‘한은 이전’ 입법 공방…“주소지 세종으로” vs “이전 제외” 연합뉴스tv">
         <div class="nat-head">
           <h3 class="nat-name">유상범</h3>
-          <span class="nat-role">위원</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-role">간사</span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">강원 홍천군횡성군영월군평창군 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회">순직해병 국조특위</span><span class="nat-conc-sep">·</span><span class="nat-tag" title="예산결산특별위원회">예결위 간사</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/020/0003772466?sid=101"><span class="nat-title">정부, 公기관 이전 속도전… 1차때 59%가 교통-의료 등 불만족</span><span class="nat-src">동아일보 · 12.25</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/422/0000939510?sid=100"><span class="nat-title">여야, ‘한은 이전’ 입법 공방…“주소지 세종으로” vs “이전 제외”</span><span class="nat-src">연합뉴스TV · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/020/0003772466"><span class="nat-title">정부, 公기관 이전 속도전… 1차때 59%가 교통-의료 등 불만족</span><span class="nat-src">동아일보 · 12.25</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/422/0000939510"><span class="nat-title">여야, ‘한은 이전’ 입법 공방…“주소지 세종으로” vs “이전 제외”</span><span class="nat-src">연합뉴스TV · 12.24</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.9 교통법안심사소위서 가덕도신공항 특별법 공사비 특례 형평성 질의 · 12.24 한국은행법 개정안(이전 대상 제외) 공동발의 · 12.25 국토부 자료 ‘1차 이전기관 기혼자 가족 동반 이주율 평균 60.6%’ 공개</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="정희용 위원 국민의힘 경북 고령군성주군칠곡군 재선 당 사무총장 · 12.24~28 대법원장 탄핵 반대 도보투쟁 동행 · 12.28 대통령 ‘공적 권한’ 발언 관련 당 논평 이 대통령 “공직자 권한도 모르나”, 장동혁 “자기 위반 덮겠다고 교통신호 조작”…이틀째 ‘독재’ 공방 jtbc 장동혁, 닷새째 ‘조희대 탄핵반대’ 도보 투쟁…국회 복귀 후 보고 대회 tv조선">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="정희용 위원 국민의힘 경북 고령군성주군칠곡군 재선 당 사무총장 · 12.24~28 대법원장 탄핵 반대 도보투쟁 동행 · 12.28 대통령 ‘공적 권한’ 발언 관련 당 논평  이 대통령 “공직자 권한도 모르나”, 장동혁 “자기 위반 덮겠다고 교통신호 조작”…이틀째 ‘독재’ 공방 jtbc 장동혁, 닷새째 ‘조희대 탄핵반대’ 도보 투쟁…국회 복귀 후 보고 대회 tv조선">
         <div class="nat-head">
           <h3 class="nat-name">정희용</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">국민의힘</span>
+          <span class="nat-party p-pp">국민의힘</span>
         </div>
         <p class="nat-meta">경북 고령군성주군칠곡군 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/437/0000527650?sid=100"><span class="nat-title">이 대통령 “공직자 권한도 모르나”, 장동혁 “자기 위반 덮겠다고 교통신호 조작”…이틀째 ‘독재’ 공방</span><span class="nat-src">JTBC · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/448/0000660104?sid=100"><span class="nat-title">장동혁, 닷새째 ‘조희대 탄핵반대’ 도보 투쟁…국회 복귀 후 보고 대회</span><span class="nat-src">TV조선 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/437/0000527650"><span class="nat-title">이 대통령 “공직자 권한도 모르나”, 장동혁 “자기 위반 덮겠다고 교통신호 조작”…이틀째 ‘독재’ 공방</span><span class="nat-src">JTBC · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/448/0000660104"><span class="nat-title">장동혁, 닷새째 ‘조희대 탄핵반대’ 도보 투쟁…국회 복귀 후 보고 대회</span><span class="nat-src">TV조선 · 12.28</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>당 사무총장 · 12.24~28 대법원장 탄핵 반대 도보투쟁 동행 · 12.28 대통령 ‘공적 권한’ 발언 관련 당 논평</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="황운하 위원 조국혁신당 비례대표 재선 12.24 ‘미래차 후방산업의 대전환’ 세미나 공동개최(장종태 의원, 국토부 주관) · 12.23 ‘자율주행자동차 국내 안전기준’ 토론회 공동개최(모경종 의원) · 12.8 국토법안심사소위서 행정수도특별법 조속 심사 촉구 전기차 정비 가능 업체 8.3%... 황운하·장종태, 제도 개선 모색 충남일보 전기차 넘어 sdv 시대…車 후방산업 생존 열쇠는 ‘교육 전환·정보 개방’ 이데일리">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="0" data-search="황운하 위원 조국혁신당 비례대표 재선 12.24 ‘미래차 후방산업의 대전환’ 세미나 공동개최(장종태 의원, 국토부 주관) · 12.23 ‘자율주행자동차 국내 안전기준’ 토론회 공동개최(모경종 의원) · 12.8 국토법안심사소위서 행정수도특별법 조속 심사 촉구  전기차 넘어 sdv 시대…車 후방산업 생존 열쇠는 ‘교육 전환·정보 개방’ 이데일리 세종 정치권, 한은 등 27개 기관 이전 일제히 “환영” 오마이뉴스">
         <div class="nat-head">
           <h3 class="nat-name">황운하</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">조국혁신당</span>
+          <span class="nat-party p-rkp">조국혁신당</span>
         </div>
         <p class="nat-meta">비례대표 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://www.chungnamilbo.co.kr/news/articleView.html?idxno=928992"><span class="nat-title">전기차 정비 가능 업체 8.3%... 황운하·장종태, 제도 개선 모색</span><span class="nat-src">충남일보 · 12.27</span></a></li>
-          <li><a class="nat-art" href="https://n.news.naver.com/article/018/0006430744?sid=101"><span class="nat-title">전기차 넘어 SDV 시대…車 후방산업 생존 열쇠는 ‘교육 전환·정보 개방’</span><span class="nat-src">이데일리 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/018/0006430744"><span class="nat-title">전기차 넘어 SDV 시대…車 후방산업 생존 열쇠는 ‘교육 전환·정보 개방’</span><span class="nat-src">이데일리 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/047/0002540573"><span class="nat-title">세종 정치권, 한은 등 27개 기관 이전 일제히 “환영”</span><span class="nat-src">오마이뉴스 · 12.23</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>12.24 ‘미래차 후방산업의 대전환’ 세미나 공동개최(장종태 의원, 국토부 주관) · 12.23 ‘자율주행자동차 국내 안전기준’ 토론회 공동개최(모경종 의원) · 12.8 국토법안심사소위서 행정수도특별법 조속 심사 촉구</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="윤종오 위원 진보당 울산 북구 재선 진보당 원내대표 · 12.28 ‘12·29 무안공항 참사 2주기’ 기자회견(전국신공항백지화연대, 공항개발 종합계획 폐기 촉구) · 12.28 범여 4당 명의 기자회견(일몰법 우선 처리 요구) 범여 4당, “일몰법 우선 처리 않으면 필버 종결 불참” 디지털타임스 신공항 백지화·공항관리정책 전환 요구하는 윤종오 의원 민중의소리">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="윤종오 위원 진보당 울산 북구 재선 진보당 원내대표 · 12.28 ‘12·29 무안공항 참사 2주기’ 기자회견(전국신공항백지화연대, 공항개발 종합계획 폐기 촉구) · 12.28 범여 4당 명의 기자회견(일몰법 우선 처리 요구) 국회운영위원회 운영위 겸임 범여 4당, “일몰법 우선 처리 않으면 필버 종결 불참” 디지털타임스 진보당 “12개 기관 울산 이전 환영”, 윤종오 “지역사회 노력결실” 오마이뉴스">
         <div class="nat-head">
           <h3 class="nat-name">윤종오</h3>
           <span class="nat-role">위원</span>
-          <span class="nat-party">진보당</span>
+          <span class="nat-party p-jb">진보당</span>
         </div>
         <p class="nat-meta">울산 북구 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="국회운영위원회">운영위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/029/0003066567?sid=100"><span class="nat-title">범여 4당, “일몰법 우선 처리 않으면 필버 종결 불참”</span><span class="nat-src">디지털타임스 · 12.28</span></a></li>
-          <li><a class="nat-art" href="https://vop.co.kr/A00001698335.html"><span class="nat-title">신공항 백지화·공항관리정책 전환 요구하는 윤종오 의원</span><span class="nat-src">민중의소리 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/029/0003066567"><span class="nat-title">범여 4당, “일몰법 우선 처리 않으면 필버 종결 불참”</span><span class="nat-src">디지털타임스 · 12.28</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/047/0002540707"><span class="nat-title">진보당 “12개 기관 울산 이전 환영”, 윤종오 “지역사회 노력결실”</span><span class="nat-src">오마이뉴스 · 12.24</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>진보당 원내대표 · 12.28 ‘12·29 무안공항 참사 2주기’ 기자회견(전국신공항백지화연대, 공항개발 종합계획 폐기 촉구) · 12.28 범여 4당 명의 기자회견(일몰법 우선 처리 요구)</p>
       </article>
-      <article class="nat-card" data-lead="0" data-news="1" data-search="장경태 위원 무소속 서울 동대문구을 재선 한국청년의정 상임대표(‘2026 한국청년의정 대상 시상식’ 대회장) · 건설사업관리(cm) 관련 건설기술진흥법 개정안 대표발의 · 더불어민주당 탈당, 무소속 [단독] 장경태, ‘탈당’해도 sns엔 떡하니 ‘민주당’…허위사실공표죄 위반 의혹 매일신문 공사중지·결함 통보 의무…건설eng, 잇단 입법에 부담 대한경제">
+      <article class="nat-card" data-lead="0" data-news="1" data-conc="1" data-search="장경태  무소속 서울 동대문구을 재선 한국청년의정 상임대표(‘2026 한국청년의정 대상 시상식’ 대회장) · 건설사업관리(cm) 관련 건설기술진흥법 개정안 대표발의 · 더불어민주당 탈당, 무소속 순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회 순직해병 국조특위 겸임 [단독] 장경태, ‘탈당’해도 sns엔 떡하니 ‘민주당’…허위사실공표죄 위반 의혹 매일신문 함대건 서울시의원, 청년정치인 발굴·양성 위한 초당적 협력 나서 서울신문">
         <div class="nat-head">
           <h3 class="nat-name">장경태</h3>
-          <span class="nat-role">위원</span>
-          <span class="nat-party">무소속</span>
+          <span class="nat-role"></span>
+          <span class="nat-party p-ind">무소속</span>
         </div>
         <p class="nat-meta">서울 동대문구을 · 재선</p>
-        <div class="nat-col">최근 주요 보도</div>
+        <p class="nat-conc"><span class="nat-conc-k">겸임:</span><span class="nat-tag" title="순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회">순직해병 국조특위</span></p>
+        <div class="nat-col">최근 주요 보도 (최신순)</div>
         <ul class="nat-news">
-          <li><a class="nat-art" href="https://n.news.naver.com/article/088/0001047733?sid=100"><span class="nat-title">[단독] 장경태, ‘탈당’해도 SNS엔 떡하니 ‘민주당’…허위사실공표죄 위반 의혹</span><span class="nat-src">매일신문 · 12.24</span></a></li>
-          <li><a class="nat-art" href="https://m.dnews.co.kr/m_home/view.jsp?idxno=202612141455015340219"><span class="nat-title">공사중지·결함 통보 의무…건설ENG, 잇단 입법에 부담</span><span class="nat-src">대한경제 · 12.14</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/088/0001047733"><span class="nat-title">[단독] 장경태, ‘탈당’해도 SNS엔 떡하니 ‘민주당’…허위사실공표죄 위반 의혹</span><span class="nat-src">매일신문 · 12.24</span></a></li>
+          <li><a class="nat-art" href="https://n.news.naver.com/article/081/0003711182"><span class="nat-title">함대건 서울시의원, 청년정치인 발굴·양성 위한 초당적 협력 나서</span><span class="nat-src">서울신문 · 12.22</span></a></li>
         </ul>
         <p class="nat-act"><span class="nat-k">일정·동향</span>한국청년의정 상임대표(‘2026 한국청년의정 대상 시상식’ 대회장) · 건설사업관리(CM) 관련 건설기술진흥법 개정안 대표발의 · 더불어민주당 탈당, 무소속</p>
       </article>
     </div>
     <p class="nat-empty" id="natEmpty" hidden>조건에 맞는 의원이 없습니다.</p>
-    <p class="nat-foot">※ 2026. 12. 중순~28일 공개 보도·공지 기준으로 30명 모두 최근 보도 또는 공식 일정이 확인되었습니다. 기사 제목·언론사·날짜는 원문 기사 기준이며, 위원회 직책·소속·지역구는 국회 국토교통위원회 홈페이지 위원명단(2026. 12. 28.)을 따랐습니다.</p>
+    <p class="nat-foot">※ 2026. 12. 28. 기준. 기사는 모두 네이버 뉴스(n.news.naver.com/article)에서 제목·발행일·언론사를 확인한 링크이며, 각 의원의 기사는 발행 시각 기준 최신순으로 정렬했습니다. 겸임(동시 소속) 위원회는 국회 의원 프로필(assembly.go.kr)의 ‘소속위원회’와 국회 상임위원회·성평등가족위원회·예산결산특별위원회 위원명단(committee.na.go.kr, 2026. 12. 28.)을 대조해 확인했으며, 위원회 직책·소속·지역구는 국회 국토교통위원회 홈페이지 위원명단을 따랐습니다. 정보위원회·윤리특별위원회 소속 국토위 의원은 없습니다.</p>
   </section>
 
   <footer class="foot">
@@ -1352,6 +1385,7 @@ h1 {
     natCards.forEach(function(c) {
       var okFilter = natFilter === 'all'
         || (natFilter === 'lead' && c.dataset.lead === '1')
+        || (natFilter === 'conc' && c.dataset.conc === '1')
         || (natFilter === 'news' && c.dataset.news === '1');
       var okQuery = !q || (c.dataset.search || '').indexOf(q) !== -1;
       var show = okFilter && okQuery;
