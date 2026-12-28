@@ -533,17 +533,17 @@ h1 {
   appearance: none;
   width: 48px;
   height: 48px;
-  padding: 0 0 4px;
+  padding: 0 0 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.4);
-  background: rgba(20,20,18,0.78);
+  border: 1px solid rgba(255,255,255,0.45);
+  background: rgba(20,20,18,0.8);
   color: #FFFFFF;
   font-family: -apple-system, BlinkMacSystemFont, Pretendard, sans-serif;
-  font-size: 30px;
-  font-weight: 600;
+  font-size: 42px;
+  font-weight: 500;
   line-height: 1;
   cursor: pointer;
   -webkit-backdrop-filter: blur(6px);
@@ -561,6 +561,11 @@ h1 {
 .lb-prev { left: max(8px, env(safe-area-inset-left)); }
 .lb-next { right: max(8px, env(safe-area-inset-right)); }
 .lb-nav[hidden] { display: none; }
+@media (min-width: 720px) {
+  .lb-body { padding: 8px 80px 24px; }
+  .lb-prev { left: 20px; }
+  .lb-next { right: 28px; }
+}
 
 .foot {
   margin-top: 28px;
