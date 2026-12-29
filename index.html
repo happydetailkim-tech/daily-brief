@@ -384,7 +384,7 @@ h1 {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 11px;
 }
 .sched-list li {
   font-size: 15px;
@@ -392,12 +392,13 @@ h1 {
   padding-left: 14px;
   position: relative;
   word-break: keep-all;
+  line-height: 1.42;
 }
 .sched-list li::before {
   content: "·";
   position: absolute;
-  left: 2px;
-  color: var(--muted);
+  left: 1px;
+  color: var(--sub);
   font-weight: 700;
 }
 .notice-group + .notice-group,
@@ -410,20 +411,20 @@ h1 {
   margin: 0 0 6px;
   letter-spacing: -0.01em;
 }
-.notice-list { gap: 6px; }
-.notice-list li { line-height: 1.55; }
+.notice-list { gap: 10px; }
+.notice-list li { line-height: 1.42; }
 .sched-list .sched-sublist {
   list-style: none;
-  margin: 6px 0 2px;
+  margin: 7px 0 2px;
   padding: 0 0 0 10px;
   border-left: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
 }
 .sched-list .sched-sublist li {
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.42;
   color: var(--sub);
   padding-left: 12px;
 }
@@ -646,7 +647,7 @@ h1 {
   <header class="masthead">
     <div class="meta-row">
       <span>2026년 12월 29일 (화)</span>
-      <span>09:46 기준 갱신</span>
+      <span>10:08 기준 갱신</span>
     </div>
     <div class="title-row">
       <h1>일일 브리핑</h1>
@@ -757,14 +758,22 @@ h1 {
         <li>국토위원·철도·공공기관 관련 확인된 일정 없음 (당일 국회 세미나 7건: 외교안보 전략 토론회, 게임산업, 섬유패션, 원내 5당 헌법 전문가 좌담회, 전통시장 유네스코 추진단 출범식, 구급 현장 긴급 토론회, 문화예술강국 세미나)</li>
       </ul>
       <div class="sched-sub">▲ 정당 주요 일정</div>
-      <ul class="sched-list">
-        <li>더불어민주당 원내대책회의 (09:30)</li>
-        <li>더불어민주당 의원총회 (13:00, 탄핵 당론 및 내부 이견 논의)</li>
-        <li>더불어민주당 본회의 (14:00)</li>
-        <li>더불어민주당 원내 5당 초청 헌법 전문가 좌담회 (10:00, 의원회관 신관 제1세미나실)</li>
-        <li>더불어민주당 전국정당추진특별위원회 출범식 (11:00, 의원회관 대회의실)</li>
-        <li>국민의힘 의원총회 (11:00, 일몰법 8건 필리버스터 방침 최종 결정) — 파병 동의안 제외 전건 필리버스터 방침</li>
-      </ul>
+      <div class="notice-group">
+        <div class="notice-label">더불어민주당</div>
+        <ul class="sched-list">
+          <li>원내대책회의 (09:30)</li>
+          <li>의원총회 (13:00, 탄핵 당론 및 내부 이견 논의)</li>
+          <li>본회의 (14:00)</li>
+          <li>원내 5당 초청 헌법 전문가 좌담회 (10:00, 의원회관 신관 제1세미나실)</li>
+          <li>전국정당추진특별위원회 출범식 (11:00, 의원회관 대회의실)</li>
+        </ul>
+      </div>
+      <div class="notice-group">
+        <div class="notice-label">국민의힘</div>
+        <ul class="sched-list">
+          <li>의원총회 (11:00, 일몰법 8건 필리버스터 방침 최종 결정) — 파병 동의안 제외 전건 필리버스터 방침</li>
+        </ul>
+      </div>
     </div>
 
     <div class="sched-section">
