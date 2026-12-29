@@ -31,7 +31,6 @@
   --c-econ-fg: #72532A;
   --accent: #141413;
   --accent-fg: #F9F8F4;
-  --check-done: #2B594C;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -52,7 +51,6 @@
     --c-econ-fg: #D4B284;
     --accent: #F2F0EA;
     --accent-fg: #141413;
-    --check-done: #6DB39A;
   }
 }
 
@@ -82,21 +80,30 @@ html, body {
   padding-bottom: 14px;
 }
 
-.meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
 .title-row {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.title-date {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--sub);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 5px;
 }
 
 h1 {
@@ -106,12 +113,6 @@ h1 {
   font-size: 30px;
   letter-spacing: -0.025em;
   line-height: 1.2;
-}
-
-.progress-note {
-  font-size: 13px;
-  color: var(--sub);
-  white-space: nowrap;
 }
 
 .tabs-wrap {
@@ -221,22 +222,20 @@ h1 {
 
 .news-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 44px;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "meta     read"
-    "headline read"
-    "actions  read";
+    "meta"
+    "headline"
+    "actions";
   align-items: center;
-  column-gap: 6px;
   row-gap: 6px;
-  padding: 10px 4px 10px 10px;
+  padding: 10px 2px 10px 10px;
   border-bottom: 1px solid var(--rule);
-  transition: opacity 0.18s;
 }
 @media (min-width: 720px) {
   .news-row {
-    grid-template-columns: max-content minmax(0, 1fr) auto 44px;
-    grid-template-areas: "meta headline actions read";
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+    grid-template-areas: "meta headline actions";
     column-gap: 10px;
     row-gap: 0;
   }
@@ -322,41 +321,6 @@ h1 {
   line-height: 1;
 }
 .news-row:last-child { border-bottom: none; }
-.news-row.read { opacity: 0.5; }
-.news-row.read .headline { text-decoration: line-through; text-decoration-color: var(--muted); }
-
-.read-btn {
-  appearance: none;
-  background: none;
-  border: none;
-  grid-area: read;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: var(--muted);
-}
-.read-btn:active { transform: scale(0.9); }
-.read-circle {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 1.6px solid currentColor;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-.news-row.read .read-circle {
-  background: var(--check-done);
-  border-color: var(--check-done);
-  color: #FFFFFF;
-}
 
 /* Schedule panel */
 .sched-section {
@@ -645,13 +609,12 @@ h1 {
 <body>
 <div class="wrap">
   <header class="masthead">
-    <div class="meta-row">
-      <span>2026년 12월 29일 (화)</span>
-      <span>10:08 기준 갱신</span>
-    </div>
     <div class="title-row">
       <h1>일일 브리핑</h1>
-      <span class="progress-note" id="readProgress" hidden>읽음 0 / 14</span>
+      <span class="title-date">2026.12.29 (화)</span>
+    </div>
+    <div class="meta-row">
+      <span>10:08 기준 갱신</span>
     </div>
   </header>
 
@@ -944,47 +907,40 @@ h1 {
     <div class="sec-block">
       <h2 class="sec-head">1면 탑기사 <span class="sec-count" id="countTop">7건</span></h2>
       <div class="news-list" id="listTop">
-        <div class="news-row" data-key="read:20261229:top:0">
+        <div class="news-row">
           <div class="row-meta"><span class="press">조선</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/023/0004018054"><span class="headline">‘탄핵 당론’ 주도해놓고 책임은 안 지겠다는 與대표</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004018054" aria-label="기사 바로가기: ‘탄핵 당론’ 주도해놓고 책임은 안 지겠다는 與대표">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:top:1">
+        <div class="news-row">
           <div class="row-meta"><span class="press">중앙</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/025/0003575779"><span class="headline">대학생 “토론 청취는 소통 아니다”…질책받고 한마디도 못 한 민주당</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/025/0003575779" aria-label="기사 바로가기: 대학생 “토론 청취는 소통 아니다”…질책받고 한마디도 못 한 민주당">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:top:2">
+        <div class="news-row">
           <div class="row-meta"><span class="press">동아</span><span class="category">세계</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/020/0003773065"><span class="headline">이번엔 쿠바 공습, 고삐 풀린 트럼프 패권주의</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003773065" aria-label="기사 바로가기: 이번엔 쿠바 공습, 고삐 풀린 트럼프 패권주의">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:top:3">
+        <div class="news-row">
           <div class="row-meta"><span class="press">한겨레</span><span class="category">세계</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/028/0002838865"><span class="headline">트럼프 “쿠바는 독재정권, 존속해선 안돼”…정권교체 의지 내비쳐</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/028/0002838865" aria-label="기사 바로가기: 트럼프 “쿠바는 독재정권, 존속해선 안돼”…정권교체 의지 내비쳐">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:top:4">
+        <div class="news-row">
           <div class="row-meta"><span class="press">경향</span><span class="category">세계</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/032/0003491822"><span class="headline">쿠바까지…트럼프 ‘8개국째 공격’</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/032/0003491822" aria-label="기사 바로가기: 쿠바까지…트럼프 ‘8개국째 공격’">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:top:5">
+        <div class="news-row">
           <div class="row-meta"><span class="press">매경</span><span class="category">경제</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/009/0005783801"><span class="headline">AI비서 민원 폭주에 … 정부 '전화 끊을 권리' 추진</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005783801" aria-label="기사 바로가기: AI비서 민원 폭주에 … 정부 '전화 끊을 권리' 추진">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:top:6">
+        <div class="news-row">
           <div class="row-meta"><span class="press">한경</span><span class="category">경제</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/015/0005370577"><span class="headline">IMF 쇼크가 오히려 '약' 됐다는데…30년째 풀지 못한 숙제</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005370577" aria-label="기사 바로가기: IMF 쇼크가 오히려 '약' 됐다는데…30년째 풀지 못한 숙제">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
       </div>
     </div>
@@ -992,47 +948,40 @@ h1 {
     <div class="sec-block">
       <h2 class="sec-head">사설 <span class="sec-count" id="countEd">7건</span></h2>
       <div class="news-list" id="listEd">
-        <div class="news-row" data-key="read:20261229:ed:0">
+        <div class="news-row">
           <div class="row-meta"><span class="press">조선</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/023/0004017979"><span class="headline">[사설] 탄핵 결정은 자기 몫, 책임은 남의 몫이라는 與 대표</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004017979" aria-label="기사 바로가기: [사설] 탄핵 결정은 자기 몫, 책임은 남의 몫이라는 與 대표">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:ed:1">
+        <div class="news-row">
           <div class="row-meta"><span class="press">중앙</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/025/0003575775"><span class="headline">[사설] 탄핵 밀어붙여 놓고 책임질 일 아니라는 여당 대표</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/025/0003575775" aria-label="기사 바로가기: [사설] 탄핵 밀어붙여 놓고 책임질 일 아니라는 여당 대표">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:ed:2">
+        <div class="news-row">
           <div class="row-meta"><span class="press">동아</span><span class="category">세계</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/020/0003772982"><span class="headline">[사설] 美, 쿠바 공습… ‘트럼프 남은 2년’ 이런 장면 몇 번 더 보게 될까</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003772982" aria-label="기사 바로가기: [사설] 美, 쿠바 공습… ‘트럼프 남은 2년’ 이런 장면 몇 번 더 보게 될까">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:ed:3">
+        <div class="news-row">
           <div class="row-meta"><span class="press">한겨레</span><span class="category">세계</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/028/0002838921"><span class="headline">[사설] 트럼프의 불법적 쿠바 공격, 단호히 규탄한다</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/028/0002838921" aria-label="기사 바로가기: [사설] 트럼프의 불법적 쿠바 공격, 단호히 규탄한다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:ed:4">
+        <div class="news-row">
           <div class="row-meta"><span class="press">경향</span><span class="category">세계</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/032/0003491714"><span class="headline">[사설] 미 의회도 초당적으로 반대한 트럼프 정부의 쿠바 공습 규탄한다</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/032/0003491714" aria-label="기사 바로가기: [사설] 미 의회도 초당적으로 반대한 트럼프 정부의 쿠바 공습 규탄한다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:ed:5">
+        <div class="news-row">
           <div class="row-meta"><span class="press">매경</span><span class="category">사회</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/009/0005783688"><span class="headline">AI 시대 못 따라가는 국교위 존재이유 있나 [사설]</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005783688" aria-label="기사 바로가기: AI 시대 못 따라가는 국교위 존재이유 있나 [사설]">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
-        <div class="news-row" data-key="read:20261229:ed:6">
+        <div class="news-row">
           <div class="row-meta"><span class="press">한경</span><span class="category">경제</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/015/0005370706"><span class="headline">[사설] 청년 분노 달래려는 당·정…어설픈 일자리 대책으론 수습 못한다</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005370706" aria-label="기사 바로가기: [사설] 청년 분노 달래려는 당·정…어설픈 일자리 대책으론 수습 못한다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <button class="read-btn" type="button" aria-label="읽음 표시"><span class="read-circle"></span></button>
         </div>
       </div>
     </div>
@@ -1073,36 +1022,6 @@ h1 {
     var savedTab = sessionStorage.getItem('activeTab');
     if (savedTab && document.getElementById('panel-' + savedTab)) switchTab(savedTab);
   } catch (e) {}
-
-  var rows = document.querySelectorAll('.news-row');
-
-  // Read state (persisted per key in localStorage)
-  var progressEl = document.getElementById('readProgress');
-  function refreshProgress() {
-    var done = 0;
-    rows.forEach(function(r) {
-      var isRead = false;
-      try { isRead = localStorage.getItem(r.dataset.key) === '1'; } catch (e) {}
-      r.classList.toggle('read', isRead);
-      var circle = r.querySelector('.read-circle');
-      circle.textContent = isRead ? '✓' : '';
-      if (isRead) done++;
-    });
-    progressEl.textContent = '읽음 ' + done + ' / ' + rows.length;
-    progressEl.hidden = rows.length === 0;
-  }
-  rows.forEach(function(r) {
-    var btn = r.querySelector('.read-btn');
-    btn.addEventListener('click', function() {
-      var next = !r.classList.contains('read');
-      try {
-        if (next) localStorage.setItem(r.dataset.key, '1');
-        else localStorage.removeItem(r.dataset.key);
-      } catch (e) {}
-      refreshProgress();
-    });
-  });
-  refreshProgress();
 
   // Lightbox for weather / fortune / graphics (grouped per panel, swipeable)
   var lb = document.getElementById('lightbox');
