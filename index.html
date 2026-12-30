@@ -13,7 +13,7 @@
 
   Chosen: Broadsheet newspaper rack — matches the minimalist morning-brief print aesthetic approved for daily 05:00 editions.
   Ground: #FAF8F3 (light) / #121211 (dark). Economist/Monocle-style editorial system: Hahmlet + Pretendard, hairline rules,
-  muted point colors only (blue/red/gray-green community highlights, red for 단독·속보).
+  muted point colors only (blue/red/gray-green community highlights).
 */
 :root {
   --bg: #FAF8F3;
@@ -32,11 +32,11 @@
   --c-econ-fg: #72532A;
   --accent: #141413;
   --accent-fg: #FAF8F3;
-  --topbar-h: 52px;
+  --topbar-h: 54px;
   --topbar-bg: rgba(250, 248, 243, 0.94);
 }
 @media (min-width: 900px) {
-  :root { --topbar-h: 58px; }
+  :root { --topbar-h: 62px; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -105,7 +105,7 @@ h1 {
   margin: 0;
   font-family: Hahmlet, serif;
   font-weight: 700;
-  font-size: 17px;
+  font-size: 20px;
   letter-spacing: -0.03em;
   line-height: 1.2;
   white-space: nowrap;
@@ -311,8 +311,8 @@ h1 {
 .headline {
   font-family: Hahmlet, "Noto Serif KR", serif;
   font-weight: 700;
-  font-size: 18px;
-  line-height: 1.38;
+  font-size: 19.5px;
+  line-height: 1.36;
   letter-spacing: -0.02em;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -757,8 +757,8 @@ h1 {
   margin: 0 0 8px;
   font-family: Hahmlet, "Noto Serif KR", serif;
   font-weight: 700;
-  font-size: 18px;
-  line-height: 1.38;
+  font-size: 19.5px;
+  line-height: 1.36;
   letter-spacing: -0.02em;
   color: var(--sm-ink);
   word-break: keep-all;
@@ -947,8 +947,8 @@ h1 {
   margin: 0;
   font-family: Hahmlet, "Noto Serif KR", serif;
   font-weight: 700;
-  font-size: 18px;
-  line-height: 1.38;
+  font-size: 19.5px;
+  line-height: 1.36;
   letter-spacing: -0.02em;
   color: var(--sm-ink);
   word-break: keep-all;
@@ -970,7 +970,7 @@ h1 {
 }
 .cm-sum--limit { color: var(--sm-muted); font-size: 13px; }
 
-/* ── 이슈기사 (네이버 뉴스 · 전날 05:00 ~ 당일 05:00 기준) ─────────── */
+/* ── 이슈기사 (네이버 뉴스 · 전날 05:00 ~ 당일 05:00 기준 · 코레일→철도→국토부→국토교통위→공공기관 묶음) ─────────── */
 .is-list { margin: 0; }
 .is-item {
   padding: 22px 0 20px;
@@ -987,35 +987,30 @@ h1 {
   line-height: 1.4;
   color: var(--sm-muted);
 }
-.is-tag {
-  display: inline-flex;
+.is-groups { margin: 0; }
+.is-group { margin: 0 0 22px; }
+.is-group:last-child { margin-bottom: 0; }
+/* 이슈기사 묶음 헤더: 커뮤니티 묶음 헤더(.cm-cat)와 같은 톤다운 하이라이트 — 점·아이콘·건수 없이 텍스트만 */
+.is-group-head {
+  display: flex;
   align-items: center;
-  padding: 2px 6px;
-  border: 1px solid #D3D8DD;
-  border-radius: 3px;
-  background: #ECEEF0;
-  color: #46525E;
+  margin: 0 0 2px;
+  padding: 9px 12px;
+  border: 1px solid #E2DDD2;
+  border-left: 3px solid var(--sm-sub);
+  border-radius: 4px;
+  background: #F1EEE7;
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-.is-tag--hot {
-  border-color: #E0BDB8;
-  background: #F3E2DF;
-  color: #8E3B32;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  color: var(--sm-ink);
 }
 @media (prefers-color-scheme: dark) {
-  .is-tag { border-color: #39424B; background: #22272D; color: #B9C2CC; }
-  .is-tag--hot { border-color: #533331; background: #33201E; color: #E7B3AA; }
+  .is-group-head { border-color: #2C2B27; border-left-color: #A9A498; background: #1C1B19; }
 }
-.is-topic {
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--sm-sub);
-}
+.is-group-head + .is-list .is-item:first-child { padding-top: 16px; }
 .is-press {
   display: inline-flex;
   align-items: center;
@@ -1023,12 +1018,6 @@ h1 {
   font-weight: 500;
   color: var(--sm-muted);
   white-space: nowrap;
-}
-.is-press::before {
-  content: "";
-  width: 1px;
-  height: 10px;
-  background: var(--sm-rule);
 }
 .is-time {
   font-weight: 500;
@@ -1051,8 +1040,8 @@ h1 {
   margin: 0;
   font-family: Hahmlet, "Noto Serif KR", serif;
   font-weight: 700;
-  font-size: 18px;
-  line-height: 1.38;
+  font-size: 19.5px;
+  line-height: 1.36;
   letter-spacing: -0.02em;
   color: var(--sm-ink);
   word-break: keep-all;
@@ -1093,7 +1082,8 @@ h1 {
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0; }
   .topbar { padding: 0 24px; }
   .title-row { gap: 8px; }
-  h1 { font-size: 19px; letter-spacing: -0.025em; }
+  h1 { font-size: 22px; letter-spacing: -0.025em; }
+  .headline, .sm-title, .cm-title, .is-title { font-size: 20px; }
   .title-date { font-size: 12px; letter-spacing: -0.01em; }
   .meta-row {
     display: flex;
@@ -1177,382 +1167,357 @@ h1 {
 
   <!-- Tab 2: 이슈기사 (네이버 뉴스) -->
   <section class="panel" id="panel-issues">
-    <div class="is-list">
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">부정·이슈</span>
-          <span class="is-topic">코레일 · 철도</span>
-          <span class="is-press">세계일보</span>
-          <span class="is-time">12/30 11:02</span>
+    <div class="is-groups">
+      <section class="is-group" role="group" aria-label="코레일">
+        <h2 class="is-group-head">코레일</h2>
+        <div class="is-list">
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">세계일보</span>
+              <span class="is-time">12/30 11:02</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/022/0004186876" target="_blank" rel="noopener">[단독] 열차가 만든 전기 놓고 코레일·한전 다툼…전기위, 한전 손 들어줬다</a></h3>
+                <p class="is-sum">코레일이 회생전력 계량기 교체와 전기요금 차액 반환을 요구했지만 전기위원회가 기각해 한전 손을 들어줬다. 열차 감속 때 생긴 전기 중 연 164GWh(약 300억원어치)가 대가 없이 한전 전력망으로 넘어간다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/022/0004186876" target="_blank" rel="noopener" aria-label="기사열기: [단독] 열차가 만든 전기 놓고 코레일·한전 다툼…전기위, 한전 손 들어줬다">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/022/0004186876" target="_blank" rel="noopener">[단독] 열차가 만든 전기 놓고 코레일·한전 다툼…전기위, 한전 손 들어줬다</a></h3>
-            <p class="is-sum">코레일이 회생전력 계량기 교체와 전기요금 차액 반환을 요구했지만 전기위원회가 기각해 한전 손을 들어줬다. 열차 감속 때 생긴 전기 중 연 164GWh(약 300억원어치)가 대가 없이 한전 전력망으로 넘어간다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/022/0004186876" target="_blank" rel="noopener" aria-label="기사열기: [단독] 열차가 만든 전기 놓고 코레일·한전 다툼…전기위, 한전 손 들어줬다">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+      </section>
+      <section class="is-group" role="group" aria-label="철도">
+        <h2 class="is-group-head">철도</h2>
+        <div class="is-list">
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">연합뉴스</span>
+              <span class="is-time">12/30 15:21</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/001/0016528306" target="_blank" rel="noopener">충북도 &quot;KTX세종역 신설 반대…오송역 기능 축소 절대 안돼&quot;</a></h3>
+                <p class="is-sum">제5차 국가철도망에 고속철도 세종연결선이 반영되자 충북도가 입장문을 내 KTX 세종역 신설에 반대하고 오송역 관문 기능 축소를 우려했다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/001/0016528306" target="_blank" rel="noopener" aria-label="기사열기: 충북도 &quot;KTX세종역 신설 반대…오송역 기능 축소 절대 안돼&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">데일리안</span>
+              <span class="is-time">12/30 17:14</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/119/0003172465" target="_blank" rel="noopener">[기획]경기도, 국가계획 반영 29개 신규 철도사업 조기 추진...사업실행에 의문</a></h3>
+                <p class="is-sum">경기도가 5차 국가철도망에 반영된 29개 신규 철도사업 조기 추진에 나섰지만, 4차 계획 신규사업 44개 중 추진 확정은 18개(40.9%)뿐이어서 사업 실행력에 의문이 제기된다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/119/0003172465" target="_blank" rel="noopener" aria-label="기사열기: [기획]경기도, 국가계획 반영 29개 신규 철도사업 조기 추진...사업실행에 의문">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">부정·이슈</span>
-          <span class="is-topic">국토부 · 철도</span>
-          <span class="is-press">뉴스1</span>
-          <span class="is-time">12/30 17:37</span>
+      </section>
+      <section class="is-group" role="group" aria-label="국토부">
+        <h2 class="is-group-head">국토부</h2>
+        <div class="is-list">
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">뉴스1</span>
+              <span class="is-time">12/30 17:37</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/421/0009373383" target="_blank" rel="noopener">국토부 &quot;15~20년 철도 집중투자 필요&quot;…전문가들 수요·재원 우려</a></h3>
+                <p class="is-sum">국토부가 제5차 국가철도망(103조6000억원) 토론회에서 15~20년 집중투자가 필요하다고 밝혔으나, 전문가들은 한정된 재원과 노선별 수요·운영비를 고려한 신중 투자를 주문했다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/421/0009373383" target="_blank" rel="noopener" aria-label="기사열기: 국토부 &quot;15~20년 철도 집중투자 필요&quot;…전문가들 수요·재원 우려">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">경향신문</span>
+              <span class="is-time">12/30 14:31</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/032/0003492162" target="_blank" rel="noopener">인천공항 5단계 확장, 결국 ‘계획 검토’에 그쳐···“혼잡 책임은 국토부 몫”</a></h3>
+                <p class="is-sum">국토부가 제7차 공항개발 종합계획에 인천공항 5단계 확장을 반영하지 않고 &#x27;계획 검토&#x27;만 담았다. 인천시민단체는 2028년부터 혼잡이 빚어지면 책임은 국토부에 있다고 비판했다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/032/0003492162" target="_blank" rel="noopener" aria-label="기사열기: 인천공항 5단계 확장, 결국 ‘계획 검토’에 그쳐···“혼잡 책임은 국토부 몫”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">JTBC</span>
+              <span class="is-time">12/30 19:55</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/437/0000528114" target="_blank" rel="noopener">[단독] &#x27;신차 의무&#x27; 페달 오조작 방지 장치…사실상 무용지물?</a></h3>
+                <p class="is-sum">국토부가 2029년부터 신차에 의무 장착하기로 한 페달 오조작 방지 장치는 정지 상태·전후방 장애물·급가속 조건에서만 작동해, 실제 사고에선 거의 작동하지 않는다는 연구보고서를 JTBC가 입수했다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/437/0000528114" target="_blank" rel="noopener" aria-label="기사열기: [단독] &#x27;신차 의무&#x27; 페달 오조작 방지 장치…사실상 무용지물?">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">매일경제</span>
+              <span class="is-time">12/30 14:38</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/009/0005784708" target="_blank" rel="noopener">“명절 선물은 조합 돈으로, 300억은 시공사에서”…정비사업장 244건 적발</a></h3>
+                <p class="is-sum">국토부가 전국 재개발·재건축 정비사업장 16곳을 점검해 15곳에서 244건의 위반을 적발했다. 조합 예산을 명절 선물에 쓰거나 시공사에서 300억원을 차입하고 신고하지 않은 사례 등이 포함됐다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/009/0005784708" target="_blank" rel="noopener" aria-label="기사열기: “명절 선물은 조합 돈으로, 300억은 시공사에서”…정비사업장 244건 적발">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">뉴스1</span>
+              <span class="is-time">12/30 17:35</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/421/0009373380" target="_blank" rel="noopener">커넥티드카 &#x27;백도어&#x27; 막는다는데…데이터 해외 이전은 &#x27;사각지대&#x27;</a></h3>
+                <p class="is-sum">국토부가 커넥티드카 백도어 사전 점검과 해킹 처벌 강화를 담은 자동차관리법 개정에 나섰지만, 국정감사에서 논란이 된 차량 데이터의 해외 이전 규제는 빠졌다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/421/0009373380" target="_blank" rel="noopener" aria-label="기사열기: 커넥티드카 &#x27;백도어&#x27; 막는다는데…데이터 해외 이전은 &#x27;사각지대&#x27;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">경향신문</span>
+              <span class="is-time">12/30 16:45</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/032/0003492211" target="_blank" rel="noopener">[속보]서초구, 반포현대에 재초환 부담금 174억 부과···조합원 1인당 2억1850만원</a></h3>
+                <p class="is-sum">서초구가 반포현대 재건축 조합에 재건축초과이익환수제 부담금 약 174억8000만원(조합원 1인당 평균 2억1850만원)을 부과했다. 강남권 재건축 단지에 부담금이 실제 부과된 것은 처음이다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/032/0003492211" target="_blank" rel="noopener" aria-label="기사열기: [속보]서초구, 반포현대에 재초환 부담금 174억 부과···조합원 1인당 2억1850만원">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/421/0009373383" target="_blank" rel="noopener">국토부 &quot;15~20년 철도 집중투자 필요&quot;…전문가들 수요·재원 우려</a></h3>
-            <p class="is-sum">국토부가 제5차 국가철도망(103조6000억원) 토론회에서 15~20년 집중투자가 필요하다고 밝혔으나, 전문가들은 한정된 재원과 노선별 수요·운영비를 고려한 신중 투자를 주문했다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/421/0009373383" target="_blank" rel="noopener" aria-label="기사열기: 국토부 &quot;15~20년 철도 집중투자 필요&quot;…전문가들 수요·재원 우려">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+      </section>
+      <section class="is-group" role="group" aria-label="국토교통위">
+        <h2 class="is-group-head">국토교통위</h2>
+        <div class="is-list">
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">프레시안</span>
+              <span class="is-time">12/30 10:57</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/002/0002472622" target="_blank" rel="noopener">부승찬 의원, 민간임대주택 보증보험 관리 강화 법안 대표발의</a></h3>
+                <p class="is-sum">부승찬 의원이 민간임대주택 보증보험 가입 관리·감독을 강화하는 법안을 발의했다. 국토교통위 국정감사에서 서울시 청년안심주택 4개 사업장 모두 보증보험에 가입하지 않은 사례가 지적된 데 따른 것이다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/002/0002472622" target="_blank" rel="noopener" aria-label="기사열기: 부승찬 의원, 민간임대주택 보증보험 관리 강화 법안 대표발의">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">MBN</span>
+              <span class="is-time">12/30 17:03</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/057/0001984859" target="_blank" rel="noopener">내년부터 건설 공사대금 노동자·자재업체에 직접 지급…체불 막는다</a></h3>
+                <p class="is-sum">국토교통위 소속 염태영 의원은 내년 1월 1일부터 일정 규모 이상 건설공사 대금이 원·하청 계좌를 거치지 않고 노동자·자재업체에 직접 지급된다고 밝혔다. 국토부는 전자대금지급시스템 5종을 지정했다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/057/0001984859" target="_blank" rel="noopener" aria-label="기사열기: 내년부터 건설 공사대금 노동자·자재업체에 직접 지급…체불 막는다">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">갈등</span>
-          <span class="is-topic">철도 · 국토부</span>
-          <span class="is-press">연합뉴스</span>
-          <span class="is-time">12/30 15:21</span>
+      </section>
+      <section class="is-group" role="group" aria-label="공공기관">
+        <h2 class="is-group-head">공공기관</h2>
+        <div class="is-list">
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">이데일리</span>
+              <span class="is-time">12/30 08:26</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/018/0006432561" target="_blank" rel="noopener">[단독] &quot;지방 간다고요?&quot;...공공기관 신입들 줄줄이 입사 포기</a></h3>
+                <p class="is-sum">세종 이전이 확정된 예금보험공사 신입 합격자 35명 중 8명, 신용회복위원회는 40명 중 3명이 입사를 포기했다. 지방이전에 따른 인재 유출 우려가 현실화하는 모습이다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/018/0006432561" target="_blank" rel="noopener" aria-label="기사열기: [단독] &quot;지방 간다고요?&quot;...공공기관 신입들 줄줄이 입사 포기">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">이데일리</span>
+              <span class="is-time">12/30 09:30</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/018/0006432615" target="_blank" rel="noopener">[단독] &#x27;공제회 9곳 본사 전북&#x27; 못 박는다…법 개정안 무더기 발의</a></h3>
+                <p class="is-sum">정부의 공제회 전북 이전 발표 6일 만에 전북 지역구 의원들이 공제회법 개정안 9건을 발의해 본사 소재지를 전북으로 못 박으려 한다. 비용 추계·검증 없는 입법이란 비판이 나온다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/018/0006432615" target="_blank" rel="noopener" aria-label="기사열기: [단독] &#x27;공제회 9곳 본사 전북&#x27; 못 박는다…법 개정안 무더기 발의">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">서울경제</span>
+              <span class="is-time">12/30 16:10</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/011/0004698066" target="_blank" rel="noopener">[단독] “한은 세종으로 옮기면 정부 세입 5000억 이상 감소”</a></h3>
+                <p class="is-sum">한국은행이 세종 신청사(6900억원 추산)를 짓고 이전하면 40년간 정부 세입이 약 5227억원 줄어든다는 분석이 나왔다. 감가상각으로 한은 이익이 줄어 법인세·국고 납입금이 감소하는 구조다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/011/0004698066" target="_blank" rel="noopener" aria-label="기사열기: [단독] “한은 세종으로 옮기면 정부 세입 5000억 이상 감소”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">헤럴드경제</span>
+              <span class="is-time">12/30 17:11</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/016/0002743573" target="_blank" rel="noopener">[단독] 국힘, ‘지방이전’ 기관 노조 만난다…31일 긴급 간담회</a></h3>
+                <p class="is-sum">국민의힘이 31일 &#x27;원칙없는 지방이전, 이대로 괜찮은가&#x27; 긴급 간담회를 열어 농협·수협 등 이전 대상 기관 노조의 의견을 듣는다. 이전 기준 공개를 요구할 예정이다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/016/0002743573" target="_blank" rel="noopener" aria-label="기사열기: [단독] 국힘, ‘지방이전’ 기관 노조 만난다…31일 긴급 간담회">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">조선일보</span>
+              <span class="is-time">12/30 18:23</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/023/0004018410" target="_blank" rel="noopener">[단독] ‘재계 저승사자’ 서울국세청 조사4국, 그랜드코리아레저 세무조사</a></h3>
+                <p class="is-sum">서울지방국세청 조사4국이 29일 문체부 산하 공기업 그랜드코리아레저(GKL) 본사에 60여 명을 보내 세무조사에 착수했다. 윤두현 사장이 전 정부에서 임명돼 야권이 표적 조사 의혹을 제기했다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/023/0004018410" target="_blank" rel="noopener" aria-label="기사열기: [단독] ‘재계 저승사자’ 서울국세청 조사4국, 그랜드코리아레저 세무조사">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">파이낸셜뉴스</span>
+              <span class="is-time">12/30 18:24</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/014/0005626890" target="_blank" rel="noopener">서울연구원 &quot;공공기관 153곳 옮겨도 수도권 인구 순유입 되레 4배 늘어&quot;</a></h3>
+                <p class="is-sum">서울연구원 분석에 따르면 1차 공공기관 이전 뒤 수도권 인구 순유입이 연평균 1만3000명에서 5만2000명으로 4배 늘었다. 2차 이전(174곳) 전에 인구분산·비용 효과 검증이 필요하다는 지적이다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/014/0005626890" target="_blank" rel="noopener" aria-label="기사열기: 서울연구원 &quot;공공기관 153곳 옮겨도 수도권 인구 순유입 되레 4배 늘어&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">세계일보</span>
+              <span class="is-time">12/30 06:02</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/022/0004186790" target="_blank" rel="noopener">1523억 쓴 국민체육진흥공단, 지원 中企 폐업도 몰라</a></h3>
+                <p class="is-sum">국민체육진흥공단이 5년간 스포츠 중소기업 육성에 1523억원을 집행했지만 지원 종료 기업의 폐업·휴업 현황조차 파악하지 못했고, 경쟁력 강화 지표 달성률은 23.3%에 그쳤다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/022/0004186790" target="_blank" rel="noopener" aria-label="기사열기: 1523억 쓴 국민체육진흥공단, 지원 中企 폐업도 몰라">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">매경이코노미</span>
+              <span class="is-time">12/30 16:25</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/024/0000110700" target="_blank" rel="noopener">인건비 5000억 부풀린 ‘건보공단’…국민 보험료로 ‘임금 잔치’</a></h3>
+                <p class="is-sum">감사원 감사 결과 건보공단은 2016~2023년 5·6급 직원을 4급으로 부풀려 총인건비 5192억원을 과다 집행한 것으로 드러났다. 지적이 없자 임금인상 기회로 삼았다는 설명이다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/024/0000110700" target="_blank" rel="noopener" aria-label="기사열기: 인건비 5000억 부풀린 ‘건보공단’…국민 보험료로 ‘임금 잔치’">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">디지털타임스</span>
+              <span class="is-time">12/30 14:37</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/029/0003067059" target="_blank" rel="noopener">건보 노조 ‘10년전 성과급 소급제재’ 반발…“감사원 강압·표적감사”</a></h3>
+                <p class="is-sum">국민건강보험노조가 감사원의 건보공단 총인건비 감사 결과에 반발해 &#x27;장기간 중복감사·표적감사·노사 자율교섭권 침해&#x27;라며 철회를 요구했다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/029/0003067059" target="_blank" rel="noopener" aria-label="기사열기: 건보 노조 ‘10년전 성과급 소급제재’ 반발…“감사원 강압·표적감사”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">조세일보</span>
+              <span class="is-time">12/30 10:01</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/123/0002397159" target="_blank" rel="noopener">정치후원 독려한 산은은 서울, 독립성 외친 한은은 세종…엇갈린 지방 이전 잣대</a></h3>
+                <p class="is-sum">산업은행은 서울에 남기고 한국은행은 세종으로 옮기는 등 지방이전 잣대가 엇갈린 가운데, 산은 노조가 이전 저지 과정에서 민주당 의원 후원과 당원 가입을 독려한 사실이 드러나 정치적 형평성 논란이 커지고 있다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/123/0002397159" target="_blank" rel="noopener" aria-label="기사열기: 정치후원 독려한 산은은 서울, 독립성 외친 한은은 세종…엇갈린 지방 이전 잣대">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">노컷뉴스</span>
+              <span class="is-time">12/30 14:52</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/079/0004225296" target="_blank" rel="noopener">방미심위 &quot;공공기관 아닌데 지방이전?&quot;…청와대 앞으로</a></h3>
+                <p class="is-sum">2차 공공기관 이전 대상에 포함된 방송미디어통신심의위원회 노조가 청와대 앞 기자회견을 열고 법적 근거 없는 강제 이전이라며 철회를 촉구했다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/079/0004225296" target="_blank" rel="noopener" aria-label="기사열기: 방미심위 &quot;공공기관 아닌데 지방이전?&quot;…청와대 앞으로">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">부산일보</span>
+              <span class="is-time">12/30 15:11</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/082/0001414173" target="_blank" rel="noopener">공공기관 이전 홀대에 성난 경남… 각계 “재검토 촉구” 성명 확산</a></h3>
+                <p class="is-sum">경남도 지방시대위원회와 시군의장협의회 등이 잇따라 2차 공공기관 이전 계획의 재검토를 촉구하는 입장문을 냈다. 경남 홀대 논란이 확산하는 모양새다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/082/0001414173" target="_blank" rel="noopener" aria-label="기사열기: 공공기관 이전 홀대에 성난 경남… 각계 “재검토 촉구” 성명 확산">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">더팩트</span>
+              <span class="is-time">12/30 16:07</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/629/0000566656" target="_blank" rel="noopener">내년 통합 앞둔 인천공항 자회사…박남춘 &#x27;일방통행식 소통&#x27;에 비판 목소리</a></h3>
+                <p class="is-sum">인천공항공사 자회사 통합을 앞두고 국토부가 일부 노조와만 간담회를 하고, 박남춘 사장 취임 뒤 일부 노조와의 교섭이 중단돼 &#x27;일방통행식 소통&#x27; 비판이 제기됐다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/629/0000566656" target="_blank" rel="noopener" aria-label="기사열기: 내년 통합 앞둔 인천공항 자회사…박남춘 &#x27;일방통행식 소통&#x27;에 비판 목소리">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">경향신문</span>
+              <span class="is-time">12/30 13:02</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/032/0003492144" target="_blank" rel="noopener">‘생태 명소’에 레미콘 공장 짓겠다는 LH···주민들 “이전 계획 철회하라” 갈등 고조</a></h3>
+                <p class="is-sum">LH가 고양 창릉천변 생태 명소 예정지에 레미콘 공장 이전을 추진하자 주민들이 주거·생태 환경 악화를 우려하며 철회를 요구하고 나섰다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/032/0003492144" target="_blank" rel="noopener" aria-label="기사열기: ‘생태 명소’에 레미콘 공장 짓겠다는 LH···주민들 “이전 계획 철회하라” 갈등 고조">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/001/0016528306" target="_blank" rel="noopener">충북도 &quot;KTX세종역 신설 반대…오송역 기능 축소 절대 안돼&quot;</a></h3>
-            <p class="is-sum">제5차 국가철도망에 고속철도 세종연결선이 반영되자 충북도가 입장문을 내 KTX 세종역 신설에 반대하고 오송역 관문 기능 축소를 우려했다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/001/0016528306" target="_blank" rel="noopener" aria-label="기사열기: 충북도 &quot;KTX세종역 신설 반대…오송역 기능 축소 절대 안돼&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">부정·이슈</span>
-          <span class="is-topic">철도</span>
-          <span class="is-press">데일리안</span>
-          <span class="is-time">12/30 17:14</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/119/0003172465" target="_blank" rel="noopener">[기획]경기도, 국가계획 반영 29개 신규 철도사업 조기 추진...사업실행에 의문</a></h3>
-            <p class="is-sum">경기도가 5차 국가철도망에 반영된 29개 신규 철도사업 조기 추진에 나섰지만, 4차 계획 신규사업 44개 중 추진 확정은 18개(40.9%)뿐이어서 사업 실행력에 의문이 제기된다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/119/0003172465" target="_blank" rel="noopener" aria-label="기사열기: [기획]경기도, 국가계획 반영 29개 신규 철도사업 조기 추진...사업실행에 의문">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">부정·이슈</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">이데일리</span>
-          <span class="is-time">12/30 08:26</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/018/0006432561" target="_blank" rel="noopener">[단독] &quot;지방 간다고요?&quot;...공공기관 신입들 줄줄이 입사 포기</a></h3>
-            <p class="is-sum">세종 이전이 확정된 예금보험공사 신입 합격자 35명 중 8명, 신용회복위원회는 40명 중 3명이 입사를 포기했다. 지방이전에 따른 인재 유출 우려가 현실화하는 모습이다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/018/0006432561" target="_blank" rel="noopener" aria-label="기사열기: [단독] &quot;지방 간다고요?&quot;...공공기관 신입들 줄줄이 입사 포기">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">부정·이슈</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">이데일리</span>
-          <span class="is-time">12/30 09:30</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/018/0006432615" target="_blank" rel="noopener">[단독] &#x27;공제회 9곳 본사 전북&#x27; 못 박는다…법 개정안 무더기 발의</a></h3>
-            <p class="is-sum">정부의 공제회 전북 이전 발표 6일 만에 전북 지역구 의원들이 공제회법 개정안 9건을 발의해 본사 소재지를 전북으로 못 박으려 한다. 비용 추계·검증 없는 입법이란 비판이 나온다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/018/0006432615" target="_blank" rel="noopener" aria-label="기사열기: [단독] &#x27;공제회 9곳 본사 전북&#x27; 못 박는다…법 개정안 무더기 발의">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">부정·이슈</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">서울경제</span>
-          <span class="is-time">12/30 16:10</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/011/0004698066" target="_blank" rel="noopener">[단독] “한은 세종으로 옮기면 정부 세입 5000억 이상 감소”</a></h3>
-            <p class="is-sum">한국은행이 세종 신청사(6900억원 추산)를 짓고 이전하면 40년간 정부 세입이 약 5227억원 줄어든다는 분석이 나왔다. 감가상각으로 한은 이익이 줄어 법인세·국고 납입금이 감소하는 구조다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/011/0004698066" target="_blank" rel="noopener" aria-label="기사열기: [단독] “한은 세종으로 옮기면 정부 세입 5000억 이상 감소”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">갈등</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">헤럴드경제</span>
-          <span class="is-time">12/30 17:11</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/016/0002743573" target="_blank" rel="noopener">[단독] 국힘, ‘지방이전’ 기관 노조 만난다…31일 긴급 간담회</a></h3>
-            <p class="is-sum">국민의힘이 31일 &#x27;원칙없는 지방이전, 이대로 괜찮은가&#x27; 긴급 간담회를 열어 농협·수협 등 이전 대상 기관 노조의 의견을 듣는다. 이전 기준 공개를 요구할 예정이다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/016/0002743573" target="_blank" rel="noopener" aria-label="기사열기: [단독] 국힘, ‘지방이전’ 기관 노조 만난다…31일 긴급 간담회">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">감사·수사</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">조선일보</span>
-          <span class="is-time">12/30 18:23</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/023/0004018410" target="_blank" rel="noopener">[단독] ‘재계 저승사자’ 서울국세청 조사4국, 그랜드코리아레저 세무조사</a></h3>
-            <p class="is-sum">서울지방국세청 조사4국이 29일 문체부 산하 공기업 그랜드코리아레저(GKL) 본사에 60여 명을 보내 세무조사에 착수했다. 윤두현 사장이 전 정부에서 임명돼 야권이 표적 조사 의혹을 제기했다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/023/0004018410" target="_blank" rel="noopener" aria-label="기사열기: [단독] ‘재계 저승사자’ 서울국세청 조사4국, 그랜드코리아레저 세무조사">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">부정·이슈</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">파이낸셜뉴스</span>
-          <span class="is-time">12/30 18:24</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/014/0005626890" target="_blank" rel="noopener">서울연구원 &quot;공공기관 153곳 옮겨도 수도권 인구 순유입 되레 4배 늘어&quot;</a></h3>
-            <p class="is-sum">서울연구원 분석에 따르면 1차 공공기관 이전 뒤 수도권 인구 순유입이 연평균 1만3000명에서 5만2000명으로 4배 늘었다. 2차 이전(174곳) 전에 인구분산·비용 효과 검증이 필요하다는 지적이다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/014/0005626890" target="_blank" rel="noopener" aria-label="기사열기: 서울연구원 &quot;공공기관 153곳 옮겨도 수도권 인구 순유입 되레 4배 늘어&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">부정·이슈</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">세계일보</span>
-          <span class="is-time">12/30 06:02</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/022/0004186790" target="_blank" rel="noopener">1523억 쓴 국민체육진흥공단, 지원 中企 폐업도 몰라</a></h3>
-            <p class="is-sum">국민체육진흥공단이 5년간 스포츠 중소기업 육성에 1523억원을 집행했지만 지원 종료 기업의 폐업·휴업 현황조차 파악하지 못했고, 경쟁력 강화 지표 달성률은 23.3%에 그쳤다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/022/0004186790" target="_blank" rel="noopener" aria-label="기사열기: 1523억 쓴 국민체육진흥공단, 지원 中企 폐업도 몰라">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">부정·이슈</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">매경이코노미</span>
-          <span class="is-time">12/30 16:25</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/024/0000110700" target="_blank" rel="noopener">인건비 5000억 부풀린 ‘건보공단’…국민 보험료로 ‘임금 잔치’</a></h3>
-            <p class="is-sum">감사원 감사 결과 건보공단은 2016~2023년 5·6급 직원을 4급으로 부풀려 총인건비 5192억원을 과다 집행한 것으로 드러났다. 지적이 없자 임금인상 기회로 삼았다는 설명이다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/024/0000110700" target="_blank" rel="noopener" aria-label="기사열기: 인건비 5000억 부풀린 ‘건보공단’…국민 보험료로 ‘임금 잔치’">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">감사·갈등</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">디지털타임스</span>
-          <span class="is-time">12/30 14:37</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/029/0003067059" target="_blank" rel="noopener">건보 노조 ‘10년전 성과급 소급제재’ 반발…“감사원 강압·표적감사”</a></h3>
-            <p class="is-sum">국민건강보험노조가 감사원의 건보공단 총인건비 감사 결과에 반발해 &#x27;장기간 중복감사·표적감사·노사 자율교섭권 침해&#x27;라며 철회를 요구했다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/029/0003067059" target="_blank" rel="noopener" aria-label="기사열기: 건보 노조 ‘10년전 성과급 소급제재’ 반발…“감사원 강압·표적감사”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">논란</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">조세일보</span>
-          <span class="is-time">12/30 10:01</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/123/0002397159" target="_blank" rel="noopener">정치후원 독려한 산은은 서울, 독립성 외친 한은은 세종…엇갈린 지방 이전 잣대</a></h3>
-            <p class="is-sum">산업은행은 서울에 남기고 한국은행은 세종으로 옮기는 등 지방이전 잣대가 엇갈린 가운데, 산은 노조가 이전 저지 과정에서 민주당 의원 후원과 당원 가입을 독려한 사실이 드러나 정치적 형평성 논란이 커지고 있다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/123/0002397159" target="_blank" rel="noopener" aria-label="기사열기: 정치후원 독려한 산은은 서울, 독립성 외친 한은은 세종…엇갈린 지방 이전 잣대">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">갈등</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">노컷뉴스</span>
-          <span class="is-time">12/30 14:52</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/079/0004225296" target="_blank" rel="noopener">방미심위 &quot;공공기관 아닌데 지방이전?&quot;…청와대 앞으로</a></h3>
-            <p class="is-sum">2차 공공기관 이전 대상에 포함된 방송미디어통신심의위원회 노조가 청와대 앞 기자회견을 열고 법적 근거 없는 강제 이전이라며 철회를 촉구했다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/079/0004225296" target="_blank" rel="noopener" aria-label="기사열기: 방미심위 &quot;공공기관 아닌데 지방이전?&quot;…청와대 앞으로">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">갈등</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">부산일보</span>
-          <span class="is-time">12/30 15:11</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/082/0001414173" target="_blank" rel="noopener">공공기관 이전 홀대에 성난 경남… 각계 “재검토 촉구” 성명 확산</a></h3>
-            <p class="is-sum">경남도 지방시대위원회와 시군의장협의회 등이 잇따라 2차 공공기관 이전 계획의 재검토를 촉구하는 입장문을 냈다. 경남 홀대 논란이 확산하는 모양새다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/082/0001414173" target="_blank" rel="noopener" aria-label="기사열기: 공공기관 이전 홀대에 성난 경남… 각계 “재검토 촉구” 성명 확산">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">비판</span>
-          <span class="is-topic">공공기관 · 국토부</span>
-          <span class="is-press">더팩트</span>
-          <span class="is-time">12/30 16:07</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/629/0000566656" target="_blank" rel="noopener">내년 통합 앞둔 인천공항 자회사…박남춘 &#x27;일방통행식 소통&#x27;에 비판 목소리</a></h3>
-            <p class="is-sum">인천공항공사 자회사 통합을 앞두고 국토부가 일부 노조와만 간담회를 하고, 박남춘 사장 취임 뒤 일부 노조와의 교섭이 중단돼 &#x27;일방통행식 소통&#x27; 비판이 제기됐다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/629/0000566656" target="_blank" rel="noopener" aria-label="기사열기: 내년 통합 앞둔 인천공항 자회사…박남춘 &#x27;일방통행식 소통&#x27;에 비판 목소리">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">갈등</span>
-          <span class="is-topic">공공기관</span>
-          <span class="is-press">경향신문</span>
-          <span class="is-time">12/30 13:02</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/032/0003492144" target="_blank" rel="noopener">‘생태 명소’에 레미콘 공장 짓겠다는 LH···주민들 “이전 계획 철회하라” 갈등 고조</a></h3>
-            <p class="is-sum">LH가 고양 창릉천변 생태 명소 예정지에 레미콘 공장 이전을 추진하자 주민들이 주거·생태 환경 악화를 우려하며 철회를 요구하고 나섰다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/032/0003492144" target="_blank" rel="noopener" aria-label="기사열기: ‘생태 명소’에 레미콘 공장 짓겠다는 LH···주민들 “이전 계획 철회하라” 갈등 고조">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">비판</span>
-          <span class="is-topic">국토부</span>
-          <span class="is-press">경향신문</span>
-          <span class="is-time">12/30 14:31</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/032/0003492162" target="_blank" rel="noopener">인천공항 5단계 확장, 결국 ‘계획 검토’에 그쳐···“혼잡 책임은 국토부 몫”</a></h3>
-            <p class="is-sum">국토부가 제7차 공항개발 종합계획에 인천공항 5단계 확장을 반영하지 않고 &#x27;계획 검토&#x27;만 담았다. 인천시민단체는 2028년부터 혼잡이 빚어지면 책임은 국토부에 있다고 비판했다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/032/0003492162" target="_blank" rel="noopener" aria-label="기사열기: 인천공항 5단계 확장, 결국 ‘계획 검토’에 그쳐···“혼잡 책임은 국토부 몫”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">부정·이슈</span>
-          <span class="is-topic">국토부</span>
-          <span class="is-press">JTBC</span>
-          <span class="is-time">12/30 19:55</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/437/0000528114" target="_blank" rel="noopener">[단독] &#x27;신차 의무&#x27; 페달 오조작 방지 장치…사실상 무용지물?</a></h3>
-            <p class="is-sum">국토부가 2029년부터 신차에 의무 장착하기로 한 페달 오조작 방지 장치는 정지 상태·전후방 장애물·급가속 조건에서만 작동해, 실제 사고에선 거의 작동하지 않는다는 연구보고서를 JTBC가 입수했다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/437/0000528114" target="_blank" rel="noopener" aria-label="기사열기: [단독] &#x27;신차 의무&#x27; 페달 오조작 방지 장치…사실상 무용지물?">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">부정·이슈</span>
-          <span class="is-topic">국토부</span>
-          <span class="is-press">매일경제</span>
-          <span class="is-time">12/30 14:38</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/009/0005784708" target="_blank" rel="noopener">“명절 선물은 조합 돈으로, 300억은 시공사에서”…정비사업장 244건 적발</a></h3>
-            <p class="is-sum">국토부가 전국 재개발·재건축 정비사업장 16곳을 점검해 15곳에서 244건의 위반을 적발했다. 조합 예산을 명절 선물에 쓰거나 시공사에서 300억원을 차입하고 신고하지 않은 사례 등이 포함됐다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/009/0005784708" target="_blank" rel="noopener" aria-label="기사열기: “명절 선물은 조합 돈으로, 300억은 시공사에서”…정비사업장 244건 적발">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">부정·이슈</span>
-          <span class="is-topic">국토부</span>
-          <span class="is-press">뉴스1</span>
-          <span class="is-time">12/30 17:35</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/421/0009373380" target="_blank" rel="noopener">커넥티드카 &#x27;백도어&#x27; 막는다는데…데이터 해외 이전은 &#x27;사각지대&#x27;</a></h3>
-            <p class="is-sum">국토부가 커넥티드카 백도어 사전 점검과 해킹 처벌 강화를 담은 자동차관리법 개정에 나섰지만, 국정감사에서 논란이 된 차량 데이터의 해외 이전 규제는 빠졌다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/421/0009373380" target="_blank" rel="noopener" aria-label="기사열기: 커넥티드카 &#x27;백도어&#x27; 막는다는데…데이터 해외 이전은 &#x27;사각지대&#x27;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag is-tag--hot">속보</span>
-          <span class="is-topic">국토부</span>
-          <span class="is-press">경향신문</span>
-          <span class="is-time">12/30 16:45</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/032/0003492211" target="_blank" rel="noopener">[속보]서초구, 반포현대에 재초환 부담금 174억 부과···조합원 1인당 2억1850만원</a></h3>
-            <p class="is-sum">서초구가 반포현대 재건축 조합에 재건축초과이익환수제 부담금 약 174억8000만원(조합원 1인당 평균 2억1850만원)을 부과했다. 강남권 재건축 단지에 부담금이 실제 부과된 것은 처음이다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/032/0003492211" target="_blank" rel="noopener" aria-label="기사열기: [속보]서초구, 반포현대에 재초환 부담금 174억 부과···조합원 1인당 2억1850만원">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">지적</span>
-          <span class="is-topic">국토교통위 · 국토부</span>
-          <span class="is-press">프레시안</span>
-          <span class="is-time">12/30 10:57</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/002/0002472622" target="_blank" rel="noopener">부승찬 의원, 민간임대주택 보증보험 관리 강화 법안 대표발의</a></h3>
-            <p class="is-sum">부승찬 의원이 민간임대주택 보증보험 가입 관리·감독을 강화하는 법안을 발의했다. 국토교통위 국정감사에서 서울시 청년안심주택 4개 사업장 모두 보증보험에 가입하지 않은 사례가 지적된 데 따른 것이다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/002/0002472622" target="_blank" rel="noopener" aria-label="기사열기: 부승찬 의원, 민간임대주택 보증보험 관리 강화 법안 대표발의">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="is-item">
-        <div class="is-meta">
-          <span class="is-tag">일반</span>
-          <span class="is-topic">국토교통위 · 국토부</span>
-          <span class="is-press">MBN</span>
-          <span class="is-time">12/30 17:03</span>
-        </div>
-        <div class="is-body">
-          <div class="is-copy">
-            <h3 class="is-title"><a href="https://n.news.naver.com/article/057/0001984859" target="_blank" rel="noopener">내년부터 건설 공사대금 노동자·자재업체에 직접 지급…체불 막는다</a></h3>
-            <p class="is-sum">국토교통위 소속 염태영 의원은 내년 1월 1일부터 일정 규모 이상 건설공사 대금이 원·하청 계좌를 거치지 않고 노동자·자재업체에 직접 지급된다고 밝혔다. 국토부는 전자대금지급시스템 5종을 지정했다.</p>
-          </div>
-          <a class="is-open" href="https://n.news.naver.com/article/057/0001984859" target="_blank" rel="noopener" aria-label="기사열기: 내년부터 건설 공사대금 노동자·자재업체에 직접 지급…체불 막는다">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
+      </section>
     </div>
     <footer class="sm-colophon">
       <div class="sm-rule-double" aria-hidden="true"></div>
