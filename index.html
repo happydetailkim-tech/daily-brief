@@ -12,15 +12,16 @@
   3. A folded linen desk mat with clipped press photos (warm sand #ECE6DC, tape strips, index tabs).
 
   Chosen: Broadsheet newspaper rack — matches the minimalist morning-brief print aesthetic approved for daily 05:00 editions.
-  Ground: #F9F8F4 (light) / #141413 (dark). Everything sits flat between single-pixel hairline rules with subtle muted paper washes for 보수/진보/경제.
+  Ground: #FAF8F3 (light) / #121211 (dark). Economist/Monocle-style editorial system: Hahmlet + Pretendard, hairline rules,
+  muted point colors only (blue/red/gray-green community highlights, red for 단독·속보).
 */
 :root {
-  --bg: #F9F8F4;
-  --surface: #FFFFFF;
+  --bg: #FAF8F3;
+  --surface: #FFFDF9;
   --ink: #141413;
   --body: #1E1E1C;
   --sub: #54524C;
-  --muted: #78756E;
+  --muted: #6E6B64;
   --rule: #DAD6CE;
   --rule-strong: #1F1E1C;
   --c-cons-bg: #EEF2F6;
@@ -30,13 +31,18 @@
   --c-econ-bg: #F5EFE6;
   --c-econ-fg: #72532A;
   --accent: #141413;
-  --accent-fg: #F9F8F4;
+  --accent-fg: #FAF8F3;
+  --topbar-h: 52px;
+  --topbar-bg: rgba(250, 248, 243, 0.94);
+}
+@media (min-width: 900px) {
+  :root { --topbar-h: 58px; }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141413;
-    --surface: #1D1D1B;
+    --bg: #121211;
+    --surface: #1A1A18;
     --ink: #F2F0EA;
     --body: #E6E3DC;
     --sub: #B5B1A7;
@@ -50,7 +56,8 @@
     --c-econ-bg: #2A2319;
     --c-econ-fg: #D4B284;
     --accent: #F2F0EA;
-    --accent-fg: #141413;
+    --accent-fg: #121211;
+    --topbar-bg: rgba(18, 18, 17, 0.94);
   }
 }
 
@@ -69,16 +76,60 @@ html, body {
 .wrap { max-width: none; margin: 0; padding: 0; }
 .shell { display: block; }
 
-/* 좌측 탭: 화면에 완전 고정(fixed) — 본문을 끝까지 스크롤해도 제자리 */
-.masthead {
+/* 상단 고정 헤더 바: '일일 브리핑' 제목 + 날짜 — 화면 맨 위 가로 전체, 한 줄 중앙 정렬 */
+.topbar {
   position: fixed;
   top: 0;
   left: 0;
-  width: 80px;
-  height: 100vh;
-  height: 100dvh;
+  right: 0;
+  height: var(--topbar-h);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  background: var(--topbar-bg);
+  -webkit-backdrop-filter: saturate(1.3) blur(12px);
+  backdrop-filter: saturate(1.3) blur(12px);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+h1 {
+  margin: 0;
+  font-family: Hahmlet, serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.title-date {
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sub);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.meta-row { display: none; }
+
+/* 좌측 탭: 상단 고정 헤더 바로 아래(top: var(--topbar-h))에 완전 고정 */
+.masthead {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0;
+  bottom: 0;
+  width: 78px;
   box-sizing: border-box;
-  padding: 12px 5px 16px;
+  padding: 10px 4px calc(16px + env(safe-area-inset-bottom));
   border-right: 1px solid var(--rule);
   background: var(--bg);
   overflow-y: auto;
@@ -86,40 +137,10 @@ html, body {
   z-index: 30;
 }
 
-.masthead-top { border-bottom: 1px solid var(--rule-strong); padding-bottom: 8px; }
-
-.title-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  min-width: 0;
-}
-
-h1 {
-  margin: 0;
-  font-family: Hahmlet, serif;
-  font-weight: 700;
-  font-size: 13.5px;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.title-date {
-  font-size: 9.5px;
-  font-weight: 500;
-  color: var(--sub);
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-}
-
-.meta-row { display: none; }
-
 .tabs-wrap {
   position: static;
   z-index: auto;
-  margin: 8px 0 0;
+  margin: 0;
   padding: 0;
   background: transparent;
   border-bottom: none;
@@ -127,9 +148,9 @@ h1 {
 
 .content {
   min-width: 0;
-  margin-left: 80px;
+  margin-left: 78px;
   overflow-x: hidden;
-  padding: 14px 12px calc(32px + env(safe-area-inset-bottom)) 12px;
+  padding: calc(var(--topbar-h) + 14px) 12px calc(32px + env(safe-area-inset-bottom)) 12px;
 }
 
 /* 모바일(<900px): 슬림 좌측 고정 세로탭 */
@@ -148,12 +169,13 @@ h1 {
   align-items: center;
   width: 100%;
   min-height: 44px;
-  padding: 7px 5px 7px 7px;
+  padding: 7px 4px 7px 8px;
   border-left: 2px solid transparent;
   font: inherit;
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.28;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   color: var(--muted);
   text-align: left;
@@ -161,13 +183,13 @@ h1 {
   word-break: keep-all;
   overflow-wrap: anywhere;
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+  transition: color 0.15s, border-color 0.15s;
 }
 .tab.active {
   color: var(--ink);
   font-weight: 700;
   border-left-color: var(--ink);
-  background: var(--surface);
+  background: transparent;
 }
 .tab:active { opacity: 0.65; }
 .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
@@ -239,7 +261,7 @@ h1 {
     "actions";
   align-items: center;
   row-gap: 6px;
-  padding: 10px 2px 10px 10px;
+  padding: 20px 2px 20px 10px;
   border-bottom: 1px solid var(--rule);
 }
 @media (min-width: 720px) {
@@ -258,21 +280,22 @@ h1 {
   min-width: 0;
 }
 .press {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--sub);
   white-space: nowrap;
 }
 .category {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--surface);
+  border-radius: 3px;
+  background: transparent;
   color: var(--sub);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.3;
   white-space: nowrap;
 }
@@ -286,50 +309,60 @@ h1 {
 }
 .headline-link:active { opacity: 0.6; }
 .headline {
-  font-family: Hahmlet, serif;
-  font-size: 16px;
-  line-height: 1.45;
+  font-family: Hahmlet, "Noto Serif KR", serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
   word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .row-actions {
   grid-area: actions;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: flex-end;
 }
-.go-link {
+/* 4개 뉴스/글 탭 공통 액션 버튼(기사열기 ↗ · 원문 ↗): 높이 44px · 1px 테두리 · 우측 정렬 */
+.go-link,
+.sm-open,
+.cm-open,
+.is-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   flex-shrink: 0;
-  min-height: 40px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0 14px;
   border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  background: var(--surface);
+  border-radius: 3px;
+  background: transparent;
   color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out, transform 0.1s ease-out, opacity 0.12s ease-out;
 }
-.go-link:active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-fg);
-  transform: scale(0.97);
-}
-.go-link:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-.go-arrow {
-  font-size: 14px;
-  line-height: 1;
-}
+.go-link:hover,
+.sm-open:hover,
+.cm-open:hover,
+.is-open:hover { background: var(--ink); color: var(--bg); }
+.go-link:active,
+.sm-open:active,
+.cm-open:active,
+.is-open:active { transform: scale(0.97); opacity: 0.88; }
+.go-link:focus-visible,
+.sm-open:focus-visible,
+.cm-open:focus-visible,
+.is-open:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.go-arrow,
+.sm-arrow { font-size: 13px; line-height: 1; transform: translateY(-0.5px); }
 .news-row:last-child { border-bottom: none; }
 
 /* Schedule panel */
@@ -617,6 +650,7 @@ h1 {
 
 /* ── 신문을 통해 · 커뮤니티 (자전과 공전 / 커뮤레이더) ── */
 #panel-shinmun,
+#panel-issues,
 #panel-community {
   --sm-ink: #161512;
   --sm-body: #2B2924;
@@ -629,6 +663,7 @@ h1 {
 }
 @media (prefers-color-scheme: dark) {
   #panel-shinmun,
+  #panel-issues,
   #panel-community {
     --sm-ink: #F2EFE7;
     --sm-body: #DAD5CA;
@@ -673,17 +708,18 @@ h1 {
   letter-spacing: -0.01em;
   word-break: keep-all;
 }
-.sm-origin { margin: 0 0 clamp(10px, 2vw, 16px); }
+.sm-origin { margin: 6px 0 0; }
 .sm-origin-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 32px;
+  min-height: 44px;
   padding: 0 2px;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--sm-sub);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--sm-muted);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
@@ -718,12 +754,12 @@ h1 {
 }
 .sm-copy { grid-column: 2; grid-row: 1; min-width: 0; }
 .sm-title {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: Hahmlet, "Noto Serif KR", serif;
   font-weight: 700;
-  font-size: 19px;
-  line-height: 1.4;
-  letter-spacing: -0.025em;
+  font-size: 18px;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
   color: var(--sm-ink);
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -732,7 +768,7 @@ h1 {
 .sm-body {
   margin: 0;
   font-size: 15px;
-  line-height: 1.68;
+  line-height: 1.65;
   letter-spacing: -0.003em;
   color: var(--sm-body);
   word-break: keep-all;
@@ -740,8 +776,8 @@ h1 {
 }
 .sm-note {
   margin: 8px 0 0;
-  font-size: 14px;
-  line-height: 1.64;
+  font-size: 14.5px;
+  line-height: 1.65;
   color: var(--sm-sub);
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -829,110 +865,90 @@ h1 {
 .sm-headline:hover { color: var(--sm-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .sm-headline:active { opacity: 0.65; }
 .sm-headline:focus-visible { outline: 2px solid var(--sm-accent); outline-offset: 2px; border-radius: 2px; }
-.sm-open {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--sm-rule-ink);
-  border-radius: 3px;
-  background: transparent;
-  color: var(--sm-ink);
-  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.14s ease-out, color 0.14s ease-out, transform 0.1s ease-out, opacity 0.12s ease-out;
-}
-.sm-open .sm-arrow { font-size: 12px; line-height: 1; transform: translateY(-0.5px); }
-.sm-open:hover { background: var(--sm-ink); color: var(--bg); }
-.sm-open:active { transform: scale(0.97); opacity: 0.88; }
-.sm-open:focus-visible { outline: 2px solid var(--sm-accent); outline-offset: 2px; }
 
 .sm-colophon {
   margin-top: 2px;
-  padding-top: 16px;
+  padding-top: 18px;
   text-align: center;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
   color: var(--sm-muted);
   font-variant-numeric: tabular-nums;
 }
 .sm-colophon .sm-rule-double { margin-bottom: 14px; }
 .sm-colophon p { margin: 0; }
-.cm-source a { color: var(--sm-sub); text-decoration: underline; text-underline-offset: 3px; }
+.sm-colophon .sm-origin,
+.sm-colophon .is-source { margin: 6px 0 0; letter-spacing: 0.04em; }
+.sm-colophon .cm-source { margin: 0; letter-spacing: 0.04em; }
+.cm-source a { color: var(--sm-muted); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--sm-rule); }
 .cm-source a:hover { color: var(--sm-ink); }
 .cm-source a:focus-visible { outline: 2px solid var(--sm-accent); outline-offset: 2px; border-radius: 2px; }
 
-/* ── 커뮤니티 (진보·보수·생활·일반 대표 7곳) ─────────── */
+/* ── 커뮤니티 (대표 7곳 · 커뮤니티별 묶음, 성향 라벨 텍스트 없이 색 점·톤다운 하이라이트만) ─────────── */
 .cm-block {
   --cm-dot: var(--sub);
   --cm-fg: var(--sub);
-  margin: 0 0 26px;
+  --cm-wash: #EEEDE9;
+  --cm-edge: #DAD6CE;
+  margin: 0 0 22px;
 }
-.cm-block--prog { --cm-dot: #4E7398; --cm-fg: #2F5170; }
-.cm-block--cons { --cm-dot: #A45850; --cm-fg: #7E3C36; }
-.cm-block--life { --cm-dot: #5C8071; --cm-fg: #3D5F52; }
+.cm-block--prog { --cm-dot: #4E7398; --cm-fg: #2F5170; --cm-wash: #EAF0F6; --cm-edge: #C9D8E6; }
+.cm-block--cons { --cm-dot: #A45850; --cm-fg: #7E3C36; --cm-wash: #F5EAE8; --cm-edge: #E3CBC7; }
+.cm-block--life { --cm-dot: #5C8071; --cm-fg: #3D5F52; --cm-wash: #E9F0ED; --cm-edge: #C8D9D1; }
 @media (prefers-color-scheme: dark) {
-  .cm-block--prog { --cm-dot: #86AACD; --cm-fg: #A9C6E2; }
-  .cm-block--cons { --cm-dot: #D09088; --cm-fg: #E2B0A9; }
-  .cm-block--life { --cm-dot: #8FB3A2; --cm-fg: #AECDBF; }
+  .cm-block--prog { --cm-dot: #86AACD; --cm-fg: #B7D0E8; --cm-wash: #1B2734; --cm-edge: #2C4157; }
+  .cm-block--cons { --cm-dot: #D09088; --cm-fg: #E5B8B1; --cm-wash: #2E1F1D; --cm-edge: #4A3130; }
+  .cm-block--life { --cm-dot: #8FB3A2; --cm-fg: #B7D3C6; --cm-wash: #1D2A25; --cm-edge: #2E443B; }
 }
+/* 커뮤니티 묶음 헤더: 은은한 배경 워시 + 진한 동일 계열 글자색 + 얇은 강조(왼쪽 색 바·테두리) */
 .cm-cat {
-  display: block;
-  margin: 0;
-  padding: 0 0 7px;
-  border-bottom: 1px solid var(--sm-rule-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--cm-edge);
+  border-left: 3px solid var(--cm-dot);
+  border-radius: 4px;
+  background: var(--cm-wash);
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
   color: var(--cm-fg);
 }
 .cm-list { margin: 0; }
 .cm-item {
-  padding: 6px 0 14px;
+  padding: 18px 0 20px;
   border-bottom: 1px solid var(--sm-rule);
 }
-.cm-item:last-child { border-bottom: none; }
-.cm-top {
+.cm-item:last-child { border-bottom: none; padding-bottom: 6px; }
+.cm-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   min-height: 44px;
 }
-.cm-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.01em;
-  color: var(--cm-fg);
-}
 .cm-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--cm-dot);
   flex: none;
 }
 .cm-title {
-  margin: 2px 0 0;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   font-family: Hahmlet, "Noto Serif KR", serif;
   font-weight: 700;
-  font-size: 16.5px;
-  line-height: 1.42;
+  font-size: 18px;
+  line-height: 1.38;
   letter-spacing: -0.02em;
   color: var(--sm-ink);
   word-break: keep-all;
@@ -944,57 +960,122 @@ h1 {
 .cm-title a:active { opacity: 0.65; }
 .cm-title a:focus-visible { outline: 2px solid var(--cm-dot); outline-offset: 2px; border-radius: 2px; }
 .cm-sum {
-  margin: 5px 0 0;
-  font-size: 14px;
-  line-height: 1.62;
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
   letter-spacing: -0.003em;
   color: var(--sm-body);
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .cm-sum--limit { color: var(--sm-muted); font-size: 13px; }
-.cm-open {
+
+/* ── 이슈기사 (네이버 뉴스 · 전날 05:00 ~ 당일 05:00 기준) ─────────── */
+.is-list { margin: 0; }
+.is-item {
+  padding: 22px 0 20px;
+  border-bottom: 1px solid var(--sm-rule);
+}
+.is-item:last-child { border-bottom: none; }
+.is-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--sm-muted);
+}
+.is-tag {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  flex-shrink: 0;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 13px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
-}
-.cm-open:active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-fg);
-  transform: scale(0.97);
-}
-.cm-open:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.cm-open .go-arrow { font-size: 14px; line-height: 1; }
-.cm-note {
-  margin: 0 0 6px;
+  padding: 2px 6px;
+  border: 1px solid #D3D8DD;
+  border-radius: 3px;
+  background: #ECEEF0;
+  color: #46525E;
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 11.5px;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.55;
-  color: var(--sm-muted);
-  word-break: keep-all;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  white-space: nowrap;
 }
-@media (min-width: 1100px) {
-  .cm-item { padding: 8px 0 16px; }
-  .cm-title { font-size: 17.5px; }
-  .cm-sum { font-size: 14.5px; }
+.is-tag--hot {
+  border-color: #E0BDB8;
+  background: #F3E2DF;
+  color: #8E3B32;
+}
+@media (prefers-color-scheme: dark) {
+  .is-tag { border-color: #39424B; background: #22272D; color: #B9C2CC; }
+  .is-tag--hot { border-color: #533331; background: #33201E; color: #E7B3AA; }
+}
+.is-topic {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--sm-sub);
+}
+.is-press {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  color: var(--sm-muted);
+  white-space: nowrap;
+}
+.is-press::before {
+  content: "";
+  width: 1px;
+  height: 10px;
+  background: var(--sm-rule);
+}
+.is-time {
+  font-weight: 500;
+  color: var(--sm-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.is-time::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--sm-rule);
+}
+.is-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 10px;
+}
+.is-copy { min-width: 0; }
+.is-title {
+  margin: 0;
+  font-family: Hahmlet, "Noto Serif KR", serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: var(--sm-ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.is-title a { color: inherit; text-decoration: none; }
+.is-title a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.is-title a:active { opacity: 0.65; }
+.is-title a:focus-visible { outline: 2px solid var(--sm-accent); outline-offset: 2px; border-radius: 2px; }
+.is-sum {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  letter-spacing: -0.003em;
+  color: var(--sm-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.is-body .is-open { justify-self: end; }
+@media (min-width: 720px) {
+  .is-body { grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: center; }
+  .is-sum { font-size: 15px; }
 }
 
 /* 신문을 통해: 와이드(≥900px) 2열 그리드 — 가로 순서(1행 01·02, 2행 03·04 …) */
@@ -1005,37 +1086,33 @@ h1 {
   .sm-item:nth-child(even) { border-left: 1px solid var(--sm-rule); padding-left: 24px; }
   .sm-item:nth-last-child(-n+2) { border-bottom: 0; }
   .sm-num { font-size: 30px; padding-top: 1px; }
-  .sm-title { font-size: 20.5px; }
-}
-@media (min-width: 1100px) {
-  .cm-item { grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; padding: 17px 0; }
-  .cm-title { font-size: 17.5px; }
-  .cm-sum { font-size: 14.5px; }
 }
 
 /* ── PC·태블릿(≥900px): 좌측 고정 세로 사이드바(210px) + 넓은 본문 ── */
 @media (min-width: 900px) {
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0; }
-  .masthead { width: 210px; padding: 30px 16px 24px 24px; }
-  .masthead-top { padding-bottom: 16px; }
-  .title-row { gap: 2px; }
-  h1 { font-size: 25px; letter-spacing: -0.025em; }
-  .title-date { font-size: 13.5px; letter-spacing: -0.01em; white-space: nowrap; }
+  .topbar { padding: 0 24px; }
+  .title-row { gap: 8px; }
+  h1 { font-size: 19px; letter-spacing: -0.025em; }
+  .title-date { font-size: 12px; letter-spacing: -0.01em; }
   .meta-row {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    font-size: 12.5px;
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
     color: var(--muted);
-    margin-top: 8px;
   }
-  .tabs-wrap { margin: 18px 0 0; }
+  .masthead { width: 200px; padding: 18px 14px 24px 22px; }
+  .tabs-wrap { margin: 0; }
   .tabs { gap: 2px; }
   .tab {
     min-height: 44px;
-    padding: 11px 12px;
+    padding: 11px 10px;
     border-left: 2px solid transparent;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
     letter-spacing: 0;
     line-height: 1.4;
@@ -1043,7 +1120,7 @@ h1 {
   }
   .tab:hover { color: var(--ink); }
   .tab.active { font-weight: 700; }
-  .content { margin-left: 210px; padding: 30px 36px calc(48px + env(safe-area-inset-bottom)); }
+  .content { margin-left: 200px; padding: calc(var(--topbar-h) + 30px) 36px calc(48px + env(safe-area-inset-bottom)); }
   .foot { margin-top: 32px; }
 }
 @media (min-width: 1241px) {
@@ -1055,23 +1132,24 @@ h1 {
 <body>
 <div class="wrap">
   <div class="shell">
-  <header class="masthead">
-    <div class="masthead-top">
-      <div class="title-row">
-        <h1>일일 브리핑</h1>
-        <span class="title-date">2026.12.31 (목)</span>
-      </div>
-      <div class="meta-row">
-        <span>05:00 기준 갱신</span>
-      </div>
+  <header class="topbar">
+    <div class="title-row">
+      <h1>일일 브리핑</h1>
+      <span class="title-date">2026.12.31 (목)</span>
     </div>
+    <div class="meta-row">
+      <span>05:00 기준 갱신</span>
+    </div>
+  </header>
+  <header class="masthead">
     <nav class="tabs-wrap" aria-label="브리프 분류">
       <div class="tabs" role="tablist">
         <button class="tab active" type="button" role="tab" data-tab="wf">날씨·운세</button>
-        <button class="tab" type="button" role="tab" data-tab="graphic">그래픽 뉴스</button>
+        <button class="tab" type="button" role="tab" data-tab="issues">이슈기사</button>
         <button class="tab" type="button" role="tab" data-tab="schedule">주요 일정</button>
         <button class="tab" type="button" role="tab" data-tab="news">1면·사설</button>
         <button class="tab" type="button" role="tab" data-tab="shinmun">신문을 통해</button>
+        <button class="tab" type="button" role="tab" data-tab="graphic">그래픽 뉴스</button>
         <button class="tab" type="button" role="tab" data-tab="community">커뮤니티</button>
       </div>
     </nav>
@@ -1097,62 +1175,389 @@ h1 {
     </div>
   </section>
 
-  <!-- Tab 2: Graphic News -->
-  <section class="panel" id="panel-graphic">
-    <div class="wf-stack">
-      <figure class="img-card" data-src="img/graphic_20261231_1.jpg" data-cap="[오늘의 증시] 12월 30일 코스피 코스닥 (뉴스1)">
-        <img src="img/graphic_20261231_1.jpg" alt="[오늘의 증시] 12월 30일 코스피 코스닥">
-        <figcaption class="img-cap">[오늘의 증시] 12월 30일 코스피 코스닥<span class="g-src">뉴스1</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_2.jpg" data-cap="신임 검찰총장 후보자 프로필 (연합뉴스)">
-        <img src="img/graphic_20261231_2.jpg" alt="신임 검찰총장 후보자 프로필">
-        <figcaption class="img-cap">신임 검찰총장 후보자 프로필<span class="g-src">연합뉴스</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_3.jpg" data-cap="방미통위, 유진이엔티 'YTN 최대주주' 직권취소 (연합뉴스)">
-        <img src="img/graphic_20261231_3.jpg" alt="방미통위, 유진이엔티 'YTN 최대주주' 직권취소">
-        <figcaption class="img-cap">방미통위, 유진이엔티 'YTN 최대주주' 직권취소<span class="g-src">연합뉴스</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_4.jpg" data-cap="네이버·두나무 기업결합 불허 (연합뉴스)">
-        <img src="img/graphic_20261231_4.jpg" alt="네이버·두나무 기업결합 불허">
-        <figcaption class="img-cap">네이버·두나무 기업결합 불허<span class="g-src">연합뉴스</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_5.jpg" data-cap="산업활동 증감 추이 (뉴스1)">
-        <img src="img/graphic_20261231_5.jpg" alt="산업활동 증감 추이">
-        <figcaption class="img-cap">산업활동 증감 추이<span class="g-src">뉴스1</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_6.jpg" data-cap="집값 오를 거란 기대 꺾였다…경기 판단도 악화 (뉴시스)">
-        <img src="img/graphic_20261231_6.jpg" alt="집값 오를 거란 기대 꺾였다…경기 판단도 악화">
-        <figcaption class="img-cap">집값 오를 거란 기대 꺾였다…경기 판단도 악화<span class="g-src">뉴시스</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_7.jpg" data-cap="2027년 정부 GPU 배분계획 (연합뉴스)">
-        <img src="img/graphic_20261231_7.jpg" alt="2027년 정부 GPU 배분계획">
-        <figcaption class="img-cap">2027년 정부 GPU 배분계획<span class="g-src">연합뉴스</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_8.jpg" data-cap="태릉CC 개발 부지 (연합뉴스)">
-        <img src="img/graphic_20261231_8.jpg" alt="태릉CC 개발 부지">
-        <figcaption class="img-cap">태릉CC 개발 부지<span class="g-src">연합뉴스</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_9.jpg" data-cap="공공기관 2차 지방이전 일정 (뉴시스)">
-        <img src="img/graphic_20261231_9.jpg" alt="공공기관 2차 지방이전 일정">
-        <figcaption class="img-cap">공공기관 2차 지방이전 일정<span class="g-src">뉴시스</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_10.jpg" data-cap="공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인 (연합뉴스)">
-        <img src="img/graphic_20261231_10.jpg" alt="공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인">
-        <figcaption class="img-cap">공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인<span class="g-src">연합뉴스</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_11.jpg" data-cap="연령별 여성 고용률 현황 (연합뉴스)">
-        <img src="img/graphic_20261231_11.jpg" alt="연령별 여성 고용률 현황">
-        <figcaption class="img-cap">연령별 여성 고용률 현황<span class="g-src">연합뉴스</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_12.jpg" data-cap="작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대 (뉴스1)">
-        <img src="img/graphic_20261231_12.jpg" alt="작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대">
-        <figcaption class="img-cap">작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대<span class="g-src">뉴스1</span></figcaption>
-      </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_13.jpg" data-cap="북한 김정은 주요국 관련 발언 (연합뉴스)">
-        <img src="img/graphic_20261231_13.jpg" alt="북한 김정은 주요국 관련 발언">
-        <figcaption class="img-cap">북한 김정은 주요국 관련 발언<span class="g-src">연합뉴스</span></figcaption>
-      </figure>
+  <!-- Tab 2: 이슈기사 (네이버 뉴스) -->
+  <section class="panel" id="panel-issues">
+    <div class="is-list">
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">부정·이슈</span>
+          <span class="is-topic">코레일 · 철도</span>
+          <span class="is-press">세계일보</span>
+          <span class="is-time">12/30 11:02</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/022/0004186876" target="_blank" rel="noopener">[단독] 열차가 만든 전기 놓고 코레일·한전 다툼…전기위, 한전 손 들어줬다</a></h3>
+            <p class="is-sum">코레일이 회생전력 계량기 교체와 전기요금 차액 반환을 요구했지만 전기위원회가 기각해 한전 손을 들어줬다. 열차 감속 때 생긴 전기 중 연 164GWh(약 300억원어치)가 대가 없이 한전 전력망으로 넘어간다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/022/0004186876" target="_blank" rel="noopener" aria-label="기사열기: [단독] 열차가 만든 전기 놓고 코레일·한전 다툼…전기위, 한전 손 들어줬다">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">부정·이슈</span>
+          <span class="is-topic">국토부 · 철도</span>
+          <span class="is-press">뉴스1</span>
+          <span class="is-time">12/30 17:37</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/421/0009373383" target="_blank" rel="noopener">국토부 &quot;15~20년 철도 집중투자 필요&quot;…전문가들 수요·재원 우려</a></h3>
+            <p class="is-sum">국토부가 제5차 국가철도망(103조6000억원) 토론회에서 15~20년 집중투자가 필요하다고 밝혔으나, 전문가들은 한정된 재원과 노선별 수요·운영비를 고려한 신중 투자를 주문했다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/421/0009373383" target="_blank" rel="noopener" aria-label="기사열기: 국토부 &quot;15~20년 철도 집중투자 필요&quot;…전문가들 수요·재원 우려">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">갈등</span>
+          <span class="is-topic">철도 · 국토부</span>
+          <span class="is-press">연합뉴스</span>
+          <span class="is-time">12/30 15:21</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/001/0016528306" target="_blank" rel="noopener">충북도 &quot;KTX세종역 신설 반대…오송역 기능 축소 절대 안돼&quot;</a></h3>
+            <p class="is-sum">제5차 국가철도망에 고속철도 세종연결선이 반영되자 충북도가 입장문을 내 KTX 세종역 신설에 반대하고 오송역 관문 기능 축소를 우려했다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/001/0016528306" target="_blank" rel="noopener" aria-label="기사열기: 충북도 &quot;KTX세종역 신설 반대…오송역 기능 축소 절대 안돼&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">부정·이슈</span>
+          <span class="is-topic">철도</span>
+          <span class="is-press">데일리안</span>
+          <span class="is-time">12/30 17:14</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/119/0003172465" target="_blank" rel="noopener">[기획]경기도, 국가계획 반영 29개 신규 철도사업 조기 추진...사업실행에 의문</a></h3>
+            <p class="is-sum">경기도가 5차 국가철도망에 반영된 29개 신규 철도사업 조기 추진에 나섰지만, 4차 계획 신규사업 44개 중 추진 확정은 18개(40.9%)뿐이어서 사업 실행력에 의문이 제기된다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/119/0003172465" target="_blank" rel="noopener" aria-label="기사열기: [기획]경기도, 국가계획 반영 29개 신규 철도사업 조기 추진...사업실행에 의문">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">부정·이슈</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">이데일리</span>
+          <span class="is-time">12/30 08:26</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/018/0006432561" target="_blank" rel="noopener">[단독] &quot;지방 간다고요?&quot;...공공기관 신입들 줄줄이 입사 포기</a></h3>
+            <p class="is-sum">세종 이전이 확정된 예금보험공사 신입 합격자 35명 중 8명, 신용회복위원회는 40명 중 3명이 입사를 포기했다. 지방이전에 따른 인재 유출 우려가 현실화하는 모습이다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/018/0006432561" target="_blank" rel="noopener" aria-label="기사열기: [단독] &quot;지방 간다고요?&quot;...공공기관 신입들 줄줄이 입사 포기">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">부정·이슈</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">이데일리</span>
+          <span class="is-time">12/30 09:30</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/018/0006432615" target="_blank" rel="noopener">[단독] &#x27;공제회 9곳 본사 전북&#x27; 못 박는다…법 개정안 무더기 발의</a></h3>
+            <p class="is-sum">정부의 공제회 전북 이전 발표 6일 만에 전북 지역구 의원들이 공제회법 개정안 9건을 발의해 본사 소재지를 전북으로 못 박으려 한다. 비용 추계·검증 없는 입법이란 비판이 나온다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/018/0006432615" target="_blank" rel="noopener" aria-label="기사열기: [단독] &#x27;공제회 9곳 본사 전북&#x27; 못 박는다…법 개정안 무더기 발의">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">부정·이슈</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">서울경제</span>
+          <span class="is-time">12/30 16:10</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/011/0004698066" target="_blank" rel="noopener">[단독] “한은 세종으로 옮기면 정부 세입 5000억 이상 감소”</a></h3>
+            <p class="is-sum">한국은행이 세종 신청사(6900억원 추산)를 짓고 이전하면 40년간 정부 세입이 약 5227억원 줄어든다는 분석이 나왔다. 감가상각으로 한은 이익이 줄어 법인세·국고 납입금이 감소하는 구조다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/011/0004698066" target="_blank" rel="noopener" aria-label="기사열기: [단독] “한은 세종으로 옮기면 정부 세입 5000억 이상 감소”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">갈등</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">헤럴드경제</span>
+          <span class="is-time">12/30 17:11</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/016/0002743573" target="_blank" rel="noopener">[단독] 국힘, ‘지방이전’ 기관 노조 만난다…31일 긴급 간담회</a></h3>
+            <p class="is-sum">국민의힘이 31일 &#x27;원칙없는 지방이전, 이대로 괜찮은가&#x27; 긴급 간담회를 열어 농협·수협 등 이전 대상 기관 노조의 의견을 듣는다. 이전 기준 공개를 요구할 예정이다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/016/0002743573" target="_blank" rel="noopener" aria-label="기사열기: [단독] 국힘, ‘지방이전’ 기관 노조 만난다…31일 긴급 간담회">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">감사·수사</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">조선일보</span>
+          <span class="is-time">12/30 18:23</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/023/0004018410" target="_blank" rel="noopener">[단독] ‘재계 저승사자’ 서울국세청 조사4국, 그랜드코리아레저 세무조사</a></h3>
+            <p class="is-sum">서울지방국세청 조사4국이 29일 문체부 산하 공기업 그랜드코리아레저(GKL) 본사에 60여 명을 보내 세무조사에 착수했다. 윤두현 사장이 전 정부에서 임명돼 야권이 표적 조사 의혹을 제기했다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/023/0004018410" target="_blank" rel="noopener" aria-label="기사열기: [단독] ‘재계 저승사자’ 서울국세청 조사4국, 그랜드코리아레저 세무조사">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">부정·이슈</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">파이낸셜뉴스</span>
+          <span class="is-time">12/30 18:24</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/014/0005626890" target="_blank" rel="noopener">서울연구원 &quot;공공기관 153곳 옮겨도 수도권 인구 순유입 되레 4배 늘어&quot;</a></h3>
+            <p class="is-sum">서울연구원 분석에 따르면 1차 공공기관 이전 뒤 수도권 인구 순유입이 연평균 1만3000명에서 5만2000명으로 4배 늘었다. 2차 이전(174곳) 전에 인구분산·비용 효과 검증이 필요하다는 지적이다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/014/0005626890" target="_blank" rel="noopener" aria-label="기사열기: 서울연구원 &quot;공공기관 153곳 옮겨도 수도권 인구 순유입 되레 4배 늘어&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">부정·이슈</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">세계일보</span>
+          <span class="is-time">12/30 06:02</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/022/0004186790" target="_blank" rel="noopener">1523억 쓴 국민체육진흥공단, 지원 中企 폐업도 몰라</a></h3>
+            <p class="is-sum">국민체육진흥공단이 5년간 스포츠 중소기업 육성에 1523억원을 집행했지만 지원 종료 기업의 폐업·휴업 현황조차 파악하지 못했고, 경쟁력 강화 지표 달성률은 23.3%에 그쳤다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/022/0004186790" target="_blank" rel="noopener" aria-label="기사열기: 1523억 쓴 국민체육진흥공단, 지원 中企 폐업도 몰라">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">부정·이슈</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">매경이코노미</span>
+          <span class="is-time">12/30 16:25</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/024/0000110700" target="_blank" rel="noopener">인건비 5000억 부풀린 ‘건보공단’…국민 보험료로 ‘임금 잔치’</a></h3>
+            <p class="is-sum">감사원 감사 결과 건보공단은 2016~2023년 5·6급 직원을 4급으로 부풀려 총인건비 5192억원을 과다 집행한 것으로 드러났다. 지적이 없자 임금인상 기회로 삼았다는 설명이다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/024/0000110700" target="_blank" rel="noopener" aria-label="기사열기: 인건비 5000억 부풀린 ‘건보공단’…국민 보험료로 ‘임금 잔치’">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">감사·갈등</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">디지털타임스</span>
+          <span class="is-time">12/30 14:37</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/029/0003067059" target="_blank" rel="noopener">건보 노조 ‘10년전 성과급 소급제재’ 반발…“감사원 강압·표적감사”</a></h3>
+            <p class="is-sum">국민건강보험노조가 감사원의 건보공단 총인건비 감사 결과에 반발해 &#x27;장기간 중복감사·표적감사·노사 자율교섭권 침해&#x27;라며 철회를 요구했다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/029/0003067059" target="_blank" rel="noopener" aria-label="기사열기: 건보 노조 ‘10년전 성과급 소급제재’ 반발…“감사원 강압·표적감사”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">논란</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">조세일보</span>
+          <span class="is-time">12/30 10:01</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/123/0002397159" target="_blank" rel="noopener">정치후원 독려한 산은은 서울, 독립성 외친 한은은 세종…엇갈린 지방 이전 잣대</a></h3>
+            <p class="is-sum">산업은행은 서울에 남기고 한국은행은 세종으로 옮기는 등 지방이전 잣대가 엇갈린 가운데, 산은 노조가 이전 저지 과정에서 민주당 의원 후원과 당원 가입을 독려한 사실이 드러나 정치적 형평성 논란이 커지고 있다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/123/0002397159" target="_blank" rel="noopener" aria-label="기사열기: 정치후원 독려한 산은은 서울, 독립성 외친 한은은 세종…엇갈린 지방 이전 잣대">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">갈등</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">노컷뉴스</span>
+          <span class="is-time">12/30 14:52</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/079/0004225296" target="_blank" rel="noopener">방미심위 &quot;공공기관 아닌데 지방이전?&quot;…청와대 앞으로</a></h3>
+            <p class="is-sum">2차 공공기관 이전 대상에 포함된 방송미디어통신심의위원회 노조가 청와대 앞 기자회견을 열고 법적 근거 없는 강제 이전이라며 철회를 촉구했다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/079/0004225296" target="_blank" rel="noopener" aria-label="기사열기: 방미심위 &quot;공공기관 아닌데 지방이전?&quot;…청와대 앞으로">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">갈등</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">부산일보</span>
+          <span class="is-time">12/30 15:11</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/082/0001414173" target="_blank" rel="noopener">공공기관 이전 홀대에 성난 경남… 각계 “재검토 촉구” 성명 확산</a></h3>
+            <p class="is-sum">경남도 지방시대위원회와 시군의장협의회 등이 잇따라 2차 공공기관 이전 계획의 재검토를 촉구하는 입장문을 냈다. 경남 홀대 논란이 확산하는 모양새다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/082/0001414173" target="_blank" rel="noopener" aria-label="기사열기: 공공기관 이전 홀대에 성난 경남… 각계 “재검토 촉구” 성명 확산">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">비판</span>
+          <span class="is-topic">공공기관 · 국토부</span>
+          <span class="is-press">더팩트</span>
+          <span class="is-time">12/30 16:07</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/629/0000566656" target="_blank" rel="noopener">내년 통합 앞둔 인천공항 자회사…박남춘 &#x27;일방통행식 소통&#x27;에 비판 목소리</a></h3>
+            <p class="is-sum">인천공항공사 자회사 통합을 앞두고 국토부가 일부 노조와만 간담회를 하고, 박남춘 사장 취임 뒤 일부 노조와의 교섭이 중단돼 &#x27;일방통행식 소통&#x27; 비판이 제기됐다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/629/0000566656" target="_blank" rel="noopener" aria-label="기사열기: 내년 통합 앞둔 인천공항 자회사…박남춘 &#x27;일방통행식 소통&#x27;에 비판 목소리">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">갈등</span>
+          <span class="is-topic">공공기관</span>
+          <span class="is-press">경향신문</span>
+          <span class="is-time">12/30 13:02</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/032/0003492144" target="_blank" rel="noopener">‘생태 명소’에 레미콘 공장 짓겠다는 LH···주민들 “이전 계획 철회하라” 갈등 고조</a></h3>
+            <p class="is-sum">LH가 고양 창릉천변 생태 명소 예정지에 레미콘 공장 이전을 추진하자 주민들이 주거·생태 환경 악화를 우려하며 철회를 요구하고 나섰다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/032/0003492144" target="_blank" rel="noopener" aria-label="기사열기: ‘생태 명소’에 레미콘 공장 짓겠다는 LH···주민들 “이전 계획 철회하라” 갈등 고조">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">비판</span>
+          <span class="is-topic">국토부</span>
+          <span class="is-press">경향신문</span>
+          <span class="is-time">12/30 14:31</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/032/0003492162" target="_blank" rel="noopener">인천공항 5단계 확장, 결국 ‘계획 검토’에 그쳐···“혼잡 책임은 국토부 몫”</a></h3>
+            <p class="is-sum">국토부가 제7차 공항개발 종합계획에 인천공항 5단계 확장을 반영하지 않고 &#x27;계획 검토&#x27;만 담았다. 인천시민단체는 2028년부터 혼잡이 빚어지면 책임은 국토부에 있다고 비판했다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/032/0003492162" target="_blank" rel="noopener" aria-label="기사열기: 인천공항 5단계 확장, 결국 ‘계획 검토’에 그쳐···“혼잡 책임은 국토부 몫”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag is-tag--hot">단독</span><span class="is-tag">부정·이슈</span>
+          <span class="is-topic">국토부</span>
+          <span class="is-press">JTBC</span>
+          <span class="is-time">12/30 19:55</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/437/0000528114" target="_blank" rel="noopener">[단독] &#x27;신차 의무&#x27; 페달 오조작 방지 장치…사실상 무용지물?</a></h3>
+            <p class="is-sum">국토부가 2029년부터 신차에 의무 장착하기로 한 페달 오조작 방지 장치는 정지 상태·전후방 장애물·급가속 조건에서만 작동해, 실제 사고에선 거의 작동하지 않는다는 연구보고서를 JTBC가 입수했다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/437/0000528114" target="_blank" rel="noopener" aria-label="기사열기: [단독] &#x27;신차 의무&#x27; 페달 오조작 방지 장치…사실상 무용지물?">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">부정·이슈</span>
+          <span class="is-topic">국토부</span>
+          <span class="is-press">매일경제</span>
+          <span class="is-time">12/30 14:38</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/009/0005784708" target="_blank" rel="noopener">“명절 선물은 조합 돈으로, 300억은 시공사에서”…정비사업장 244건 적발</a></h3>
+            <p class="is-sum">국토부가 전국 재개발·재건축 정비사업장 16곳을 점검해 15곳에서 244건의 위반을 적발했다. 조합 예산을 명절 선물에 쓰거나 시공사에서 300억원을 차입하고 신고하지 않은 사례 등이 포함됐다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/009/0005784708" target="_blank" rel="noopener" aria-label="기사열기: “명절 선물은 조합 돈으로, 300억은 시공사에서”…정비사업장 244건 적발">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">부정·이슈</span>
+          <span class="is-topic">국토부</span>
+          <span class="is-press">뉴스1</span>
+          <span class="is-time">12/30 17:35</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/421/0009373380" target="_blank" rel="noopener">커넥티드카 &#x27;백도어&#x27; 막는다는데…데이터 해외 이전은 &#x27;사각지대&#x27;</a></h3>
+            <p class="is-sum">국토부가 커넥티드카 백도어 사전 점검과 해킹 처벌 강화를 담은 자동차관리법 개정에 나섰지만, 국정감사에서 논란이 된 차량 데이터의 해외 이전 규제는 빠졌다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/421/0009373380" target="_blank" rel="noopener" aria-label="기사열기: 커넥티드카 &#x27;백도어&#x27; 막는다는데…데이터 해외 이전은 &#x27;사각지대&#x27;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag is-tag--hot">속보</span>
+          <span class="is-topic">국토부</span>
+          <span class="is-press">경향신문</span>
+          <span class="is-time">12/30 16:45</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/032/0003492211" target="_blank" rel="noopener">[속보]서초구, 반포현대에 재초환 부담금 174억 부과···조합원 1인당 2억1850만원</a></h3>
+            <p class="is-sum">서초구가 반포현대 재건축 조합에 재건축초과이익환수제 부담금 약 174억8000만원(조합원 1인당 평균 2억1850만원)을 부과했다. 강남권 재건축 단지에 부담금이 실제 부과된 것은 처음이다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/032/0003492211" target="_blank" rel="noopener" aria-label="기사열기: [속보]서초구, 반포현대에 재초환 부담금 174억 부과···조합원 1인당 2억1850만원">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">지적</span>
+          <span class="is-topic">국토교통위 · 국토부</span>
+          <span class="is-press">프레시안</span>
+          <span class="is-time">12/30 10:57</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/002/0002472622" target="_blank" rel="noopener">부승찬 의원, 민간임대주택 보증보험 관리 강화 법안 대표발의</a></h3>
+            <p class="is-sum">부승찬 의원이 민간임대주택 보증보험 가입 관리·감독을 강화하는 법안을 발의했다. 국토교통위 국정감사에서 서울시 청년안심주택 4개 사업장 모두 보증보험에 가입하지 않은 사례가 지적된 데 따른 것이다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/002/0002472622" target="_blank" rel="noopener" aria-label="기사열기: 부승찬 의원, 민간임대주택 보증보험 관리 강화 법안 대표발의">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="is-item">
+        <div class="is-meta">
+          <span class="is-tag">일반</span>
+          <span class="is-topic">국토교통위 · 국토부</span>
+          <span class="is-press">MBN</span>
+          <span class="is-time">12/30 17:03</span>
+        </div>
+        <div class="is-body">
+          <div class="is-copy">
+            <h3 class="is-title"><a href="https://n.news.naver.com/article/057/0001984859" target="_blank" rel="noopener">내년부터 건설 공사대금 노동자·자재업체에 직접 지급…체불 막는다</a></h3>
+            <p class="is-sum">국토교통위 소속 염태영 의원은 내년 1월 1일부터 일정 규모 이상 건설공사 대금이 원·하청 계좌를 거치지 않고 노동자·자재업체에 직접 지급된다고 밝혔다. 국토부는 전자대금지급시스템 5종을 지정했다.</p>
+          </div>
+          <a class="is-open" href="https://n.news.naver.com/article/057/0001984859" target="_blank" rel="noopener" aria-label="기사열기: 내년부터 건설 공사대금 노동자·자재업체에 직접 지급…체불 막는다">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
     </div>
+    <footer class="sm-colophon">
+      <div class="sm-rule-double" aria-hidden="true"></div>
+      <p class="is-source">출처 · 네이버 뉴스 · 2026-12-30 05:00 ~ 12-31 05:00 기준</p>
+    </footer>
   </section>
 
   <!-- Tab 3: Schedule -->
@@ -1172,10 +1577,6 @@ h1 {
           <li>14:00 의원총회 (국회 본관 246호)</li>
         </ul>
       </div>
-      <div class="sched-sub">▲ 국회주간일정</div>
-      <ul class="sched-list">
-        <li>새 국회주간일정 PDF 없음 (최신: 26.12.28.~27.1.1.)</li>
-      </ul>
     </div>
 
     <div class="sched-section">
@@ -1332,9 +1733,7 @@ h1 {
   <section class="panel" id="panel-shinmun">
     <header class="sm-masthead">
       <div class="sm-rule-double" aria-hidden="true"></div>
-      <p class="sm-dateline"><time datetime="2026-12-31">2026년 12월 31일 목요일</time></p>
       <h2 class="sm-h1">신문을 통해 알게 된 것들</h2>
-      <p class="sm-origin"><a class="sm-origin-link" href="https://blog.naver.com/abcd9361/224536887936" target="_blank" rel="noopener">출처 · 자전과 공전<span class="sm-arrow" aria-hidden="true">↗</span></a></p>
     </header>
     <div class="sm-list">
 <article class="sm-item" data-field="건강">
@@ -1515,189 +1914,247 @@ h1 {
     <footer class="sm-colophon">
       <div class="sm-rule-double" aria-hidden="true"></div>
       <p>2026년 12월 31일</p>
+      <p class="sm-origin"><a class="sm-origin-link" href="https://blog.naver.com/abcd9361/224536887936" target="_blank" rel="noopener">출처 · 자전과 공전<span class="sm-arrow" aria-hidden="true">↗</span></a></p>
     </footer>
   </section>
 
-  <!-- Tab 6: 커뮤니티 (커뮤레이더) -->
+  <!-- Tab 6: Graphic News -->
+  <section class="panel" id="panel-graphic">
+    <div class="wf-stack">
+      <figure class="img-card" data-src="img/graphic_20261231_1.jpg" data-cap="[오늘의 증시] 12월 30일 코스피 코스닥 (뉴스1)">
+        <img src="img/graphic_20261231_1.jpg" alt="[오늘의 증시] 12월 30일 코스피 코스닥">
+        <figcaption class="img-cap">[오늘의 증시] 12월 30일 코스피 코스닥<span class="g-src">뉴스1</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_2.jpg" data-cap="신임 검찰총장 후보자 프로필 (연합뉴스)">
+        <img src="img/graphic_20261231_2.jpg" alt="신임 검찰총장 후보자 프로필">
+        <figcaption class="img-cap">신임 검찰총장 후보자 프로필<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_3.jpg" data-cap="방미통위, 유진이엔티 'YTN 최대주주' 직권취소 (연합뉴스)">
+        <img src="img/graphic_20261231_3.jpg" alt="방미통위, 유진이엔티 'YTN 최대주주' 직권취소">
+        <figcaption class="img-cap">방미통위, 유진이엔티 'YTN 최대주주' 직권취소<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_4.jpg" data-cap="네이버·두나무 기업결합 불허 (연합뉴스)">
+        <img src="img/graphic_20261231_4.jpg" alt="네이버·두나무 기업결합 불허">
+        <figcaption class="img-cap">네이버·두나무 기업결합 불허<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_5.jpg" data-cap="산업활동 증감 추이 (뉴스1)">
+        <img src="img/graphic_20261231_5.jpg" alt="산업활동 증감 추이">
+        <figcaption class="img-cap">산업활동 증감 추이<span class="g-src">뉴스1</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_6.jpg" data-cap="집값 오를 거란 기대 꺾였다…경기 판단도 악화 (뉴시스)">
+        <img src="img/graphic_20261231_6.jpg" alt="집값 오를 거란 기대 꺾였다…경기 판단도 악화">
+        <figcaption class="img-cap">집값 오를 거란 기대 꺾였다…경기 판단도 악화<span class="g-src">뉴시스</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_7.jpg" data-cap="2027년 정부 GPU 배분계획 (연합뉴스)">
+        <img src="img/graphic_20261231_7.jpg" alt="2027년 정부 GPU 배분계획">
+        <figcaption class="img-cap">2027년 정부 GPU 배분계획<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_8.jpg" data-cap="태릉CC 개발 부지 (연합뉴스)">
+        <img src="img/graphic_20261231_8.jpg" alt="태릉CC 개발 부지">
+        <figcaption class="img-cap">태릉CC 개발 부지<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_9.jpg" data-cap="공공기관 2차 지방이전 일정 (뉴시스)">
+        <img src="img/graphic_20261231_9.jpg" alt="공공기관 2차 지방이전 일정">
+        <figcaption class="img-cap">공공기관 2차 지방이전 일정<span class="g-src">뉴시스</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_10.jpg" data-cap="공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인 (연합뉴스)">
+        <img src="img/graphic_20261231_10.jpg" alt="공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인">
+        <figcaption class="img-cap">공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_11.jpg" data-cap="연령별 여성 고용률 현황 (연합뉴스)">
+        <img src="img/graphic_20261231_11.jpg" alt="연령별 여성 고용률 현황">
+        <figcaption class="img-cap">연령별 여성 고용률 현황<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_12.jpg" data-cap="작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대 (뉴스1)">
+        <img src="img/graphic_20261231_12.jpg" alt="작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대">
+        <figcaption class="img-cap">작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대<span class="g-src">뉴스1</span></figcaption>
+      </figure>
+      <figure class="img-card" data-src="img/graphic_20261231_13.jpg" data-cap="북한 김정은 주요국 관련 발언 (연합뉴스)">
+        <img src="img/graphic_20261231_13.jpg" alt="북한 김정은 주요국 관련 발언">
+        <figcaption class="img-cap">북한 김정은 주요국 관련 발언<span class="g-src">연합뉴스</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Tab 7: 커뮤니티 (커뮤레이더) -->
   <section class="panel" id="panel-community">
-    <div class="cm-block cm-block--prog" role="group" aria-label="진보">
-      <h2 class="cm-cat">진보</h2>
+    <div class="cm-block cm-block--prog" role="group" aria-label="클리앙">
+      <h2 class="cm-cat"><span class="cm-dot" aria-hidden="true"></span>클리앙</h2>
       <div class="cm-list">
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>클리앙</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19317678" target="_blank" rel="noopener">SBS 연예대상 유재석 9번째 대상 수상</a></h3>
             <a class="cm-open" href="https://www.clien.net/service/board/park/19317678" target="_blank" rel="noopener" aria-label="원문 열기: SBS 연예대상 유재석 9번째 대상 수상">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19317678" target="_blank" rel="noopener">SBS 연예대상 유재석 9번째 대상 수상</a></h3>
           <p class="cm-sum">유재석이 SBS 연예대상에서 9번째 대상을 받았다는 소식. 글쓴이는 지석진의 '대상 희망고문'과 리센느·베스티 등 시상식 무대도 함께 언급했다.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>클리앙</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19317683" target="_blank" rel="noopener">와... 에반게리온 신극장판 엔딩까지 보니깐</a></h3>
             <a class="cm-open" href="https://www.clien.net/service/board/park/19317683" target="_blank" rel="noopener" aria-label="원문 열기: 와... 에반게리온 신극장판 엔딩까지 보니깐">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19317683" target="_blank" rel="noopener">와... 에반게리온 신극장판 엔딩까지 보니깐</a></h3>
           <p class="cm-sum">중학교 때 끝내지 못했던 에반게리온 신극장판을 엔딩까지 보고 나니 모든 연결이 되는 것 같다는 감상. 진짜 멋있고 잘 끝냈다고 평했다.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>클리앙</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19317653" target="_blank" rel="noopener">나무위키 위상 어마무시 하네요 ㅎㄷㄷㄷ</a></h3>
             <a class="cm-open" href="https://www.clien.net/service/board/park/19317653" target="_blank" rel="noopener" aria-label="원문 열기: 나무위키 위상 어마무시 하네요 ㅎㄷㄷㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19317653" target="_blank" rel="noopener">나무위키 위상 어마무시 하네요 ㅎㄷㄷㄷ</a></h3>
           <p class="cm-sum">정부의 '모두의 AI' 서비스 중 SK텔레콤 컨소시엄의 '에이닷'이 나무위키 문서를 답변 출처로 활용해 신뢰도 논란이란 기사 캡처.</p>
         </article>
+      </div>
+    </div>
+    <div class="cm-block cm-block--prog" role="group" aria-label="보배드림">
+      <h2 class="cm-cat"><span class="cm-dot" aria-hidden="true"></span>보배드림</h2>
+      <div class="cm-list">
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>보배드림</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059378&amp;vdate=h" target="_blank" rel="noopener">올해도 얼굴없는 천사</a></h3>
             <a class="cm-open" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059378&amp;vdate=h" target="_blank" rel="noopener" aria-label="원문 열기: 올해도 얼굴없는 천사">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059378&amp;vdate=h" target="_blank" rel="noopener">올해도 얼굴없는 천사</a></h3>
           <p class="cm-sum">노송동 주민센터에 27년째 이어지는 익명 기부 '얼굴 없는 천사'. 올해도 9천여만 원이 든 상자와 '새해 복 많이 받으세요' 손편지가 도착했다는 보도 캡처.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>보배드림</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059379&amp;vdate=h" target="_blank" rel="noopener">근무중 대낮 술판 대구시 간부 공무원 사업소 책임자 영전…</a></h3>
             <a class="cm-open" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059379&amp;vdate=h" target="_blank" rel="noopener" aria-label="원문 열기: 근무중 대낮 술판 대구시 간부 공무원 사업소 책임자 영전…">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059379&amp;vdate=h" target="_blank" rel="noopener">근무중 대낮 술판 대구시 간부 공무원 사업소 책임자 영전…</a></h3>
           <p class="cm-sum">근무시간 대낮 술판을 벌인 대구시 간부 공무원이 연말 인사에서 사업소 책임자로 영전했다는 새공무원노조 성명(아시아경제 보도 인용). 대구시는 '엄벌성 인사'라고 해명했다.</p>
         </article>
+      </div>
+    </div>
+    <div class="cm-block cm-block--prog" role="group" aria-label="뽐뿌">
+      <h2 class="cm-cat"><span class="cm-dot" aria-hidden="true"></span>뽐뿌</h2>
+      <div class="cm-list">
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>뽐뿌</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244045" target="_blank" rel="noopener">휴지가 없던 시절 사용한 것들..jpg</a></h3>
             <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244045" target="_blank" rel="noopener" aria-label="원문 열기: 휴지가 없던 시절 사용한 것들..jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244045" target="_blank" rel="noopener">휴지가 없던 시절 사용한 것들..jpg</a></h3>
           <p class="cm-sum">휴지가 없던 시절 세계 각지에서 대신 쓴 것을 정리한 이미지. 고대 로마의 해면 막대(테르소리움), 중세 유럽 이끼, 고대 그리스 도자기 조각·매끄러운 돌, 중국 삼베, 북미 대팻밥, 바이킹 양털 천, 한국 지푸라기 등.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>뽐뿌</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244676" target="_blank" rel="noopener">전국 남자친구 최악의 사진찍기 대회.jpg</a></h3>
             <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244676" target="_blank" rel="noopener" aria-label="원문 열기: 전국 남자친구 최악의 사진찍기 대회.jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244676" target="_blank" rel="noopener">전국 남자친구 최악의 사진찍기 대회.jpg</a></h3>
           <p class="cm-sum">여자친구 인생샷을 찍어주려다 오히려 '걸작'을 남긴 남자친구들 사진 모음. 타조로 변신한 여자친구, 강물 위에 뜬 머리, 햇빛에 사라진 얼굴, 강아지와 하나가 된 모습 등.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>뽐뿌</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244522" target="_blank" rel="noopener">송지효 오늘 레드카펫 사진</a></h3>
             <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244522" target="_blank" rel="noopener" aria-label="원문 열기: 송지효 오늘 레드카펫 사진">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244522" target="_blank" rel="noopener">송지효 오늘 레드카펫 사진</a></h3>
           <p class="cm-sum">30일 서울 상암 SBS 프리즘 타워에서 열린 '2026 SBS 연예대상' 레드카펫에 참석한 송지효 사진 모음.</p>
         </article>
       </div>
     </div>
-    <div class="cm-block cm-block--cons" role="group" aria-label="보수">
-      <h2 class="cm-cat">보수</h2>
+    <div class="cm-block cm-block--cons" role="group" aria-label="에펨코리아">
+      <h2 class="cm-cat"><span class="cm-dot" aria-hidden="true"></span>에펨코리아</h2>
       <div class="cm-list">
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>에펨코리아</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704941729" target="_blank" rel="noopener">롯데 몽쉘 논란</a></h3>
             <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704941729" target="_blank" rel="noopener" aria-label="원문 열기: 롯데 몽쉘 논란">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704941729" target="_blank" rel="noopener">롯데 몽쉘 논란</a></h3>
           <p class="cm-sum cm-sum--limit">원문 열람 제한으로 제목만 표시</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>에펨코리아</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704814305" target="_blank" rel="noopener">'커피믹스' 개발 이끈 김재명 동서 명예회장 별세···향년 104세</a></h3>
             <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704814305" target="_blank" rel="noopener" aria-label="원문 열기: '커피믹스' 개발 이끈 김재명 동서 명예회장 별세···향년 104세">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704814305" target="_blank" rel="noopener">'커피믹스' 개발 이끈 김재명 동서 명예회장 별세···향년 104세</a></h3>
           <p class="cm-sum cm-sum--limit">원문 열람 제한으로 제목만 표시</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>에펨코리아</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704578173" target="_blank" rel="noopener">3954만개 계정, 1323만개 온라인주민번호 유출 티빙.. 과태료 1천만원</a></h3>
             <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704578173" target="_blank" rel="noopener" aria-label="원문 열기: 3954만개 계정, 1323만개 온라인주민번호 유출 티빙.. 과태료 1천만원">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704578173" target="_blank" rel="noopener">3954만개 계정, 1323만개 온라인주민번호 유출 티빙.. 과태료 1천만원</a></h3>
           <p class="cm-sum cm-sum--limit">원문 열람 제한으로 제목만 표시</p>
         </article>
+      </div>
+    </div>
+    <div class="cm-block cm-block--cons" role="group" aria-label="엠엘비파크">
+      <h2 class="cm-cat"><span class="cm-dot" aria-hidden="true"></span>엠엘비파크</h2>
+      <div class="cm-list">
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>엠엘비파크</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868298&amp;m=view" target="_blank" rel="noopener">2시간동안 미국 주식 5700억 증발</a></h3>
             <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868298&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 2시간동안 미국 주식 5700억 증발">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868298&amp;m=view" target="_blank" rel="noopener">2시간동안 미국 주식 5700억 증발</a></h3>
           <p class="cm-sum">트럼프 대통령 때문에 2시간 만에 미국 주식시장에서 5,700억 달러가 증발했다는 글. '자국을 말아먹는 최악의 머저리 대통령'이라고 비판했다.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>엠엘비파크</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868454&amp;m=view" target="_blank" rel="noopener">사무직 하다 노가다 하면 드는 생각.</a></h3>
             <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868454&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 사무직 하다 노가다 하면 드는 생각.">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868454&amp;m=view" target="_blank" rel="noopener">사무직 하다 노가다 하면 드는 생각.</a></h3>
           <p class="cm-sum">사무직과 현장 노동을 오가며 드는 생각을 담은 짤. '그때는 머리가 아파 몸을 쓰고 싶었고, 지금은 몸이 아파 머리를 쓰고 싶다'며 결국 일 자체가 하기 싫은 것이라고 자조한다.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>엠엘비파크</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868355&amp;m=view" target="_blank" rel="noopener">고졸백수 30대 인생조언부탁드립니다</a></h3>
             <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868355&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 고졸백수 30대 인생조언부탁드립니다">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868355&amp;m=view" target="_blank" rel="noopener">고졸백수 30대 인생조언부탁드립니다</a></h3>
           <p class="cm-sum">홀어머니와 단둘이 살고 있으며 서울·분당 아파트 2채와 예금 등을 합쳐 순자산이 45억 원 정도. 정작 자신은 30대 고졸 백수라 어떻게 살아야 할지 조언을 구한다.</p>
         </article>
+      </div>
+    </div>
+    <div class="cm-block cm-block--cons" role="group" aria-label="SLR클럽">
+      <h2 class="cm-cat"><span class="cm-dot" aria-hidden="true"></span>SLR클럽</h2>
+      <div class="cm-list">
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>SLR클럽</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680926" target="_blank" rel="noopener">중국은 왜 대만 침공 안하나요?.jpg</a></h3>
             <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680926" target="_blank" rel="noopener" aria-label="원문 열기: 중국은 왜 대만 침공 안하나요?.jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680926" target="_blank" rel="noopener">중국은 왜 대만 침공 안하나요?.jpg</a></h3>
           <p class="cm-sum">'미국은 베네수엘라·이란·쿠바를 마구 침공하는데 중국은 왜 대만을 침공하지 않고 이렇게 뜸을 들이느냐'는 질문 글.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>SLR클럽</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=hot_article&amp;no=1477196" target="_blank" rel="noopener">차이나 기술 쇼크, 중국이 한국 추월.</a></h3>
             <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=hot_article&amp;no=1477196" target="_blank" rel="noopener" aria-label="원문 열기: 차이나 기술 쇼크, 중국이 한국 추월.">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=hot_article&amp;no=1477196" target="_blank" rel="noopener">차이나 기술 쇼크, 중국이 한국 추월.</a></h3>
           <p class="cm-sum">국내 150개 기업 설문조사에서 10개 기술 분야 중 반도체를 빼면 중국이 대부분 앞섰고, 2032년에는 10개 중 9개 분야에서 중국이 앞설 것이란 응답이 나왔다는 글.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>SLR클럽</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=hot_article&amp;no=1477177" target="_blank" rel="noopener">꿈꾸던 주식이 되었나요?</a></h3>
             <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=hot_article&amp;no=1477177" target="_blank" rel="noopener" aria-label="원문 열기: 꿈꾸던 주식이 되었나요?">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=hot_article&amp;no=1477177" target="_blank" rel="noopener">꿈꾸던 주식이 되었나요?</a></h3>
           <p class="cm-sum">'연초에 몰랐던 고민들이 하나둘씩 폭락에 조용히 계좌가 녹아 나를 짓누른다'며 증시 폭락을 한탄하는 글.</p>
         </article>
       </div>
     </div>
-    <div class="cm-block cm-block--life" role="group" aria-label="생활·일반">
-      <h2 class="cm-cat">생활·일반</h2>
+    <div class="cm-block cm-block--life" role="group" aria-label="네이트판">
+      <h2 class="cm-cat"><span class="cm-dot" aria-hidden="true"></span>네이트판</h2>
       <div class="cm-list">
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>네이트판</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://pann.nate.com/talk/375802643" target="_blank" rel="noopener">아이 앞으로 들어온 돈 문제로 아내랑 말이 안 통합니다</a></h3>
             <a class="cm-open" href="https://pann.nate.com/talk/375802643" target="_blank" rel="noopener" aria-label="원문 열기: 아이 앞으로 들어온 돈 문제로 아내랑 말이 안 통합니다">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://pann.nate.com/talk/375802643" target="_blank" rel="noopener">아이 앞으로 들어온 돈 문제로 아내랑 말이 안 통합니다</a></h3>
           <p class="cm-sum">결혼 5년 차. 처가가 손주 명의 통장에 넣으라고 준 돈을 아내가 자기 명의 적금에 넣어둔 걸 두고 갈등 중이다. '아이 이름으로 따로 빼두자'는 남편과 '관리만 잘하면 된다'는 아내가 부딪힌다.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>네이트판</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://pann.nate.com/talk/375803101" target="_blank" rel="noopener">시댁과 합가 어떠세요?</a></h3>
             <a class="cm-open" href="https://pann.nate.com/talk/375803101" target="_blank" rel="noopener" aria-label="원문 열기: 시댁과 합가 어떠세요?">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://pann.nate.com/talk/375803101" target="_blank" rel="noopener">시댁과 합가 어떠세요?</a></h3>
           <p class="cm-sum">결혼 3년 차 주말부부. 출산 계획을 앞두고 시댁 합가를 진지하게 고민하게 됐다며, 합가 경험자들의 장단점과 조언을 구한다.</p>
         </article>
         <article class="cm-item">
-          <div class="cm-top">
-            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>네이트판</span></p>
+          <div class="cm-row">
+            <h3 class="cm-title"><a href="https://pann.nate.com/talk/375802744" target="_blank" rel="noopener">드라마 티저 뜰 때마다 대박인 여배우</a></h3>
             <a class="cm-open" href="https://pann.nate.com/talk/375802744" target="_blank" rel="noopener" aria-label="원문 열기: 드라마 티저 뜰 때마다 대박인 여배우">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <h3 class="cm-title"><a href="https://pann.nate.com/talk/375802744" target="_blank" rel="noopener">드라마 티저 뜰 때마다 대박인 여배우</a></h3>
           <p class="cm-sum">김희애·노상현이 주연한 새 드라마 '골드 디거' 티저가 공개됐다는 글. '성공한 중년 여성에게 다가온 치명적인 남자'의 미스터리 로맨스로, 23세 나이 차이 로맨스가 화제다.</p>
         </article>
       </div>
     </div>
     <footer class="sm-colophon">
       <div class="sm-rule-double" aria-hidden="true"></div>
-      <p class="cm-note">성향 구분은 통상적 온라인 여론 지형을 기준으로 한 참고 구분입니다.</p>
       <p class="cm-source">출처 · <a href="https://community.matzip84.com/archive/2026-12-31" target="_blank" rel="noopener">커뮤레이더 (2026-12-31) <span aria-hidden="true">↗</span></a></p>
     </footer>
   </section>
@@ -1735,6 +2192,10 @@ h1 {
       var strip = activeTabEl.parentElement;
       strip.scrollLeft = Math.max(0, activeTabEl.offsetLeft - (strip.clientWidth - activeTabEl.offsetWidth) / 2);
     }
+    // 탭을 누르면 항상 새 탭 맨 위부터 시작
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
     try { sessionStorage.setItem('activeTab', name); } catch (e) {}
   }
   tabs.forEach(function(t) {
