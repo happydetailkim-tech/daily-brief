@@ -65,79 +65,78 @@ html, body {
   overflow-x: hidden;
 }
 
-.wrap {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 18px 18px calc(32px + env(safe-area-inset-bottom));
+/* ── 모든 화면 공통: 좌측 고정 세로탭 + 우측 본문 ── */
+.wrap { max-width: none; margin: 0; padding: 0; }
+.shell { display: block; }
+
+/* 좌측 탭: 화면에 완전 고정(fixed) — 본문을 끝까지 스크롤해도 제자리 */
+.masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: 12px 5px 16px;
+  border-right: 1px solid var(--rule);
+  background: var(--bg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 30;
 }
 
-@media (min-width: 720px) {
-  .wrap { padding: 28px 32px calc(48px + env(safe-area-inset-bottom)); }
-}
-
-.masthead { padding-bottom: 0; }
-
-.masthead-top {
-  border-bottom: 1.5px solid var(--rule-strong);
-  padding-bottom: 14px;
-}
+.masthead-top { border-bottom: 1px solid var(--rule-strong); padding-bottom: 8px; }
 
 .title-row {
   display: flex;
-  align-items: baseline;
-  justify-content: flex-start;
-  gap: 10px;
-  flex-wrap: nowrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
   min-width: 0;
-}
-
-.title-date {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--sub);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  font-size: 12.5px;
-  color: var(--muted);
-  margin-top: 5px;
 }
 
 h1 {
   margin: 0;
   font-family: Hahmlet, serif;
   font-weight: 700;
-  font-size: 30px;
-  letter-spacing: -0.025em;
+  font-size: 13.5px;
+  letter-spacing: -0.03em;
   line-height: 1.2;
+  white-space: nowrap;
 }
+
+.title-date {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--sub);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.meta-row { display: none; }
 
 .tabs-wrap {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--bg);
-  border-bottom: 1px solid var(--rule);
-  margin: 0 -18px 18px;
-  padding: 0 18px;
+  position: static;
+  z-index: auto;
+  margin: 8px 0 0;
+  padding: 0;
+  background: transparent;
+  border-bottom: none;
 }
 
-@media (min-width: 720px) {
-  .tabs-wrap { margin: 0 -32px 24px; padding: 0 32px; }
+.content {
+  min-width: 0;
+  margin-left: 80px;
+  overflow-x: hidden;
+  padding: 14px 12px calc(32px + env(safe-area-inset-bottom)) 12px;
 }
 
-.content { min-width: 0; }
-
-/* 모바일(<900px): 2줄 × 3칸 그리드 탭 (가로 스크롤 없음) */
+/* 모바일(<900px): 슬림 좌측 고정 세로탭 */
 .tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -145,27 +144,33 @@ h1 {
   appearance: none;
   background: none;
   border: none;
-  border-bottom: 2px solid transparent;
-  padding: 0 4px;
-  min-height: 46px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 5px 7px 7px;
+  border-left: 2px solid transparent;
   font: inherit;
-  font-size: clamp(12.5px, 3.5vw, 14px);
-  font-weight: 500;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
   color: var(--muted);
+  text-align: left;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   cursor: pointer;
-  white-space: nowrap;
-  flex: none;
-  min-width: 0;
-  text-align: center;
-  transition: color 0.15s, border-color 0.15s;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
 }
 .tab.active {
   color: var(--ink);
   font-weight: 700;
-  border-bottom-color: var(--ink);
+  border-left-color: var(--ink);
+  background: var(--surface);
 }
 .tab:active { opacity: 0.65; }
-.tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.tab:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 
 .panel { display: none; }
 .panel.active { display: block; }
@@ -865,54 +870,89 @@ h1 {
 .cm-source a:hover { color: var(--sm-ink); }
 .cm-source a:focus-visible { outline: 2px solid var(--sm-accent); outline-offset: 2px; border-radius: 2px; }
 
-/* ── 커뮤니티 그룹 ─────────────────────────── */
-.cm-group { margin: 0 0 24px; }
-.cm-name {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 0 0 2px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid var(--rule-strong);
-  font-family: Hahmlet, "Noto Serif KR", serif;
-  font-size: 17.5px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+/* ── 커뮤니티 (진보·보수·생활·일반 대표 7곳) ─────────── */
+.cm-block {
+  --cm-dot: var(--sub);
+  --cm-fg: var(--sub);
+  margin: 0 0 26px;
 }
-.cm-count {
+.cm-block--prog { --cm-dot: #4E7398; --cm-fg: #2F5170; }
+.cm-block--cons { --cm-dot: #A45850; --cm-fg: #7E3C36; }
+.cm-block--life { --cm-dot: #5C8071; --cm-fg: #3D5F52; }
+@media (prefers-color-scheme: dark) {
+  .cm-block--prog { --cm-dot: #86AACD; --cm-fg: #A9C6E2; }
+  .cm-block--cons { --cm-dot: #D09088; --cm-fg: #E2B0A9; }
+  .cm-block--life { --cm-dot: #8FB3A2; --cm-fg: #AECDBF; }
+}
+.cm-cat {
+  display: block;
+  margin: 0;
+  padding: 0 0 7px;
+  border-bottom: 1px solid var(--sm-rule-ink);
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--muted);
-  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cm-fg);
 }
 .cm-list { margin: 0; }
-.cm-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 10px;
-  align-items: center;
-  padding: 4px 0;
-  border-bottom: 1px solid var(--rule);
+.cm-item {
+  padding: 6px 0 14px;
+  border-bottom: 1px solid var(--sm-rule);
 }
-.cm-row:last-child { border-bottom: none; }
-.cm-link {
-  display: block;
+.cm-item:last-child { border-bottom: none; }
+.cm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+}
+.cm-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   min-width: 0;
-  padding: 10px 0;
-  color: var(--body);
-  text-decoration: none;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--cm-fg);
+}
+.cm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cm-dot);
+  flex: none;
+}
+.cm-title {
+  margin: 2px 0 0;
   font-family: Hahmlet, "Noto Serif KR", serif;
-  font-size: 15.5px;
-  line-height: 1.45;
+  font-weight: 700;
+  font-size: 16.5px;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  color: var(--sm-ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.cm-title a { color: inherit; text-decoration: none; }
+.cm-title a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.cm-title a:active { opacity: 0.65; }
+.cm-title a:focus-visible { outline: 2px solid var(--cm-dot); outline-offset: 2px; border-radius: 2px; }
+.cm-sum {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.62;
+  letter-spacing: -0.003em;
+  color: var(--sm-body);
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.cm-link:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.cm-link:active { opacity: 0.6; }
-.cm-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.cm-sum--limit { color: var(--sm-muted); font-size: 13px; }
 .cm-open {
   display: inline-flex;
   align-items: center;
@@ -941,68 +981,75 @@ h1 {
 }
 .cm-open:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .cm-open .go-arrow { font-size: 14px; line-height: 1; }
-
-@media (min-width: 920px) {
-  .sm-item { grid-template-columns: 46px minmax(0, 1fr); column-gap: 12px; padding: 28px 0 28px; }
-  .sm-num { font-size: 30px; padding-top: 1px; }
-  .sm-title { font-size: 20.5px; }
-  .sm-list { column-count: 2; column-gap: 48px; column-rule: 1px solid var(--sm-rule); }
-  .sm-item { break-inside: avoid; -webkit-column-break-inside: avoid; }
-  .sm-item:last-child { border-bottom: 1px solid var(--sm-rule); }
+.cm-note {
+  margin: 0 0 6px;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.55;
+  color: var(--sm-muted);
+  word-break: keep-all;
 }
 @media (min-width: 1100px) {
-  .cm-grid { column-count: 2; column-gap: 44px; }
-  .cm-group { break-inside: avoid; -webkit-column-break-inside: avoid; }
+  .cm-item { padding: 8px 0 16px; }
+  .cm-title { font-size: 17.5px; }
+  .cm-sum { font-size: 14.5px; }
 }
 
-/* ── PC·태블릿(≥900px): 좌측 고정 세로 사이드바 + 넓은 본문 ── */
+/* 신문을 통해: 와이드(≥900px) 2열 그리드 — 가로 순서(1행 01·02, 2행 03·04 …) */
 @media (min-width: 900px) {
-  .wrap { max-width: 1240px; padding: 0; }
-  .shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
-  .masthead {
-    position: sticky;
-    top: 0;
-    align-self: start;
-    height: 100vh;
-    height: 100dvh;
-    box-sizing: border-box;
-    padding: 30px 16px 24px 24px;
-    border-right: 1px solid var(--rule);
-    overflow-y: auto;
+  .sm-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; }
+  .sm-item { grid-template-columns: 46px minmax(0, 1fr); column-gap: 12px; padding: 28px 0 28px; border-bottom: 1px solid var(--sm-rule); }
+  .sm-item:nth-child(odd) { padding-right: 24px; }
+  .sm-item:nth-child(even) { border-left: 1px solid var(--sm-rule); padding-left: 24px; }
+  .sm-item:nth-last-child(-n+2) { border-bottom: 0; }
+  .sm-num { font-size: 30px; padding-top: 1px; }
+  .sm-title { font-size: 20.5px; }
+}
+@media (min-width: 1100px) {
+  .cm-item { grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; padding: 17px 0; }
+  .cm-title { font-size: 17.5px; }
+  .cm-sum { font-size: 14.5px; }
+}
+
+/* ── PC·태블릿(≥900px): 좌측 고정 세로 사이드바(210px) + 넓은 본문 ── */
+@media (min-width: 900px) {
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0; }
+  .masthead { width: 210px; padding: 30px 16px 24px 24px; }
+  .masthead-top { padding-bottom: 16px; }
+  .title-row { gap: 2px; }
+  h1 { font-size: 25px; letter-spacing: -0.025em; }
+  .title-date { font-size: 13.5px; letter-spacing: -0.01em; white-space: nowrap; }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 8px;
   }
-  .masthead-top { border-bottom: 1px solid var(--rule-strong); padding-bottom: 16px; }
-  .title-row { flex-direction: column; align-items: flex-start; gap: 2px; }
-  .masthead h1 { font-size: 25px; }
-  .meta-row { margin-top: 8px; }
-  .tabs-wrap {
-    position: static;
-    z-index: auto;
-    margin: 18px 0 0;
-    padding: 0;
-    background: transparent;
-    border-bottom: none;
-  }
-  .tabs { display: flex; flex-direction: column; gap: 2px; }
+  .tabs-wrap { margin: 18px 0 0; }
+  .tabs { gap: 2px; }
   .tab {
-    display: block;
-    width: 100%;
     min-height: 44px;
     padding: 11px 12px;
-    text-align: left;
-    font-size: 14px;
-    border-bottom: none;
     border-left: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.4;
     white-space: nowrap;
   }
-  .tab.active {
-    border-left-color: var(--ink);
-    border-bottom-color: transparent;
-    background: var(--surface);
-  }
-  .tab:focus-visible { outline-offset: -2px; }
-  .content { padding: 30px 36px calc(48px + env(safe-area-inset-bottom)); }
+  .tab:hover { color: var(--ink); }
+  .tab.active { font-weight: 700; }
+  .content { margin-left: 210px; padding: 30px 36px calc(48px + env(safe-area-inset-bottom)); }
   .foot { margin-top: 32px; }
 }
+@media (min-width: 1241px) {
+  .masthead { left: calc(50% - 620px); }
+}
+
 </style>
 </head>
 <body>
@@ -1473,218 +1520,184 @@ h1 {
 
   <!-- Tab 6: 커뮤니티 (커뮤레이더) -->
   <section class="panel" id="panel-community">
-    <header class="sm-masthead">
-      <div class="sm-rule-double" aria-hidden="true"></div>
-      <p class="sm-dateline"><time datetime="2026-12-31">2026년 12월 31일 목요일</time></p>
-      <h2 class="sm-h1">커뮤니티 인기글</h2>
-      <p class="sm-sub">국내 주요 커뮤니티 14곳 · 33건 · 광고·특가·적립 글 제외</p>
-    </header>
-    <div class="cm-grid">
-      <div class="cm-group">
-        <h3 class="cm-name"><span>보배드림</span><span class="cm-count">2건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059378&amp;vdate=h" target="_blank" rel="noopener">올해도 얼굴없는 천사</a>
-            <a class="cm-open" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059378&amp;vdate=h" target="_blank" rel="noopener" aria-label="원문 열기: 올해도 얼굴없는 천사">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059379&amp;vdate=h" target="_blank" rel="noopener">근무중 대낮 술판 대구시 간부 공무원 사업소 책임자 영전…</a>
-            <a class="cm-open" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059379&amp;vdate=h" target="_blank" rel="noopener" aria-label="원문 열기: 근무중 대낮 술판 대구시 간부 공무원 사업소 책임자 영전…">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>클리앙</span><span class="cm-count">3건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.clien.net/service/board/park/19317678" target="_blank" rel="noopener">SBS 연예대상 유재석 9번째 대상 수상</a>
+    <div class="cm-block cm-block--prog" role="group" aria-label="진보">
+      <h2 class="cm-cat">진보</h2>
+      <div class="cm-list">
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>클리앙</span></p>
             <a class="cm-open" href="https://www.clien.net/service/board/park/19317678" target="_blank" rel="noopener" aria-label="원문 열기: SBS 연예대상 유재석 9번째 대상 수상">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.clien.net/service/board/park/19317653" target="_blank" rel="noopener">나무위키 위상 어마무시 하네요 ㅎㄷㄷㄷ</a>
-            <a class="cm-open" href="https://www.clien.net/service/board/park/19317653" target="_blank" rel="noopener" aria-label="원문 열기: 나무위키 위상 어마무시 하네요 ㅎㄷㄷㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.clien.net/service/board/park/19317683" target="_blank" rel="noopener">와... 에반게리온 신극장판 엔딩까지 보니깐</a>
+          <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19317678" target="_blank" rel="noopener">SBS 연예대상 유재석 9번째 대상 수상</a></h3>
+          <p class="cm-sum">유재석이 SBS 연예대상에서 9번째 대상을 받았다는 소식. 글쓴이는 지석진의 '대상 희망고문'과 리센느·베스티 등 시상식 무대도 함께 언급했다.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>클리앙</span></p>
             <a class="cm-open" href="https://www.clien.net/service/board/park/19317683" target="_blank" rel="noopener" aria-label="원문 열기: 와... 에반게리온 신극장판 엔딩까지 보니깐">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>에펨코리아</span><span class="cm-count">3건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704941729" target="_blank" rel="noopener">롯데 몽쉘 논란</a>
-            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704941729" target="_blank" rel="noopener" aria-label="원문 열기: 롯데 몽쉘 논란">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+          <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19317683" target="_blank" rel="noopener">와... 에반게리온 신극장판 엔딩까지 보니깐</a></h3>
+          <p class="cm-sum">중학교 때 끝내지 못했던 에반게리온 신극장판을 엔딩까지 보고 나니 모든 연결이 되는 것 같다는 감상. 진짜 멋있고 잘 끝냈다고 평했다.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>클리앙</span></p>
+            <a class="cm-open" href="https://www.clien.net/service/board/park/19317653" target="_blank" rel="noopener" aria-label="원문 열기: 나무위키 위상 어마무시 하네요 ㅎㄷㄷㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704814305" target="_blank" rel="noopener">'커피믹스' 개발 이끈 김재명 동서 명예회장 별세···향년 104세</a>
-            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704814305" target="_blank" rel="noopener" aria-label="원문 열기: '커피믹스' 개발 이끈 김재명 동서 명예회장 별세···향년 104세">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+          <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19317653" target="_blank" rel="noopener">나무위키 위상 어마무시 하네요 ㅎㄷㄷㄷ</a></h3>
+          <p class="cm-sum">정부의 '모두의 AI' 서비스 중 SK텔레콤 컨소시엄의 '에이닷'이 나무위키 문서를 답변 출처로 활용해 신뢰도 논란이란 기사 캡처.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>보배드림</span></p>
+            <a class="cm-open" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059378&amp;vdate=h" target="_blank" rel="noopener" aria-label="원문 열기: 올해도 얼굴없는 천사">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704578173" target="_blank" rel="noopener">3954만개 계정, 1323만개 온라인주민번호 유출 티빙.. 과태료 1천만원</a>
-            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704578173" target="_blank" rel="noopener" aria-label="원문 열기: 3954만개 계정, 1323만개 온라인주민번호 유출 티빙.. 과태료 1천만원">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+          <h3 class="cm-title"><a href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059378&amp;vdate=h" target="_blank" rel="noopener">올해도 얼굴없는 천사</a></h3>
+          <p class="cm-sum">노송동 주민센터에 27년째 이어지는 익명 기부 '얼굴 없는 천사'. 올해도 9천여만 원이 든 상자와 '새해 복 많이 받으세요' 손편지가 도착했다는 보도 캡처.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>보배드림</span></p>
+            <a class="cm-open" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059379&amp;vdate=h" target="_blank" rel="noopener" aria-label="원문 열기: 근무중 대낮 술판 대구시 간부 공무원 사업소 책임자 영전…">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>개드립</span><span class="cm-count">3건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.dogdrip.net/dogdrip/742167126" target="_blank" rel="noopener">앤트로픽 개인정보 무단수집 한국은 제외 ㄷㄷ</a>
-            <a class="cm-open" href="https://www.dogdrip.net/dogdrip/742167126" target="_blank" rel="noopener" aria-label="원문 열기: 앤트로픽 개인정보 무단수집 한국은 제외 ㄷㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.dogdrip.net/dogdrip/742179516" target="_blank" rel="noopener">국민 97%가 찬성한다는 빨간 번호판</a>
-            <a class="cm-open" href="https://www.dogdrip.net/dogdrip/742179516" target="_blank" rel="noopener" aria-label="원문 열기: 국민 97%가 찬성한다는 빨간 번호판">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.dogdrip.net/dogdrip/742155119" target="_blank" rel="noopener">메가·컴포즈 웃었는데…백종원 빽다방만 울었다, 왜?</a>
-            <a class="cm-open" href="https://www.dogdrip.net/dogdrip/742155119" target="_blank" rel="noopener" aria-label="원문 열기: 메가·컴포즈 웃었는데…백종원 빽다방만 울었다, 왜?">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>뽐뿌</span><span class="cm-count">3건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244045" target="_blank" rel="noopener">휴지가 없던 시절 사용한 것들..jpg</a>
+          <h3 class="cm-title"><a href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059379&amp;vdate=h" target="_blank" rel="noopener">근무중 대낮 술판 대구시 간부 공무원 사업소 책임자 영전…</a></h3>
+          <p class="cm-sum">근무시간 대낮 술판을 벌인 대구시 간부 공무원이 연말 인사에서 사업소 책임자로 영전했다는 새공무원노조 성명(아시아경제 보도 인용). 대구시는 '엄벌성 인사'라고 해명했다.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>뽐뿌</span></p>
             <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244045" target="_blank" rel="noopener" aria-label="원문 열기: 휴지가 없던 시절 사용한 것들..jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244676" target="_blank" rel="noopener">전국 남자친구 최악의 사진찍기 대회.jpg</a>
+          <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244045" target="_blank" rel="noopener">휴지가 없던 시절 사용한 것들..jpg</a></h3>
+          <p class="cm-sum">휴지가 없던 시절 세계 각지에서 대신 쓴 것을 정리한 이미지. 고대 로마의 해면 막대(테르소리움), 중세 유럽 이끼, 고대 그리스 도자기 조각·매끄러운 돌, 중국 삼베, 북미 대팻밥, 바이킹 양털 천, 한국 지푸라기 등.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>뽐뿌</span></p>
             <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244676" target="_blank" rel="noopener" aria-label="원문 열기: 전국 남자친구 최악의 사진찍기 대회.jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244522" target="_blank" rel="noopener">송지효 오늘 레드카펫 사진</a>
+          <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244676" target="_blank" rel="noopener">전국 남자친구 최악의 사진찍기 대회.jpg</a></h3>
+          <p class="cm-sum">여자친구 인생샷을 찍어주려다 오히려 '걸작'을 남긴 남자친구들 사진 모음. 타조로 변신한 여자친구, 강물 위에 뜬 머리, 햇빛에 사라진 얼굴, 강아지와 하나가 된 모습 등.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>뽐뿌</span></p>
             <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244522" target="_blank" rel="noopener" aria-label="원문 열기: 송지효 오늘 레드카펫 사진">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-        </div>
+          <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10244522" target="_blank" rel="noopener">송지효 오늘 레드카펫 사진</a></h3>
+          <p class="cm-sum">30일 서울 상암 SBS 프리즘 타워에서 열린 '2026 SBS 연예대상' 레드카펫에 참석한 송지효 사진 모음.</p>
+        </article>
       </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>루리웹</span><span class="cm-count">3건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://bbs.ruliweb.com/best/board/300143/read/77913903" target="_blank" rel="noopener">국민 10명 중 9명 “한국인이라 자랑스럽다”…행복·삶의 만족도 역대 최고</a>
-            <a class="cm-open" href="https://bbs.ruliweb.com/best/board/300143/read/77913903" target="_blank" rel="noopener" aria-label="원문 열기: 국민 10명 중 9명 “한국인이라 자랑스럽다”…행복·삶의 만족도 역대 최고">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cm-block cm-block--cons" role="group" aria-label="보수">
+      <h2 class="cm-cat">보수</h2>
+      <div class="cm-list">
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>에펨코리아</span></p>
+            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704941729" target="_blank" rel="noopener" aria-label="원문 열기: 롯데 몽쉘 논란">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://bbs.ruliweb.com/best/board/300143/read/77914099" target="_blank" rel="noopener">사람들이 잘 모르는 제주도 근황.news</a>
-            <a class="cm-open" href="https://bbs.ruliweb.com/best/board/300143/read/77914099" target="_blank" rel="noopener" aria-label="원문 열기: 사람들이 잘 모르는 제주도 근황.news">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+          <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704941729" target="_blank" rel="noopener">롯데 몽쉘 논란</a></h3>
+          <p class="cm-sum cm-sum--limit">원문 열람 제한으로 제목만 표시</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>에펨코리아</span></p>
+            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704814305" target="_blank" rel="noopener" aria-label="원문 열기: '커피믹스' 개발 이끈 김재명 동서 명예회장 별세···향년 104세">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://bbs.ruliweb.com/best/board/300143/read/77914127" target="_blank" rel="noopener">굉장한 토론의 장이 열리고 있다는 D&amp;D 세션</a>
-            <a class="cm-open" href="https://bbs.ruliweb.com/best/board/300143/read/77914127" target="_blank" rel="noopener" aria-label="원문 열기: 굉장한 토론의 장이 열리고 있다는 D&amp;D 세션">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+          <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704814305" target="_blank" rel="noopener">'커피믹스' 개발 이끈 김재명 동서 명예회장 별세···향년 104세</a></h3>
+          <p class="cm-sum cm-sum--limit">원문 열람 제한으로 제목만 표시</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>에펨코리아</span></p>
+            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704578173" target="_blank" rel="noopener" aria-label="원문 열기: 3954만개 계정, 1323만개 온라인주민번호 유출 티빙.. 과태료 1천만원">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>엠엘비파크</span><span class="cm-count">2건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868298&amp;m=view" target="_blank" rel="noopener">2시간동안 미국 주식 5700억 증발</a>
+          <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10704578173" target="_blank" rel="noopener">3954만개 계정, 1323만개 온라인주민번호 유출 티빙.. 과태료 1천만원</a></h3>
+          <p class="cm-sum cm-sum--limit">원문 열람 제한으로 제목만 표시</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>엠엘비파크</span></p>
             <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868298&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 2시간동안 미국 주식 5700억 증발">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868454&amp;m=view" target="_blank" rel="noopener">사무직 하다 노가다 하면 드는 생각.</a>
+          <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868298&amp;m=view" target="_blank" rel="noopener">2시간동안 미국 주식 5700억 증발</a></h3>
+          <p class="cm-sum">트럼프 대통령 때문에 2시간 만에 미국 주식시장에서 5,700억 달러가 증발했다는 글. '자국을 말아먹는 최악의 머저리 대통령'이라고 비판했다.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>엠엘비파크</span></p>
             <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868454&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 사무직 하다 노가다 하면 드는 생각.">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>82쿡</span><span class="cm-count">3건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.82cook.com/entiz/read.php?num=4274773" target="_blank" rel="noopener">애가 수시합격했는데 도무지 만족이 안돼요ㅠㅠ</a>
-            <a class="cm-open" href="https://www.82cook.com/entiz/read.php?num=4274773" target="_blank" rel="noopener" aria-label="원문 열기: 애가 수시합격했는데 도무지 만족이 안돼요ㅠㅠ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+          <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868454&amp;m=view" target="_blank" rel="noopener">사무직 하다 노가다 하면 드는 생각.</a></h3>
+          <p class="cm-sum">사무직과 현장 노동을 오가며 드는 생각을 담은 짤. '그때는 머리가 아파 몸을 쓰고 싶었고, 지금은 몸이 아파 머리를 쓰고 싶다'며 결국 일 자체가 하기 싫은 것이라고 자조한다.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>엠엘비파크</span></p>
+            <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868355&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 고졸백수 30대 인생조언부탁드립니다">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.82cook.com/entiz/read.php?num=4274668" target="_blank" rel="noopener">마트가 망한 이유중에 가장 크다고 생각하는거</a>
-            <a class="cm-open" href="https://www.82cook.com/entiz/read.php?num=4274668" target="_blank" rel="noopener" aria-label="원문 열기: 마트가 망한 이유중에 가장 크다고 생각하는거">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.82cook.com/entiz/read.php?num=4274720" target="_blank" rel="noopener">우와 동탄 대단</a>
-            <a class="cm-open" href="https://www.82cook.com/entiz/read.php?num=4274720" target="_blank" rel="noopener" aria-label="원문 열기: 우와 동탄 대단">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>에스엘알클럽</span><span class="cm-count">1건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680926" target="_blank" rel="noopener">중국은 왜 대만 침공 안하나요?.jpg</a>
+          <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120868355&amp;m=view" target="_blank" rel="noopener">고졸백수 30대 인생조언부탁드립니다</a></h3>
+          <p class="cm-sum">홀어머니와 단둘이 살고 있으며 서울·분당 아파트 2채와 예금 등을 합쳐 순자산이 45억 원 정도. 정작 자신은 30대 고졸 백수라 어떻게 살아야 할지 조언을 구한다.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>SLR클럽</span></p>
             <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680926" target="_blank" rel="noopener" aria-label="원문 열기: 중국은 왜 대만 침공 안하나요?.jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-        </div>
+          <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680926" target="_blank" rel="noopener">중국은 왜 대만 침공 안하나요?.jpg</a></h3>
+          <p class="cm-sum">'미국은 베네수엘라·이란·쿠바를 마구 침공하는데 중국은 왜 대만을 침공하지 않고 이렇게 뜸을 들이느냐'는 질문 글.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>SLR클럽</span></p>
+            <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=hot_article&amp;no=1477196" target="_blank" rel="noopener" aria-label="원문 열기: 차이나 기술 쇼크, 중국이 한국 추월.">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=hot_article&amp;no=1477196" target="_blank" rel="noopener">차이나 기술 쇼크, 중국이 한국 추월.</a></h3>
+          <p class="cm-sum">국내 150개 기업 설문조사에서 10개 기술 분야 중 반도체를 빼면 중국이 대부분 앞섰고, 2032년에는 10개 중 9개 분야에서 중국이 앞설 것이란 응답이 나왔다는 글.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>SLR클럽</span></p>
+            <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=hot_article&amp;no=1477177" target="_blank" rel="noopener" aria-label="원문 열기: 꿈꾸던 주식이 되었나요?">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=hot_article&amp;no=1477177" target="_blank" rel="noopener">꿈꾸던 주식이 되었나요?</a></h3>
+          <p class="cm-sum">'연초에 몰랐던 고민들이 하나둘씩 폭락에 조용히 계좌가 녹아 나를 짓누른다'며 증시 폭락을 한탄하는 글.</p>
+        </article>
       </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>더쿠</span><span class="cm-count">3건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://theqoo.net/hot/4447113346" target="_blank" rel="noopener">[SBS연예대상] 유재석, 통산 22번째 대상</a>
-            <a class="cm-open" href="https://theqoo.net/hot/4447113346" target="_blank" rel="noopener" aria-label="원문 열기: [SBS연예대상] 유재석, 통산 22번째 대상">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cm-block cm-block--life" role="group" aria-label="생활·일반">
+      <h2 class="cm-cat">생활·일반</h2>
+      <div class="cm-list">
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>네이트판</span></p>
+            <a class="cm-open" href="https://pann.nate.com/talk/375802643" target="_blank" rel="noopener" aria-label="원문 열기: 아이 앞으로 들어온 돈 문제로 아내랑 말이 안 통합니다">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://theqoo.net/hot/4447142755" target="_blank" rel="noopener">&lt;속보&gt; 격려금 지급 대법원장 관여 문건 입수</a>
-            <a class="cm-open" href="https://theqoo.net/hot/4447142755" target="_blank" rel="noopener" aria-label="원문 열기: &lt;속보&gt; 격려금 지급 대법원장 관여 문건 입수">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+          <h3 class="cm-title"><a href="https://pann.nate.com/talk/375802643" target="_blank" rel="noopener">아이 앞으로 들어온 돈 문제로 아내랑 말이 안 통합니다</a></h3>
+          <p class="cm-sum">결혼 5년 차. 처가가 손주 명의 통장에 넣으라고 준 돈을 아내가 자기 명의 적금에 넣어둔 걸 두고 갈등 중이다. '아이 이름으로 따로 빼두자'는 남편과 '관리만 잘하면 된다'는 아내가 부딪힌다.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>네이트판</span></p>
+            <a class="cm-open" href="https://pann.nate.com/talk/375803101" target="_blank" rel="noopener" aria-label="원문 열기: 시댁과 합가 어떠세요?">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://theqoo.net/hot/4447088333" target="_blank" rel="noopener">중국에서 디디(우버) 불렀는데 똥꾸렁내 나는 택시만 잡혔을때</a>
-            <a class="cm-open" href="https://theqoo.net/hot/4447088333" target="_blank" rel="noopener" aria-label="원문 열기: 중국에서 디디(우버) 불렀는데 똥꾸렁내 나는 택시만 잡혔을때">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>인스티즈</span><span class="cm-count">2건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.instiz.net/name/68310410" target="_blank" rel="noopener">집 구조 어디가 제일 좋아보여?</a>
-            <a class="cm-open" href="https://www.instiz.net/name/68310410" target="_blank" rel="noopener" aria-label="원문 열기: 집 구조 어디가 제일 좋아보여?">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.instiz.net/pt/7941839" target="_blank" rel="noopener">엔터에서 일해보니까 아이돌 7:3도 과분하다고 생각됨</a>
-            <a class="cm-open" href="https://www.instiz.net/pt/7941839" target="_blank" rel="noopener" aria-label="원문 열기: 엔터에서 일해보니까 아이돌 7:3도 과분하다고 생각됨">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>와이고수</span><span class="cm-count">2건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://ygosu.com/board/yeobgi/2156887/" target="_blank" rel="noopener">홍대 라멘집서 한국어로 주문하려 하자 &quot;노 스피크 코리안&quot; 일본어 요구</a>
-            <a class="cm-open" href="https://ygosu.com/board/yeobgi/2156887/" target="_blank" rel="noopener" aria-label="원문 열기: 홍대 라멘집서 한국어로 주문하려 하자 &quot;노 스피크 코리안&quot; 일본어 요구">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://ygosu.com/board/yeobgi/2156916/" target="_blank" rel="noopener">요즘 뭔가 이상한 금전 감각.jpg</a>
-            <a class="cm-open" href="https://ygosu.com/board/yeobgi/2156916/" target="_blank" rel="noopener" aria-label="원문 열기: 요즘 뭔가 이상한 금전 감각.jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>네이트판</span><span class="cm-count">2건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://pann.nate.com/talk/375802744" target="_blank" rel="noopener">드라마 티저 뜰 때마다 대박인 여배우</a>
+          <h3 class="cm-title"><a href="https://pann.nate.com/talk/375803101" target="_blank" rel="noopener">시댁과 합가 어떠세요?</a></h3>
+          <p class="cm-sum">결혼 3년 차 주말부부. 출산 계획을 앞두고 시댁 합가를 진지하게 고민하게 됐다며, 합가 경험자들의 장단점과 조언을 구한다.</p>
+        </article>
+        <article class="cm-item">
+          <div class="cm-top">
+            <p class="cm-meta"><span class="cm-dot" aria-hidden="true"></span><span>네이트판</span></p>
             <a class="cm-open" href="https://pann.nate.com/talk/375802744" target="_blank" rel="noopener" aria-label="원문 열기: 드라마 티저 뜰 때마다 대박인 여배우">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <div class="cm-row">
-            <a class="cm-link" href="https://pann.nate.com/talk/375803854" target="_blank" rel="noopener">장원영 안유진 일명 안녕즈가 쌉사기이유</a>
-            <a class="cm-open" href="https://pann.nate.com/talk/375803854" target="_blank" rel="noopener" aria-label="원문 열기: 장원영 안유진 일명 안녕즈가 쌉사기이유">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="cm-group">
-        <h3 class="cm-name"><span>오늘의유머</span><span class="cm-count">1건</span></h3>
-        <div class="cm-list">
-          <div class="cm-row">
-            <a class="cm-link" href="https://www.todayhumor.co.kr/board/view.php?table=bestofbest&amp;no=484322" target="_blank" rel="noopener">매달 남편과 소개팅하는 아내</a>
-            <a class="cm-open" href="https://www.todayhumor.co.kr/board/view.php?table=bestofbest&amp;no=484322" target="_blank" rel="noopener" aria-label="원문 열기: 매달 남편과 소개팅하는 아내">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+          <h3 class="cm-title"><a href="https://pann.nate.com/talk/375802744" target="_blank" rel="noopener">드라마 티저 뜰 때마다 대박인 여배우</a></h3>
+          <p class="cm-sum">김희애·노상현이 주연한 새 드라마 '골드 디거' 티저가 공개됐다는 글. '성공한 중년 여성에게 다가온 치명적인 남자'의 미스터리 로맨스로, 23세 나이 차이 로맨스가 화제다.</p>
+        </article>
       </div>
     </div>
     <footer class="sm-colophon">
       <div class="sm-rule-double" aria-hidden="true"></div>
+      <p class="cm-note">성향 구분은 통상적 온라인 여론 지형을 기준으로 한 참고 구분입니다.</p>
       <p class="cm-source">출처 · <a href="https://community.matzip84.com/archive/2026-12-31" target="_blank" rel="noopener">커뮤레이더 (2026-12-31) <span aria-hidden="true">↗</span></a></p>
     </footer>
   </section>
