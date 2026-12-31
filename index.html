@@ -712,17 +712,22 @@ h1 {
   flex-shrink: 0;
 }
 .lb-body {
-  flex: 1;
-  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 12px 20px;
+  padding: 8px 12px;
   touch-action: pan-y;
 }
 .lb-body img {
+  display: block;
   max-width: 100%;
+  max-height: 100%;
+  width: auto;
   height: auto;
+  object-fit: contain;
   border-radius: 6px;
 }
 .lb-body img.lb-fade {
@@ -732,47 +737,49 @@ h1 {
   from { opacity: 0.35; transform: translateX(var(--lb-dx, 0px)); }
   to { opacity: 1; transform: translateX(0); }
 }
+.lb-bottom {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px 16px 14px;
+}
+.lb-bottom[hidden] { display: none; }
+.lb-bottom .lb-count {
+  min-width: 52px;
+  text-align: center;
+  font-size: 14px;
+}
 .lb-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
+  flex: none;
   appearance: none;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   padding: 0 0 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   border: 1px solid rgba(255,255,255,0.45);
-  background: rgba(20,20,18,0.8);
+  background: rgba(20,20,18,0.55);
   color: #FFFFFF;
   font-family: -apple-system, BlinkMacSystemFont, Pretendard, sans-serif;
-  font-size: 42px;
+  font-size: 40px;
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
   transition: background 0.15s, transform 0.1s, opacity 0.15s;
 }
 .lb-nav:active {
   background: rgba(255,255,255,0.3);
-  transform: translateY(-50%) scale(0.94);
+  transform: scale(0.94);
 }
 .lb-nav:focus-visible {
   outline: 2px solid #FFFFFF;
   outline-offset: 2px;
 }
-.lb-prev { left: max(8px, env(safe-area-inset-left)); }
-.lb-next { right: max(8px, env(safe-area-inset-right)); }
 .lb-nav[hidden] { display: none; }
-@media (min-width: 720px) {
-  .lb-body { padding: 8px 80px 24px; }
-  .lb-prev { left: 20px; }
-  .lb-next { right: 28px; }
-}
 
 .foot {
   margin-top: 28px;
@@ -2077,14 +2084,16 @@ h1 {
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
   <div class="lb-top">
     <span class="lb-title" id="lbTitle"></span>
-    <span class="lb-count" id="lbCount" aria-live="polite"></span>
     <button class="lb-close" id="lbClose" type="button" aria-label="닫기">×</button>
   </div>
   <div class="lb-body" id="lbBody">
     <img id="lbImg" src="" alt="">
   </div>
-  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 이미지">‹</button>
-  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 이미지">›</button>
+  <div class="lb-bottom" id="lbBottom">
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 이미지">‹</button>
+    <span class="lb-count" id="lbCount" aria-live="polite"></span>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 이미지">›</button>
+  </div>
 </div>
 
 <script>
@@ -2119,6 +2128,7 @@ h1 {
   var lbImg = document.getElementById('lbImg');
   var lbTitle = document.getElementById('lbTitle');
   var lbCount = document.getElementById('lbCount');
+  var lbBottom = document.getElementById('lbBottom');
   var lbClose = document.getElementById('lbClose');
   var lbPrev = document.getElementById('lbPrev');
   var lbNext = document.getElementById('lbNext');
@@ -2133,6 +2143,7 @@ h1 {
     lbCount.textContent = (lbIndex + 1) + ' / ' + lbGroup.length;
     var multi = lbGroup.length > 1;
     lbCount.hidden = !multi;
+    lbBottom.hidden = !multi;
     lbPrev.hidden = !multi;
     lbNext.hidden = !multi;
     if (dir) {
