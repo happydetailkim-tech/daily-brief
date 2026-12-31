@@ -34,6 +34,18 @@
   --accent-fg: #FAF8F3;
   --topbar-h: 54px;
   --topbar-bg: rgba(250, 248, 243, 0.94);
+  /* 톤다운 하이라이트 팔레트 — 묶음·섹션 헤더 공통 (바 / 워시 배경 / 테두리 / 글자) */
+  --tone-cobalt-bar: #1E40AF; --tone-cobalt-wash: #EFF4FB; --tone-cobalt-edge: #C9D7EE; --tone-cobalt-fg: #1D3A8A;
+  --tone-teal-bar: #0F766E; --tone-teal-wash: #EEF6F5; --tone-teal-edge: #C4DCD8; --tone-teal-fg: #0F5C56;
+  --tone-burgundy-bar: #7C2D12; --tone-burgundy-wash: #F9F1F0; --tone-burgundy-edge: #E7CCC6; --tone-burgundy-fg: #7C2D12;
+  --tone-violet-bar: #4C1D95; --tone-violet-wash: #F3F0F8; --tone-violet-edge: #D7CDE8; --tone-violet-fg: #4C1D95;
+  --tone-bronze-bar: #6B5B3E; --tone-bronze-wash: #F4F2EC; --tone-bronze-edge: #DCD4C3; --tone-bronze-fg: #5A4A30;
+  --tone-sky-bar: #4A7FB0; --tone-sky-wash: #EEF4F9; --tone-sky-edge: #C7D9E8; --tone-sky-fg: #2E5B84;
+  --tone-amber-bar: #A7722F; --tone-amber-wash: #F8F2E8; --tone-amber-edge: #E6D5BC; --tone-amber-fg: #7A5624;
+  --tone-slate-bar: #475569; --tone-slate-wash: #F1F4F6; --tone-slate-edge: #D2D9E1; --tone-slate-fg: #334155;
+  --tone-cons-bar: #A45850; --tone-cons-wash: #F5EAE8; --tone-cons-edge: #E3CBC7; --tone-cons-fg: #7E3C36;
+  --tone-prog-bar: #4E7398; --tone-prog-wash: #EAF0F6; --tone-prog-edge: #C9D8E6; --tone-prog-fg: #2F5170;
+  --tone-econ-bar: #B0863F; --tone-econ-wash: #F5EFE6; --tone-econ-edge: #E3D5BD; --tone-econ-fg: #72532A;
 }
 @media (min-width: 900px) {
   :root { --topbar-h: 62px; }
@@ -58,6 +70,17 @@
     --accent: #F2F0EA;
     --accent-fg: #121211;
     --topbar-bg: rgba(18, 18, 17, 0.94);
+    --tone-cobalt-bar: #7B9BE0; --tone-cobalt-wash: #141D2E; --tone-cobalt-edge: #263753; --tone-cobalt-fg: #B9CDF2;
+    --tone-teal-bar: #63B3A8; --tone-teal-wash: #12201E; --tone-teal-edge: #24403C; --tone-teal-fg: #9BD5CC;
+    --tone-burgundy-bar: #D08A76; --tone-burgundy-wash: #241716; --tone-burgundy-edge: #462C27; --tone-burgundy-fg: #E6B4A6;
+    --tone-violet-bar: #9F8BD8; --tone-violet-wash: #1D1726; --tone-violet-edge: #362C4B; --tone-violet-fg: #C9BCEC;
+    --tone-bronze-bar: #B3A383; --tone-bronze-wash: #1E1D19; --tone-bronze-edge: #3B372C; --tone-bronze-fg: #D2C5A8;
+    --tone-sky-bar: #7FA9D0; --tone-sky-wash: #141F2A; --tone-sky-edge: #293D51; --tone-sky-fg: #ADCAE5;
+    --tone-amber-bar: #D2A35F; --tone-amber-wash: #241E14; --tone-amber-edge: #463924; --tone-amber-fg: #E4C795;
+    --tone-slate-bar: #8FA3BC; --tone-slate-wash: #1A1E23; --tone-slate-edge: #2E3640; --tone-slate-fg: #C3D0E0;
+    --tone-cons-bar: #D09088; --tone-cons-wash: #2E1F1D; --tone-cons-edge: #4A3130; --tone-cons-fg: #E5B8B1;
+    --tone-prog-bar: #86AACD; --tone-prog-wash: #1B2734; --tone-prog-edge: #2C4157; --tone-prog-fg: #B7D0E8;
+    --tone-econ-bar: #C8A268; --tone-econ-wash: #2A2319; --tone-econ-edge: #4A3D2A; --tone-econ-fg: #DDBE92;
   }
 }
 
@@ -197,6 +220,37 @@ h1 {
 .panel { display: none; }
 .panel.active { display: block; }
 
+/* ── 톤다운 하이라이트 헤더 공용 문법 (커뮤니티 .cm-cat과 같은 결: 은은한 워시 배경 + 왼쪽 3px 색 바 + 1px 테두리 + 4px 라운드, 점·아이콘·건수 없음) ── */
+.hl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--hl-edge, var(--tone-slate-edge));
+  border-left: 3px solid var(--hl-bar, var(--tone-slate-bar));
+  border-radius: 4px;
+  background: var(--hl-wash, var(--tone-slate-wash));
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  color: var(--hl-fg, var(--tone-slate-fg));
+  word-break: keep-all;
+}
+.tone--cobalt { --hl-bar: var(--tone-cobalt-bar); --hl-wash: var(--tone-cobalt-wash); --hl-edge: var(--tone-cobalt-edge); --hl-fg: var(--tone-cobalt-fg); }
+.tone--teal { --hl-bar: var(--tone-teal-bar); --hl-wash: var(--tone-teal-wash); --hl-edge: var(--tone-teal-edge); --hl-fg: var(--tone-teal-fg); }
+.tone--burgundy { --hl-bar: var(--tone-burgundy-bar); --hl-wash: var(--tone-burgundy-wash); --hl-edge: var(--tone-burgundy-edge); --hl-fg: var(--tone-burgundy-fg); }
+.tone--violet { --hl-bar: var(--tone-violet-bar); --hl-wash: var(--tone-violet-wash); --hl-edge: var(--tone-violet-edge); --hl-fg: var(--tone-violet-fg); }
+.tone--bronze { --hl-bar: var(--tone-bronze-bar); --hl-wash: var(--tone-bronze-wash); --hl-edge: var(--tone-bronze-edge); --hl-fg: var(--tone-bronze-fg); }
+.tone--sky { --hl-bar: var(--tone-sky-bar); --hl-wash: var(--tone-sky-wash); --hl-edge: var(--tone-sky-edge); --hl-fg: var(--tone-sky-fg); }
+.tone--amber { --hl-bar: var(--tone-amber-bar); --hl-wash: var(--tone-amber-wash); --hl-edge: var(--tone-amber-edge); --hl-fg: var(--tone-amber-fg); }
+.tone--slate { --hl-bar: var(--tone-slate-bar); --hl-wash: var(--tone-slate-wash); --hl-edge: var(--tone-slate-edge); --hl-fg: var(--tone-slate-fg); }
+.tone--cons { --hl-bar: var(--tone-cons-bar); --hl-wash: var(--tone-cons-wash); --hl-edge: var(--tone-cons-edge); --hl-fg: var(--tone-cons-fg); }
+.tone--prog { --hl-bar: var(--tone-prog-bar); --hl-wash: var(--tone-prog-wash); --hl-edge: var(--tone-prog-edge); --hl-fg: var(--tone-prog-fg); }
+.tone--econ { --hl-bar: var(--tone-econ-bar); --hl-wash: var(--tone-econ-wash); --hl-edge: var(--tone-econ-edge); --hl-fg: var(--tone-econ-fg); }
+
 /* Filters */
 .filters {
   display: flex;
@@ -233,18 +287,7 @@ h1 {
 
 /* Sections & News rows */
 .sec-block { margin-bottom: 28px; }
-.sec-head {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--sub);
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--rule-strong);
-  margin: 0 0 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-.sec-count { font-weight: 400; color: var(--muted); font-size: 13px; }
+.sec-head.hl { margin: 0 0 10px; }
 
 .news-list {
   display: flex;
@@ -280,12 +323,24 @@ h1 {
   min-width: 0;
 }
 .press {
-  font-size: 12.5px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px 2px 6px;
+  border: 1px solid var(--pr-edge, var(--tone-slate-edge));
+  border-left: 2px solid var(--pr-bar, var(--tone-slate-bar));
+  border-radius: 3px;
+  background: var(--pr-wash, var(--tone-slate-wash));
+  color: var(--pr-fg, var(--tone-slate-fg));
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--sub);
+  line-height: 1.35;
   white-space: nowrap;
 }
+/* 1면·사설 언론사 성향 — 라벨 텍스트 없이 색만 구분 (보수=레드 / 진보=블루 / 경제=브라운) */
+.press--cons { --pr-bar: var(--tone-cons-bar); --pr-wash: var(--tone-cons-wash); --pr-edge: var(--tone-cons-edge); --pr-fg: var(--tone-cons-fg); }
+.press--prog { --pr-bar: var(--tone-prog-bar); --pr-wash: var(--tone-prog-wash); --pr-edge: var(--tone-prog-edge); --pr-fg: var(--tone-prog-fg); }
+.press--econ { --pr-bar: var(--tone-econ-bar); --pr-wash: var(--tone-econ-wash); --pr-edge: var(--tone-econ-edge); --pr-fg: var(--tone-econ-fg); }
 .category {
   display: inline-flex;
   align-items: center;
@@ -368,21 +423,43 @@ h1 {
 /* Schedule panel */
 .sched-section {
   border-bottom: 1px solid var(--rule);
-  padding: 16px 0;
+  padding: 18px 0;
 }
 .sched-section:last-child { border-bottom: none; }
+/* 주요 일정: 섹션(기관)·소제목 모두 같은 톤다운 하이라이트 바 (섹션 클래스 tone--* 의 색을 이어받음) */
 .sched-title {
-  font-family: Hahmlet, serif;
-  font-size: 19px;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
   margin: 0 0 12px;
-  color: var(--ink);
+  padding: 9px 12px;
+  border: 1px solid var(--hl-edge, var(--tone-slate-edge));
+  border-left: 3px solid var(--hl-bar, var(--tone-slate-bar));
+  border-radius: 4px;
+  background: var(--hl-wash, var(--tone-slate-wash));
+  font-family: Hahmlet, serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--hl-fg, var(--tone-slate-fg));
+  word-break: keep-all;
 }
 .sched-sub {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--sub);
+  display: flex;
+  align-items: center;
   margin: 14px 0 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--hl-edge, var(--tone-slate-edge));
+  border-left: 3px solid var(--hl-bar, var(--tone-slate-bar));
+  border-radius: 3px;
+  background: var(--hl-wash, var(--tone-slate-wash));
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: var(--hl-fg, var(--tone-slate-fg));
+  word-break: keep-all;
 }
 .sched-sub:first-of-type { margin-top: 0; }
 .sched-list {
@@ -491,9 +568,11 @@ h1 {
 }
 .img-card {
   margin: 0;
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 6px;
   overflow: hidden;
   cursor: pointer;
 }
@@ -503,20 +582,48 @@ h1 {
   width: 100%;
   height: auto;
 }
+/* 이미지 카드 상단 소제목 = 톤다운 하이라이트 바 (날씨=스카이 / 운세=웜앰버 / 그래픽=브론즈) */
+.img-card--weather { --hl-bar: var(--tone-sky-bar); --hl-wash: var(--tone-sky-wash); --hl-edge: var(--tone-sky-edge); --hl-fg: var(--tone-sky-fg); }
+.img-card--fortune { --hl-bar: var(--tone-amber-bar); --hl-wash: var(--tone-amber-wash); --hl-edge: var(--tone-amber-edge); --hl-fg: var(--tone-amber-fg); }
+.img-card--graphic { --hl-bar: var(--tone-bronze-bar); --hl-wash: var(--tone-bronze-wash); --hl-edge: var(--tone-bronze-edge); --hl-fg: var(--tone-bronze-fg); }
 .img-cap {
-  padding: 10px 12px;
-  font-size: 13px;
-  color: var(--sub);
-  border-top: 1px solid var(--rule);
+  order: -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--hl-fg, var(--tone-slate-fg));
+  background: var(--hl-wash, var(--tone-slate-wash));
+  border-left: 3px solid var(--hl-bar, var(--tone-slate-bar));
+  border-bottom: 1px solid var(--hl-edge, var(--tone-slate-edge));
   word-break: keep-all;
+  min-width: 0;
+}
+.img-cap .cap-title { min-width: 0; }
+.img-cap .cap-hint {
+  flex: none;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: 0.78;
+  white-space: nowrap;
 }
 
 /* Graphic news (same stack as weather & fortune) */
 .img-cap .g-src {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 3px;
+  flex: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--hl-fg, var(--tone-slate-fg));
+  opacity: 0.72;
+  white-space: nowrap;
 }
 
 /* Lightbox */
@@ -819,11 +926,28 @@ h1 {
 .sm-field {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--sm-sub);
+  padding: 2px 7px;
+  border: 1px solid var(--hl-edge, var(--tone-slate-edge));
+  border-left: 2px solid var(--hl-bar, var(--tone-slate-bar));
+  border-radius: 3px;
+  background: var(--hl-wash, var(--tone-slate-wash));
+  color: var(--hl-fg, var(--tone-slate-fg));
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
 }
+.sm-field .sm-dot { display: none; }
+/* 신문을 통해: 분야별 톤다운 하이라이트 (분야 라벨 칩) */
+.sm-item[data-field="건강"] { --hl-bar: var(--tone-teal-bar); --hl-wash: var(--tone-teal-wash); --hl-edge: var(--tone-teal-edge); --hl-fg: var(--tone-teal-fg); }
+.sm-item[data-field="교육"] { --hl-bar: var(--tone-sky-bar); --hl-wash: var(--tone-sky-wash); --hl-edge: var(--tone-sky-edge); --hl-fg: var(--tone-sky-fg); }
+.sm-item[data-field="국제"] { --hl-bar: var(--tone-violet-bar); --hl-wash: var(--tone-violet-wash); --hl-edge: var(--tone-violet-edge); --hl-fg: var(--tone-violet-fg); }
+.sm-item[data-field="사회"] { --hl-bar: var(--tone-bronze-bar); --hl-wash: var(--tone-bronze-wash); --hl-edge: var(--tone-bronze-edge); --hl-fg: var(--tone-bronze-fg); }
+.sm-item[data-field="부동산"] { --hl-bar: var(--tone-burgundy-bar); --hl-wash: var(--tone-burgundy-wash); --hl-edge: var(--tone-burgundy-edge); --hl-fg: var(--tone-burgundy-fg); }
+.sm-item[data-field="우리말"] { --hl-bar: var(--tone-amber-bar); --hl-wash: var(--tone-amber-wash); --hl-edge: var(--tone-amber-edge); --hl-fg: var(--tone-amber-fg); }
+.sm-item[data-field="경제"] { --hl-bar: var(--tone-cobalt-bar); --hl-wash: var(--tone-cobalt-wash); --hl-edge: var(--tone-cobalt-edge); --hl-fg: var(--tone-cobalt-fg); }
+.sm-item[data-field="과학"],
+.sm-item[data-field="IT·과학"] { --hl-bar: var(--tone-slate-bar); --hl-wash: var(--tone-slate-wash); --hl-edge: var(--tone-slate-edge); --hl-fg: var(--tone-slate-fg); }
 .sm-dot {
   width: 5px;
   height: 5px;
@@ -990,26 +1114,9 @@ h1 {
 .is-groups { margin: 0; }
 .is-group { margin: 0 0 22px; }
 .is-group:last-child { margin-bottom: 0; }
-/* 이슈기사 묶음 헤더: 커뮤니티 묶음 헤더(.cm-cat)와 같은 톤다운 하이라이트 — 점·아이콘·건수 없이 텍스트만 */
-.is-group-head {
-  display: flex;
-  align-items: center;
-  margin: 0 0 2px;
-  padding: 9px 12px;
-  border: 1px solid #E2DDD2;
-  border-left: 3px solid var(--sm-sub);
-  border-radius: 4px;
-  background: #F1EEE7;
-  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.05em;
-  color: var(--sm-ink);
-}
-@media (prefers-color-scheme: dark) {
-  .is-group-head { border-color: #2C2B27; border-left-color: #A9A498; background: #1C1B19; }
-}
+/* 이슈기사 묶음 헤더: 커뮤니티 묶음 헤더(.cm-cat)와 같은 톤다운 하이라이트 — 점·아이콘·건수 없이 텍스트만.
+   색은 h2의 tone--* 클래스(코레일=cobalt / 철도=teal / 국토부=burgundy / 국토교통위=violet / 공공기관=bronze) */
+.is-group-head { margin: 0 0 2px; }
 .is-group-head + .is-list .is-item:first-child { padding-top: 16px; }
 .is-press {
   display: inline-flex;
@@ -1150,17 +1257,17 @@ h1 {
   <!-- Tab 1: Weather & Fortune -->
   <section class="panel active" id="panel-wf">
     <div class="wf-stack">
-      <figure class="img-card" data-src="img/weather_20261231.jpg" data-cap="오늘의 날씨 · 2026년 12월 31일 목">
+      <figure class="img-card img-card--weather" data-src="img/weather_20261231.jpg" data-cap="오늘의 날씨 · 2026년 12월 31일 목">
         <img src="img/weather_20261231.jpg" alt="오늘의 날씨 31일 목">
-        <figcaption class="img-cap">오늘의 날씨 (눌러서 크게 보기)</figcaption>
+        <figcaption class="img-cap"><span class="cap-title">오늘의 날씨</span><span class="cap-hint">눌러서 크게 보기</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/fortune_20261231_1.jpg" data-cap="오늘의 운세 · 쥐~뱀 (12월 31일)">
+      <figure class="img-card img-card--fortune" data-src="img/fortune_20261231_1.jpg" data-cap="오늘의 운세 · 쥐~뱀 (12월 31일)">
         <img src="img/fortune_20261231_1.jpg" alt="오늘의 운세 쥐~뱀">
-        <figcaption class="img-cap">오늘의 운세 · 쥐~뱀</figcaption>
+        <figcaption class="img-cap"><span class="cap-title">오늘의 운세 · 쥐~뱀</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/fortune_20261231_2.jpg" data-cap="오늘의 운세 · 말~돼지 (12월 31일)">
+      <figure class="img-card img-card--fortune" data-src="img/fortune_20261231_2.jpg" data-cap="오늘의 운세 · 말~돼지 (12월 31일)">
         <img src="img/fortune_20261231_2.jpg" alt="오늘의 운세 말~돼지">
-        <figcaption class="img-cap">오늘의 운세 · 말~돼지</figcaption>
+        <figcaption class="img-cap"><span class="cap-title">오늘의 운세 · 말~돼지</span></figcaption>
       </figure>
     </div>
   </section>
@@ -1169,7 +1276,7 @@ h1 {
   <section class="panel" id="panel-issues">
     <div class="is-groups">
       <section class="is-group" role="group" aria-label="코레일">
-        <h2 class="is-group-head">코레일</h2>
+        <h2 class="is-group-head hl tone--cobalt">코레일</h2>
         <div class="is-list">
           <article class="is-item">
             <div class="is-meta">
@@ -1187,7 +1294,7 @@ h1 {
         </div>
       </section>
       <section class="is-group" role="group" aria-label="철도">
-        <h2 class="is-group-head">철도</h2>
+        <h2 class="is-group-head hl tone--teal">철도</h2>
         <div class="is-list">
           <article class="is-item">
             <div class="is-meta">
@@ -1205,7 +1312,7 @@ h1 {
         </div>
       </section>
       <section class="is-group" role="group" aria-label="국토부">
-        <h2 class="is-group-head">국토부</h2>
+        <h2 class="is-group-head hl tone--burgundy">국토부</h2>
         <div class="is-list">
           <article class="is-item">
             <div class="is-meta">
@@ -1262,7 +1369,7 @@ h1 {
         </div>
       </section>
       <section class="is-group" role="group" aria-label="공공기관">
-        <h2 class="is-group-head">공공기관</h2>
+        <h2 class="is-group-head hl tone--bronze">공공기관</h2>
         <div class="is-list">
           <article class="is-item">
             <div class="is-meta">
@@ -1353,13 +1460,13 @@ h1 {
 
   <!-- Tab 3: Schedule -->
   <section class="panel" id="panel-schedule">
-    <div class="sched-section">
-      <h2 class="sched-title">❏ 국회</h2>
-      <div class="sched-sub">▲ 본회의</div>
+    <div class="sched-section tone--violet">
+      <h2 class="sched-title">국회</h2>
+      <div class="sched-sub">본회의</div>
       <ul class="sched-list">
         <li>제440회 국회(임시회) 본회의 계속 (국회 본회의장 · 필리버스터 대치)</li>
       </ul>
-      <div class="sched-sub">▲ 정당 주요 일정</div>
+      <div class="sched-sub">정당 주요 일정</div>
       <div class="notice-group">
         <div class="notice-label">더불어민주당</div>
         <ul class="sched-list">
@@ -1370,23 +1477,23 @@ h1 {
       </div>
     </div>
 
-    <div class="sched-section">
-      <h2 class="sched-title">❏ 정부</h2>
-      <div class="sched-sub">▲ 행정안전부</div>
+    <div class="sched-section tone--teal">
+      <h2 class="sched-title">정부</h2>
+      <div class="sched-sub">행정안전부</div>
       <ul class="sched-list">
         <li>17:50 장관·차관 연말연시 보신각 타종 행사 안전관리 현장점검 (서울 종로구)</li>
       </ul>
-      <div class="sched-sub">▲ 재정경제부</div>
+      <div class="sched-sub">재정경제부</div>
       <ul class="sched-list">
         <li>12월 및 연간 소비자물가동향 발표</li>
         <li>'2027년부터 이렇게 달라집니다' 발간</li>
         <li>11월 국세수입 현황 발표</li>
       </ul>
-      <div class="sched-sub">▲ 기획예산처</div>
+      <div class="sched-sub">기획예산처</div>
       <ul class="sched-list">
         <li>재정교육 아이디어 공모전 수상작 선정</li>
       </ul>
-      <div class="sched-sub">▲ 농림축산식품부</div>
+      <div class="sched-sub">농림축산식품부</div>
       <ul class="sched-list">
         <li>15:00 장관 연말 국군장병 위문 (충주 공군 제19전투비행단)</li>
         <li>2026년 연간 및 12월 농축산물 소비자물가 동향 및 관리 방향 발표</li>
@@ -1394,9 +1501,9 @@ h1 {
       </ul>
     </div>
 
-    <div class="sched-section">
-      <h2 class="sched-title">❏ 국토교통부</h2>
-      <div class="sched-sub">▲ 보도·개통·정책</div>
+    <div class="sched-section tone--burgundy">
+      <h2 class="sched-title">국토교통부</h2>
+      <div class="sched-sub">보도·개통·정책</div>
       <ul class="sched-list">
         <li>양산도시철도 12월 31일 개통 (첫차 05:15 부산 노포역 → 양산 북정, 55분 → 25분)</li>
         <li>인주~염치 고속도로 12월 31일 개통</li>
@@ -1405,7 +1512,7 @@ h1 {
         <li>홍지선 장관 취임 100일 현장 행보 — 고양창릉·GTX-A 창릉역·용산역 코레일 점검 (12월 30일 동정)</li>
         <li>제5차 국가철도망 구축계획('26~'35) 12월 30일 수립·고시 (최초 신규사업 103.6조원)</li>
       </ul>
-      <div class="sched-sub">▲ 인사발령</div>
+      <div class="sched-sub">인사발령</div>
       <div class="notice-group">
         <div class="notice-label">국토교통부</div>
         <ul class="sched-list notice-list">
@@ -1423,9 +1530,9 @@ h1 {
       </div>
     </div>
 
-    <div class="sched-section">
-      <h2 class="sched-title">❏ 코레일 (한국철도공사)</h2>
-      <div class="sched-sub">▲ 보도자료·공지</div>
+    <div class="sched-section tone--cobalt">
+      <h2 class="sched-title">코레일 (한국철도공사)</h2>
+      <div class="sched-sub">보도자료·공지</div>
       <ul class="sched-list">
         <li>설 연휴 승차권 예매 일정 발표 — 2027년 1월 7~8일 교통약자 사전예매 (12월 30일 발표)</li>
         <li>설 연휴 승차권 일반예매 — 2027년 1월 11~13일 전 국민 대상 (2월 5~9일 운행 열차)</li>
@@ -1438,40 +1545,40 @@ h1 {
   <!-- Tab 4: Front page & Editorials -->
   <section class="panel" id="panel-news">
     <div class="sec-block">
-      <h2 class="sec-head">1면 탑기사 <span class="sec-count" id="countTop">7건</span></h2>
+      <h2 class="sec-head hl tone--cobalt">1면 탑기사</h2>
       <div class="news-list" id="listTop">
         <div class="news-row">
-          <div class="row-meta"><span class="press">조선</span><span class="category">사회</span></div>
+          <div class="row-meta"><span class="press press--cons">조선</span><span class="category">사회</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/023/0004018509"><span class="headline">100개 대학서 ‘탄핵 규탄 학생총회’... 좌·우도 영·호남도 한목소리</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004018509" aria-label="기사 바로가기: 100개 대학서 ‘탄핵 규탄 학생총회’... 좌·우도 영·호남도 한목소리">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">중앙</span><span class="category">사회</span></div>
+          <div class="row-meta"><span class="press press--cons">중앙</span><span class="category">사회</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/025/0003576383"><span class="headline">尹정부 ‘YTN 민영화’ 뒤집었다…유진이엔티 최대주주 지위 박탈</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/025/0003576383" aria-label="기사 바로가기: 尹정부 ‘YTN 민영화’ 뒤집었다…유진이엔티 최대주주 지위 박탈">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">동아</span><span class="category">정치</span></div>
+          <div class="row-meta"><span class="press press--cons">동아</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/020/0003773669"><span class="headline">트럼프 쿠바 공습 틈타… 김정은 ‘핵질서’ 흔들기</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003773669" aria-label="기사 바로가기: 트럼프 쿠바 공습 틈타… 김정은 ‘핵질서’ 흔들기">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">한겨레</span><span class="category">정치</span></div>
+          <div class="row-meta"><span class="press press--prog">한겨레</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/028/0002839255"><span class="headline">북-미 대화 여지 둔 김정은, 한국엔 “배척 대상”</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/028/0002839255" aria-label="기사 바로가기: 북-미 대화 여지 둔 김정은, 한국엔 “배척 대상”">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">경향</span><span class="category">정치</span></div>
+          <div class="row-meta"><span class="press press--prog">경향</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/032/0003492353"><span class="headline">김정은 “아직도 트럼프에 좋은 감정”</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/032/0003492353" aria-label="기사 바로가기: 김정은 “아직도 트럼프에 좋은 감정”">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">매경</span><span class="category">경제</span></div>
+          <div class="row-meta"><span class="press press--econ">매경</span><span class="category">경제</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/009/0005784936"><span class="headline">[2027 신년기획] 차이나 기술 쇼크…5년뒤 반도체도 추월</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005784936" aria-label="기사 바로가기: [2027 신년기획] 차이나 기술 쇼크…5년뒤 반도체도 추월">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">한경</span><span class="category">부동산</span></div>
+          <div class="row-meta"><span class="press press--econ">한경</span><span class="category">부동산</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/015/0005371572"><span class="headline">'10억→15억' 서울 아니었다…집값 상승 1위 찍은 동네</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005371572" aria-label="기사 바로가기: '10억→15억' 서울 아니었다…집값 상승 1위 찍은 동네">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
@@ -1479,40 +1586,40 @@ h1 {
     </div>
 
     <div class="sec-block">
-      <h2 class="sec-head">사설 <span class="sec-count" id="countEd">7건</span></h2>
+      <h2 class="sec-head hl tone--burgundy">사설</h2>
       <div class="news-list" id="listEd">
         <div class="news-row">
-          <div class="row-meta"><span class="press">조선</span><span class="category">정치</span></div>
+          <div class="row-meta"><span class="press press--cons">조선</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/023/0004018435"><span class="headline">[사설] 제주대 학생들이 보여준 ‘진짜 탄핵’의 원칙</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004018435" aria-label="기사 바로가기: [사설] 제주대 학생들이 보여준 ‘진짜 탄핵’의 원칙">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">중앙</span><span class="category">정치</span></div>
+          <div class="row-meta"><span class="press press--cons">중앙</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/025/0003576391"><span class="headline">[사설] 민생 법안 처리 못 하는 여당, 탄핵 무리수 결자해지해야</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/025/0003576391" aria-label="기사 바로가기: [사설] 민생 법안 처리 못 하는 여당, 탄핵 무리수 결자해지해야">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">동아</span><span class="category">정치</span></div>
+          <div class="row-meta"><span class="press press--cons">동아</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/020/0003773600"><span class="headline">[사설]‘돌맹이’ 아닌 ‘모두의 대통령’ 다짐 다시 새겨야</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003773600" aria-label="기사 바로가기: [사설]‘돌맹이’ 아닌 ‘모두의 대통령’ 다짐 다시 새겨야">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">한겨레</span><span class="category">정치</span></div>
+          <div class="row-meta"><span class="press press--prog">한겨레</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/028/0002839276"><span class="headline">[사설] 남북관계 엄혹한 현실 보여준 북 시정연설</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/028/0002839276" aria-label="기사 바로가기: [사설] 남북관계 엄혹한 현실 보여준 북 시정연설">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">경향</span><span class="category">정치</span></div>
+          <div class="row-meta"><span class="press press--prog">경향</span><span class="category">정치</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/032/0003492233"><span class="headline">[사설]김정은 ‘핵 집착과 한국 적대’, 새해에도 입구 찾기 힘든 한반도 평화</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/032/0003492233" aria-label="기사 바로가기: [사설]김정은 ‘핵 집착과 한국 적대’, 새해에도 입구 찾기 힘든 한반도 평화">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">매경</span><span class="category">경제</span></div>
+          <div class="row-meta"><span class="press press--econ">매경</span><span class="category">경제</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/009/0005784878"><span class="headline">충북 17.6% 성장에도 식당은 불황 … 온기 안 퍼지는 반도체 호황 [사설]</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005784878" aria-label="기사 바로가기: 충북 17.6% 성장에도 식당은 불황 … 온기 안 퍼지는 반도체 호황 [사설]">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press">한경</span><span class="category">경제</span></div>
+          <div class="row-meta"><span class="press press--econ">한경</span><span class="category">경제</span></div>
           <a class="headline-link" href="https://n.news.naver.com/article/015/0005371704"><span class="headline">[사설] 네이버·두나무 합병 불허…'기업할 자유' 옥죄는 우물안 공정위</span></a>
           <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005371704" aria-label="기사 바로가기: [사설] 네이버·두나무 합병 불허…'기업할 자유' 옥죄는 우물안 공정위">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
@@ -1712,57 +1819,57 @@ h1 {
   <!-- Tab 6: Graphic News -->
   <section class="panel" id="panel-graphic">
     <div class="wf-stack">
-      <figure class="img-card" data-src="img/graphic_20261231_1.jpg" data-cap="[오늘의 증시] 12월 30일 코스피 코스닥 (뉴스1)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_1.jpg" data-cap="[오늘의 증시] 12월 30일 코스피 코스닥 (뉴스1)">
         <img src="img/graphic_20261231_1.jpg" alt="[오늘의 증시] 12월 30일 코스피 코스닥">
-        <figcaption class="img-cap">[오늘의 증시] 12월 30일 코스피 코스닥<span class="g-src">뉴스1</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">[오늘의 증시] 12월 30일 코스피 코스닥</span><span class="g-src">뉴스1</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_2.jpg" data-cap="신임 검찰총장 후보자 프로필 (연합뉴스)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_2.jpg" data-cap="신임 검찰총장 후보자 프로필 (연합뉴스)">
         <img src="img/graphic_20261231_2.jpg" alt="신임 검찰총장 후보자 프로필">
-        <figcaption class="img-cap">신임 검찰총장 후보자 프로필<span class="g-src">연합뉴스</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">신임 검찰총장 후보자 프로필</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_3.jpg" data-cap="방미통위, 유진이엔티 'YTN 최대주주' 직권취소 (연합뉴스)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_3.jpg" data-cap="방미통위, 유진이엔티 'YTN 최대주주' 직권취소 (연합뉴스)">
         <img src="img/graphic_20261231_3.jpg" alt="방미통위, 유진이엔티 'YTN 최대주주' 직권취소">
-        <figcaption class="img-cap">방미통위, 유진이엔티 'YTN 최대주주' 직권취소<span class="g-src">연합뉴스</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">방미통위, 유진이엔티 'YTN 최대주주' 직권취소</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_4.jpg" data-cap="네이버·두나무 기업결합 불허 (연합뉴스)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_4.jpg" data-cap="네이버·두나무 기업결합 불허 (연합뉴스)">
         <img src="img/graphic_20261231_4.jpg" alt="네이버·두나무 기업결합 불허">
-        <figcaption class="img-cap">네이버·두나무 기업결합 불허<span class="g-src">연합뉴스</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">네이버·두나무 기업결합 불허</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_5.jpg" data-cap="산업활동 증감 추이 (뉴스1)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_5.jpg" data-cap="산업활동 증감 추이 (뉴스1)">
         <img src="img/graphic_20261231_5.jpg" alt="산업활동 증감 추이">
-        <figcaption class="img-cap">산업활동 증감 추이<span class="g-src">뉴스1</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">산업활동 증감 추이</span><span class="g-src">뉴스1</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_6.jpg" data-cap="집값 오를 거란 기대 꺾였다…경기 판단도 악화 (뉴시스)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_6.jpg" data-cap="집값 오를 거란 기대 꺾였다…경기 판단도 악화 (뉴시스)">
         <img src="img/graphic_20261231_6.jpg" alt="집값 오를 거란 기대 꺾였다…경기 판단도 악화">
-        <figcaption class="img-cap">집값 오를 거란 기대 꺾였다…경기 판단도 악화<span class="g-src">뉴시스</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">집값 오를 거란 기대 꺾였다…경기 판단도 악화</span><span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_7.jpg" data-cap="2027년 정부 GPU 배분계획 (연합뉴스)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_7.jpg" data-cap="2027년 정부 GPU 배분계획 (연합뉴스)">
         <img src="img/graphic_20261231_7.jpg" alt="2027년 정부 GPU 배분계획">
-        <figcaption class="img-cap">2027년 정부 GPU 배분계획<span class="g-src">연합뉴스</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">2027년 정부 GPU 배분계획</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_8.jpg" data-cap="태릉CC 개발 부지 (연합뉴스)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_8.jpg" data-cap="태릉CC 개발 부지 (연합뉴스)">
         <img src="img/graphic_20261231_8.jpg" alt="태릉CC 개발 부지">
-        <figcaption class="img-cap">태릉CC 개발 부지<span class="g-src">연합뉴스</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">태릉CC 개발 부지</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_9.jpg" data-cap="공공기관 2차 지방이전 일정 (뉴시스)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_9.jpg" data-cap="공공기관 2차 지방이전 일정 (뉴시스)">
         <img src="img/graphic_20261231_9.jpg" alt="공공기관 2차 지방이전 일정">
-        <figcaption class="img-cap">공공기관 2차 지방이전 일정<span class="g-src">뉴시스</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">공공기관 2차 지방이전 일정</span><span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_10.jpg" data-cap="공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인 (연합뉴스)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_10.jpg" data-cap="공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인 (연합뉴스)">
         <img src="img/graphic_20261231_10.jpg" alt="공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인">
-        <figcaption class="img-cap">공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인<span class="g-src">연합뉴스</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">공공기관 콜센터 인공지능(AI) 비서 전화상담 주요 가이드라인</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_11.jpg" data-cap="연령별 여성 고용률 현황 (연합뉴스)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_11.jpg" data-cap="연령별 여성 고용률 현황 (연합뉴스)">
         <img src="img/graphic_20261231_11.jpg" alt="연령별 여성 고용률 현황">
-        <figcaption class="img-cap">연령별 여성 고용률 현황<span class="g-src">연합뉴스</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">연령별 여성 고용률 현황</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_12.jpg" data-cap="작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대 (뉴스1)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_12.jpg" data-cap="작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대 (뉴스1)">
         <img src="img/graphic_20261231_12.jpg" alt="작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대">
-        <figcaption class="img-cap">작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대<span class="g-src">뉴스1</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">작년 4011명 고독사…男이 女의 5.9배, 62%는 50~60대</span><span class="g-src">뉴스1</span></figcaption>
       </figure>
-      <figure class="img-card" data-src="img/graphic_20261231_13.jpg" data-cap="북한 김정은 주요국 관련 발언 (연합뉴스)">
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20261231_13.jpg" data-cap="북한 김정은 주요국 관련 발언 (연합뉴스)">
         <img src="img/graphic_20261231_13.jpg" alt="북한 김정은 주요국 관련 발언">
-        <figcaption class="img-cap">북한 김정은 주요국 관련 발언<span class="g-src">연합뉴스</span></figcaption>
+        <figcaption class="img-cap"><span class="cap-title">북한 김정은 주요국 관련 발언</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
     </div>
   </section>
