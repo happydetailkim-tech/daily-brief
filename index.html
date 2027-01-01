@@ -1266,6 +1266,9 @@ h1 {
   .sched-figs .sched-fig { width: 100%; }
   .sched-figs .sched-fig img { width: 100%; max-height: none; }
 }
+
+/* 1면·사설: 조간 휴간 안내 */
+.news-closed { margin: 20px 0 0; padding: 12px 0 0; border-top: 1px solid var(--sm-rule, var(--rule)); font-size: 12.5px; font-weight: 500; color: var(--sm-muted, var(--muted)); }
 </style>
 </head>
 <body>
@@ -1274,7 +1277,7 @@ h1 {
   <header class="topbar">
     <div class="title-row">
       <h1>일일 브리핑</h1>
-      <span class="title-date">2027.01.01 (금)</span>
+      <span class="title-date">2027.01.02 (토)</span>
     </div>
     <div class="meta-row">
       <span>05:00 기준 갱신</span>
@@ -1297,38 +1300,41 @@ h1 {
   <main class="content">
 
   <!-- Tab 1: Weather & Fortune -->
-    <section class="panel active" id="panel-wf">
+        <section class="panel active" id="panel-wf">
     <p class="tap-hint">눌러서 크게 보기</p>
     <div class="wf-stack">
-      <figure class="img-card img-card--weather" data-src="img/weather_20270101.jpg" data-cap="오늘의 날씨 · 2027년 1월 1일 금">
-        <img src="img/weather_20270101.jpg" alt="오늘의 날씨 1일 금">
+      <figure class="img-card img-card--weather" data-src="img/weather_20270102.jpg" data-cap="오늘의 날씨 · 2027년 1월 2일 토">
+        <img src="img/weather_20270102.jpg" alt="오늘의 날씨 2일 토">
       </figure>
-      <figure class="img-card img-card--fortune" data-src="img/fortune_20270101_1.jpg" data-cap="오늘의 운세 · 쥐~뱀 (1월 1일)">
-        <img src="img/fortune_20270101_1.jpg" alt="오늘의 운세 쥐~뱀">
+      <figure class="img-card img-card--fortune" data-src="img/fortune_20270102_1.jpg" data-cap="오늘의 운세 · 쥐~토끼 (1월 2일 토·3일 일)">
+        <img src="img/fortune_20270102_1.jpg" alt="오늘의 운세 쥐~토끼">
       </figure>
-      <figure class="img-card img-card--fortune" data-src="img/fortune_20270101_2.jpg" data-cap="오늘의 운세 · 말~돼지 (1월 1일)">
-        <img src="img/fortune_20270101_2.jpg" alt="오늘의 운세 말~돼지">
+      <figure class="img-card img-card--fortune" data-src="img/fortune_20270102_2.jpg" data-cap="오늘의 운세 · 용~양 (1월 2일 토·3일 일)">
+        <img src="img/fortune_20270102_2.jpg" alt="오늘의 운세 용~양">
+      </figure>
+      <figure class="img-card img-card--fortune" data-src="img/fortune_20270102_3.jpg" data-cap="오늘의 운세 · 원숭이~돼지 (1월 2일 토·3일 일)">
+        <img src="img/fortune_20270102_3.jpg" alt="오늘의 운세 원숭이~돼지">
       </figure>
     </div>
   </section>
 
   <!-- Tab 2: 이슈기사 (네이버 뉴스) -->
-    <section class="panel" id="panel-issues">
+        <section class="panel" id="panel-issues">
     <div class="is-groups">
       <section class="is-group" role="group" aria-label="한국철도공사(코레일)">
         <h2 class="is-group-head hl tone--cobalt">한국철도공사(코레일)</h2>
         <div class="is-list">
           <article class="is-item">
             <div class="is-meta">
-              <span class="is-press">세계일보</span>
-              <span class="is-time">12/31 14:24</span>
+              <span class="is-press">연합뉴스</span>
+              <span class="is-time">01/01 23:28</span>
             </div>
             <div class="is-body">
               <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/022/0004187194" target="_blank" rel="noopener">‘강릉선 KTX 탈선’ 과징금 6억원 적법…항소심서 코레일 패소</a></h3>
-                <p class="is-sum">2018년 강릉선 KTX 탈선 사고로 국토부가 코레일에 부과한 과징금 6억원이 적법하다는 항소심 판결이 나왔다. 재판부는 신호장치 배선 오류가 직접 원인이지만 코레일이 선로전환기 점검 의무를 제대로 이행했다면 예방할 수 있었다고 판단했다.</p>
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/001/0016531882" target="_blank" rel="noopener">KTX 진입중인 서울역 선로에 들어간 20대 남성 중상(종합)</a></h3>
+                <p class="is-sum">1일 오후 9시 26분께 서울역으로 진입하던 부산발 KTX(승객 800여 명 탑승)가 선로에 무단 진입한 20대 남성과 충돌해 남성이 오른쪽 다리 절단 중상을 입었다. 남성은 1시간 7분 만에 구조돼 병원으로 이송됐고, 승객 부상자는 없었으나 1시간 넘게 열차 안에서 대기했다.</p>
               </div>
-              <a class="is-open" href="https://n.news.naver.com/article/022/0004187194" target="_blank" rel="noopener" aria-label="기사열기: ‘강릉선 KTX 탈선’ 과징금 6억원 적법…항소심서 코레일 패소">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+              <a class="is-open" href="https://n.news.naver.com/article/001/0016531882" target="_blank" rel="noopener" aria-label="기사열기: KTX 진입중인 서울역 선로에 들어간 20대 남성 중상(종합)">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
@@ -1338,17 +1344,16 @@ h1 {
         <div class="is-list">
           <article class="is-item">
             <div class="is-meta">
-              <span class="is-press">한국경제</span>
-              <span class="is-time">12/31 13:36</span>
+              <span class="is-press">뉴스1</span>
+              <span class="is-time">01/01 12:12</span>
             </div>
             <div class="is-body">
               <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/015/0005371840" target="_blank" rel="noopener">대장홍대선, 계양역까지 뚫린다지만…재원·인허가 등 &#x27;개통 시차&#x27; 과제</a></h3>
-                <p class="is-sum">정부가 3기 신도시 대장홍대선을 인천 계양역까지 연장하기로 했지만, 계양신도시 광역교통 대책 가운데 공사를 시작한 곳은 15%에 그쳐 &#x27;선 입주 후 교통&#x27; 불편 우려가 이어진다.</p>
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/421/0009376543" target="_blank" rel="noopener">대구 철도 지하화 미신청 왜…최대 8조 5000억 재정 장벽</a></h3>
+                <p class="is-sum">대구가 국토부의 제1차 철도지하화 통합개발 종합계획(전국 12개 사업)에 빠진 것을 두고 이재명 대통령과 추경호 대구시장이 공방을 벌였다. 대구시가 2024년부터 국비 지원을 요구했지만 최대 8조 5000억원에 달하는 재정 부담이 걸림돌이었다는 관측이다.</p>
               </div>
-              <a class="is-open" href="https://n.news.naver.com/article/015/0005371840" target="_blank" rel="noopener" aria-label="기사열기: 대장홍대선, 계양역까지 뚫린다지만…재원·인허가 등 &#x27;개통 시차&#x27; 과제">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+              <a class="is-open" href="https://n.news.naver.com/article/421/0009376543" target="_blank" rel="noopener" aria-label="기사열기: 대구 철도 지하화 미신청 왜…최대 8조 5000억 재정 장벽">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
             </div>
-            <figure class="art-fig is-fig" role="button" tabindex="0" aria-label="이미지 크게 보기: 한국경제 · 대장홍대선, 계양역까지 뚫린다지만…재원·인허가 등 &#x27;개통 시차&#x27; 과제" data-src="assets/art_015_0005371840.jpg" data-cap="한국경제 · 대장홍대선, 계양역까지 뚫린다지만…재원·인허가 등 &#x27;개통 시차&#x27; 과제"><img src="assets/art_015_0005371840.jpg" alt="" loading="lazy" decoding="async"></figure>
           </article>
         </div>
       </section>
@@ -1357,42 +1362,41 @@ h1 {
         <div class="is-list">
           <article class="is-item">
             <div class="is-meta">
-              <span class="is-press">동아일보</span>
-              <span class="is-time">01/01 00:31</span>
+              <span class="is-press">TV조선</span>
+              <span class="is-time">01/01 16:41</span>
             </div>
             <div class="is-body">
               <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/020/0003773877" target="_blank" rel="noopener">전국 주택 인허가 1년새 20% 감소, 역대 최저</a></h3>
-                <p class="is-sum">국토부 주택통계에 따르면 2026년 1~11월 전국 주택 인허가 물량은 22만4546채로 전년 동기 대비 19.8% 줄어 2007년 통계 집계 이후 가장 적었다. 지방은 31.8% 급감해 중장기 공급 부족 우려가 커진다.</p>
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/448/0000661025" target="_blank" rel="noopener">국토부 &quot;1차 공공기관 지방이전 빚 4870억원…개발수익으로 상환 가능&quot;</a></h3>
+                <p class="is-sum">국토교통부가 1차 공공기관 지방이전 과정의 차입금 잔액 4870억원을 종전부동산 개발수익으로 상환할 수 있을 것으로 전망했다. 2021년까지 약 5900억원을 빌렸고 일부를 갚았으며, 용인 언남·수원 화성·옛 국방대 부지 등 3곳 정산이 시작되면 1조원 이상 회수할 수 있다는 설명이다.</p>
               </div>
-              <a class="is-open" href="https://n.news.naver.com/article/020/0003773877" target="_blank" rel="noopener" aria-label="기사열기: 전국 주택 인허가 1년새 20% 감소, 역대 최저">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+              <a class="is-open" href="https://n.news.naver.com/article/448/0000661025" target="_blank" rel="noopener" aria-label="기사열기: 국토부 &quot;1차 공공기관 지방이전 빚 4870억원…개발수익으로 상환 가능&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="is-item">
             <div class="is-meta">
-              <span class="is-press">파이낸셜뉴스</span>
-              <span class="is-time">12/31 17:44</span>
+              <span class="is-press">노컷뉴스</span>
+              <span class="is-time">01/01 11:29</span>
             </div>
             <div class="is-body">
               <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/014/0005627410" target="_blank" rel="noopener">희망고문된 공공분양… 서울 공급 &#x27;0가구’, 입주도 &#x27;3년 뒤&#x27;</a></h3>
-                <p class="is-sum">LH·SH에 따르면 2025년 6월 이후 2026년 말까지 서울에서 공공분양주택 신규 입주자모집공고는 한 곳도 없었다. 경기·인천 공공분양은 입주까지 평균 37개월이 걸려 정부의 2027년 서울 공급 계획도 미지수다.</p>
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/079/0004225925" target="_blank" rel="noopener">윤성로 &quot;국토부, 지금이라도 FSD 검증하고 빨리 열어 줘야&quot;</a></h3>
+                <p class="is-sum">유럽연합이 테슬라 FSD를 허용한 가운데, 윤성로 모트라인 대표가 CBS 라디오에서 국토부가 검증 일정을 미뤄온 책임이 있다며 지금이라도 신속히 검증해 허용해야 한다고 비판했다.</p>
               </div>
-              <a class="is-open" href="https://n.news.naver.com/article/014/0005627410" target="_blank" rel="noopener" aria-label="기사열기: 희망고문된 공공분양… 서울 공급 &#x27;0가구’, 입주도 &#x27;3년 뒤&#x27;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+              <a class="is-open" href="https://n.news.naver.com/article/079/0004225925" target="_blank" rel="noopener" aria-label="기사열기: 윤성로 &quot;국토부, 지금이라도 FSD 검증하고 빨리 열어 줘야&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
             </div>
-            <figure class="art-fig is-fig" role="button" tabindex="0" aria-label="이미지 크게 보기: 파이낸셜뉴스 · 희망고문된 공공분양… 서울 공급 &#x27;0가구’, 입주도 &#x27;3년 뒤&#x27;" data-src="assets/art_014_0005627410.jpg" data-cap="파이낸셜뉴스 · 희망고문된 공공분양… 서울 공급 &#x27;0가구’, 입주도 &#x27;3년 뒤&#x27;"><img src="assets/art_014_0005627410.jpg" alt="" loading="lazy" decoding="async"></figure>
           </article>
           <article class="is-item">
             <div class="is-meta">
-              <span class="is-press">헤럴드경제</span>
-              <span class="is-time">12/31 21:55</span>
+              <span class="is-press">매일경제</span>
+              <span class="is-time">01/01 17:34</span>
             </div>
             <div class="is-body">
               <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/016/0002744099" target="_blank" rel="noopener">서초구, 반포현대 재건축부담금 174억8000만원 부과…사전 통지보다 4억4000만원 줄어</a></h3>
-                <p class="is-sum">서초구가 반포현대아파트 재건축부담금 약 174억8000만원을 결정·부과했다. 조합원 1인당 평균 2억1850만원으로 사전 통지보다 4억4000만원 줄었지만, 구는 공공임대 토지감정가 반영 여부를 국토부에 질의해 추가 경감을 검토한다.</p>
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/009/0005785827" target="_blank" rel="noopener">&quot;재초환 폐지 어렵다면 … 실거래가 반영해 부담 줄여야&quot;</a></h3>
+                <p class="is-sum">국토교통위원회 소속 황희 더불어민주당 의원이 재건축초과이익환수제 개정안을 대표발의하며, 폐지가 어렵다면 정상주택가격상승분 산정에 표본조사 기반 매매가격지수 대신 실거래가격지수를 우선 적용해 부담금을 줄여야 한다고 말했다.</p>
               </div>
-              <a class="is-open" href="https://n.news.naver.com/article/016/0002744099" target="_blank" rel="noopener" aria-label="기사열기: 서초구, 반포현대 재건축부담금 174억8000만원 부과…사전 통지보다 4억4000만원 줄어">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+              <a class="is-open" href="https://n.news.naver.com/article/009/0005785827" target="_blank" rel="noopener" aria-label="기사열기: &quot;재초환 폐지 어렵다면 … 실거래가 반영해 부담 줄여야&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
@@ -1402,155 +1406,140 @@ h1 {
         <div class="is-list">
           <article class="is-item">
             <div class="is-meta">
+              <span class="is-press">KBS</span>
+              <span class="is-time">01/01 22:47</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/056/0012324604" target="_blank" rel="noopener">감사원, “수조 원 이익 전망 LH, 재산정 시 4조 원 손실”</a></h3>
+                <p class="is-sum">감사원 결산검사 결과 LH의 중장기재무관리계획은 2026년부터 2029년까지 6조 8천억원 세전이익을 전망했지만, 재산정 결과 3조 9천억원 손실로 계산됐다. 감사원은 분양주택 세전이익이 과하게 전망됐고 직접 시행 증가로 토지 매출총이익도 감소한다고 지적했다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/056/0012324604" target="_blank" rel="noopener" aria-label="기사열기: 감사원, “수조 원 이익 전망 LH, 재산정 시 4조 원 손실”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">한국경제</span>
+              <span class="is-time">01/01 16:50</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/015/0005372209" target="_blank" rel="noopener">[단독] 주주 편에 서겠다더니…주총 안건 10건 중 9건꼴 찬성</a></h3>
+                <p class="is-sum">행동주의 캠페인 이력이 있는 7개 자산운용사의 2020~2026년 의결권 1만2960건을 전수조사한 결과 반대 비중은 8.5%(1108건)에 불과하고 찬성은 87.6%였다. 행동주의 펀드를 자처하면서 국민연금(반대 20%대)보다 반대표를 덜 던진 셈이다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/015/0005372209" target="_blank" rel="noopener" aria-label="기사열기: [단독] 주주 편에 서겠다더니…주총 안건 10건 중 9건꼴 찬성">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="art-fig is-fig" role="button" tabindex="0" aria-label="이미지 크게 보기: 한국경제 · [단독] 주주 편에 서겠다더니…주총 안건 10건 중 9건꼴 찬성" data-src="assets/art_015_0005372209.jpg" data-cap="한국경제 · [단독] 주주 편에 서겠다더니…주총 안건 10건 중 9건꼴 찬성"><img src="assets/art_015_0005372209.jpg" alt="" loading="lazy" decoding="async"></figure>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
+              <span class="is-press">연합뉴스</span>
+              <span class="is-time">01/01 22:09</span>
+            </div>
+            <div class="is-body">
+              <div class="is-copy">
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/001/0016531872" target="_blank" rel="noopener">대구·경북서 정전 잇따라…강추위에 1천900가구 큰 불편(종합)</a></h3>
+                <p class="is-sum">새해 첫날 경북 칠곡 북삼읍 전신주 설비 파손으로 700여 가구가 약 1시간 정전돼 엘리베이터에 갇힌 주민 3명이 구조됐다. 이어 포항 700가구가 40여 분, 대구 만촌3동 560여 가구가 3시간가량 전기가 끊기는 등 강추위 속 정전이 잇따랐다.</p>
+              </div>
+              <a class="is-open" href="https://n.news.naver.com/article/001/0016531872" target="_blank" rel="noopener" aria-label="기사열기: 대구·경북서 정전 잇따라…강추위에 1천900가구 큰 불편(종합)">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="is-item">
+            <div class="is-meta">
               <span class="is-press">세계일보</span>
-              <span class="is-time">12/31 11:12</span>
+              <span class="is-time">01/01 10:32</span>
             </div>
             <div class="is-body">
               <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/022/0004187159" target="_blank" rel="noopener">정부, 2차 지방 이전 공공기관 140곳 고시…한국은행·농협 등 34곳은 법령 개정 후</a></h3>
-                <p class="is-sum">정부가 2차 공공기관 지방이전 대상 174곳 중 140곳과 이전 지역을 관보에 고시했다. 한국은행·농협중앙회 등 34곳은 관련 법령 개정을 마치는 대로 순차 고시할 방침이다.</p>
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/022/0004187434" target="_blank" rel="noopener">변전소 하나 짓는 데 평균 6년2개월…기후장관 “획기적으로 줄이겠다”</a></h3>
+                <p class="is-sum">김성환 기후에너지환경부 장관이 신년사에서 변전소 건설 기간을 획기적으로 줄이고 민간 역량을 동원해 전력망 문제를 풀겠다고 밝혔다. 한전 자료에 따르면 2021년~지난해 8월 154㎸ 변전소 신설에 평균 74개월(6년2개월)이 걸렸고, 정부는 2030년까지 113개 추가 구축을 계획 중이다.</p>
               </div>
-              <a class="is-open" href="https://n.news.naver.com/article/022/0004187159" target="_blank" rel="noopener" aria-label="기사열기: 정부, 2차 지방 이전 공공기관 140곳 고시…한국은행·농협 등 34곳은 법령 개정 후">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-            </div>
-            <figure class="art-fig is-fig" role="button" tabindex="0" aria-label="이미지 크게 보기: 세계일보 · 정부, 2차 지방 이전 공공기관 140곳 고시…한국은행·농협 등 34곳은 법령 개정 후" data-src="assets/art_022_0004187159.jpg" data-cap="세계일보 · 정부, 2차 지방 이전 공공기관 140곳 고시…한국은행·농협 등 34곳은 법령 개정 후"><img src="assets/art_022_0004187159.jpg" alt="" loading="lazy" decoding="async"></figure>
-          </article>
-          <article class="is-item">
-            <div class="is-meta">
-              <span class="is-press">중앙일보</span>
-              <span class="is-time">01/01 00:01</span>
-            </div>
-            <div class="is-body">
-              <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/025/0003576621" target="_blank" rel="noopener">“원칙없는 이전 철회” 한은 포함 6곳 1만명 광화문 집결</a></h3>
-                <p class="is-sum">한국은행·예금보험공사·SGI서울보증·교직원공제회·KIC·KOTRA 등 6개 기관 노조가 31일 광화문에서 합동 집회를 열고 2차 공공기관 지방이전의 원점 재검토를 촉구했다. 주최 측 추산 1만명이 참석해 이전 계획 발표 이후 최대 규모였다.</p>
-              </div>
-              <a class="is-open" href="https://n.news.naver.com/article/025/0003576621" target="_blank" rel="noopener" aria-label="기사열기: “원칙없는 이전 철회” 한은 포함 6곳 1만명 광화문 집결">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+              <a class="is-open" href="https://n.news.naver.com/article/022/0004187434" target="_blank" rel="noopener" aria-label="기사열기: 변전소 하나 짓는 데 평균 6년2개월…기후장관 “획기적으로 줄이겠다”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="is-item">
             <div class="is-meta">
-              <span class="is-press">중앙일보</span>
-              <span class="is-time">12/31 16:17</span>
+              <span class="is-press">MBN</span>
+              <span class="is-time">01/01 19:51</span>
             </div>
             <div class="is-body">
               <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/025/0003576568" target="_blank" rel="noopener">LH “2029년까지 6조8000억 이익” 전망했는데…감사원 재산정 결과 4조원 손실</a></h3>
-                <p class="is-sum">감사원 결산검사 재산정 결과 LH가 2029년까지 6조8000억원이 넘는 세전이익을 거둘 것이라는 전망과 달리 오히려 4조원에 육박하는 손실이 날 것으로 분석됐다. 감사원은 분양주택 사업 이익 과대 산정과 재무지표 악화를 지적했다.</p>
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/057/0001985138" target="_blank" rel="noopener">걷는 사람 없는 혁신도시의 민낯…상가 텅텅 비었다</a></h3>
+                <p class="is-sum">한국전력 본사가 있는 빛가람혁신도시를 비롯해 전국 혁신도시 상가가 텅 비어 가고 있다. 공기업 직원 10명 중 4명이 가족과 떨어져 살거나 수도권에서 출퇴근하고, 상업지구 비율도 전체의 4.4%에 그쳐 상권이 좀처럼 살아나지 못하고 있다.</p>
               </div>
-              <a class="is-open" href="https://n.news.naver.com/article/025/0003576568" target="_blank" rel="noopener" aria-label="기사열기: LH “2029년까지 6조8000억 이익” 전망했는데…감사원 재산정 결과 4조원 손실">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+              <a class="is-open" href="https://n.news.naver.com/article/057/0001985138" target="_blank" rel="noopener" aria-label="기사열기: 걷는 사람 없는 혁신도시의 민낯…상가 텅텅 비었다">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="is-item">
             <div class="is-meta">
-              <span class="is-press">매일경제</span>
-              <span class="is-time">12/31 21:45</span>
+              <span class="is-press">파이낸셜뉴스</span>
+              <span class="is-time">01/01 16:45</span>
             </div>
             <div class="is-body">
               <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/009/0005785596" target="_blank" rel="noopener">과태료 최대 10만원인데 버젓이 ‘뻐끔’…인천공항서 무슨 일이</a></h3>
-                <p class="is-sum">인천공항 터미널 내부에서 전자담배를 피우는 모습이 담긴 영상이 SNS에 올라오고 목격담이 잇따르자 공항 당국이 순찰을 강화하기로 했다. 금연구역 위반 과태료는 10만원 이하에 그쳐 단속 실효성 논란이 제기된다.</p>
+                <h3 class="is-title"><a href="https://n.news.naver.com/article/014/0005627573" target="_blank" rel="noopener">새해 첫날 제주공항 사전결항 포함 110편 취소… 75편 지연</a></h3>
+                <p class="is-sum">강풍과 눈보라로 제주국제공항에서 사전결항을 포함해 항공편 110편이 취소되고 75편이 지연됐다. 제주 출발 결항편 예약자만 3000명을 웃돌아 공항은 체류객 지원 &#x27;주의&#x27; 단계를 발령했고, 김포 노선이 46편으로 전체 결항의 41.8%를 차지했다.</p>
               </div>
-              <a class="is-open" href="https://n.news.naver.com/article/009/0005785596" target="_blank" rel="noopener" aria-label="기사열기: 과태료 최대 10만원인데 버젓이 ‘뻐끔’…인천공항서 무슨 일이">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+              <a class="is-open" href="https://n.news.naver.com/article/014/0005627573" target="_blank" rel="noopener" aria-label="기사열기: 새해 첫날 제주공항 사전결항 포함 110편 취소… 75편 지연">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
             </div>
-          </article>
-          <article class="is-item">
-            <div class="is-meta">
-              <span class="is-press">한국일보</span>
-              <span class="is-time">12/31 13:26</span>
-            </div>
-            <div class="is-body">
-              <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/469/0000974756" target="_blank" rel="noopener">인천공항 자회사 노조, 간부 파업 돌입... &quot;공항공사 교섭 나서야&quot;</a></h3>
-                <p class="is-sum">인천국제공항공사 자회사 노조가 원청과의 교섭 결렬을 이유로 31일 간부 파업에 돌입했다. 노조는 공항공사가 4조 2교대 개편 논의를 &#x27;경영권 사항&#x27;이라며 원천 봉쇄해 교섭이 파행으로 몰렸다고 주장했다.</p>
-              </div>
-              <a class="is-open" href="https://n.news.naver.com/article/469/0000974756" target="_blank" rel="noopener" aria-label="기사열기: 인천공항 자회사 노조, 간부 파업 돌입... &quot;공항공사 교섭 나서야&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="is-item">
-            <div class="is-meta">
-              <span class="is-press">매일경제</span>
-              <span class="is-time">12/31 16:55</span>
-            </div>
-            <div class="is-body">
-              <div class="is-copy">
-                <h3 class="is-title"><a href="https://n.news.naver.com/article/009/0005785399" target="_blank" rel="noopener">공공기관 1차 지방이전 빚만 5천억 … 2차 땐 어쩌나</a></h3>
-                <p class="is-sum">국토교통위원회 자료에 따르면 1차 공공기관 지방이전을 위해 빌린 공공자금관리기금 5912억원 중 4873억원이 아직 갚지 못한 원금으로 남았다. 옛 청사 용지 개발·매각 수입이 목표의 10% 안팎에 그쳐 2차 이전 재원에도 차질 우려가 크다.</p>
-              </div>
-              <a class="is-open" href="https://n.news.naver.com/article/009/0005785399" target="_blank" rel="noopener" aria-label="기사열기: 공공기관 1차 지방이전 빚만 5천억 … 2차 땐 어쩌나">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-            </div>
-            <figure class="art-fig is-fig" role="button" tabindex="0" aria-label="이미지 크게 보기: 매일경제 · 공공기관 1차 지방이전 빚만 5천억 … 2차 땐 어쩌나" data-src="assets/art_009_0005785399.jpg" data-cap="매일경제 · 공공기관 1차 지방이전 빚만 5천억 … 2차 땐 어쩌나"><img src="assets/art_009_0005785399.jpg" alt="" loading="lazy" decoding="async"></figure>
           </article>
         </div>
       </section>
     </div>
     <footer class="is-foot">
-      <p class="is-source">출처 · 네이버 뉴스 · 2026-12-31 05:00 ~ 2027-01-01 05:00 기준</p>
+      <p class="is-source">출처 · 네이버 뉴스 · 2027-01-01 05:00 ~ 2027-01-02 05:00 기준</p>
     </footer>
   </section>
 
   <!-- Tab 3: Schedule -->
-    <section class="panel" id="panel-schedule">
+        <section class="panel" id="panel-schedule">
     <div class="sched-section tone--violet">
       <h2 class="sched-title">❏ 국회</h2>
       <div class="sched-sub">▲ 본회의·위원회</div>
       <ul class="sched-list">
-        <li>오늘은 신정 공휴일로 정기 본회의·상임위 일정 없음</li>
-        <li>12월 31일 본회의에서 지방세기본법 개정안 통과</li>
-        <li>12월 31일 본회의에서 지방세법 개정안 통과</li>
-        <li>12월 31일 본회의에서 청년고용촉진특별법·예금자보호법 등 총 9건 처리</li>
-        <li>지방자치단체 기금관리기본법·세종시법·지방교육재정교부금법 등 3건은 1월 재처리 예정</li>
+        <li>오늘은 토요일로 본회의·상임위 일정 없음</li>
+        <li>1월 6일(수) 10:00 지방주도성장을 위한 초광역권전략산업특구 특별위원회 제2차 전체회의</li>
+        <li>1월 7일(목) 10:00 지방주도성장을 위한 초광역권전략산업특구 특별위원회 제3차 전체회의</li>
       </ul>
-      <div class="sched-sub">▲ 국회주간일정 (2027.1.4~1.8)</div>
+      <div class="sched-sub">▲ 세미나</div>
       <ul class="sched-list">
-        <li>1월 6일(수) 10:00 지방주도성장을 위한 초광역전략산업특구 특별위원회 제2차 전체회의(업무현황보고: 총괄부처, 재정경제부 등)</li>
-        <li>1월 7일(목) 10:00 지방주도성장을 위한 초광역전략산업특구 특별위원회 제3차 전체회의(업무현황보고: 총괄부처, 농림축산식품부 등)</li>
-        <li>1월 4일(월) 국회사무처 「최근 헌재결정과 개정대상 법률 현황(제2027-1호)」 발간</li>
-        <li>1월 4일(월) 11:00 국회도서관 2027년 시무식(국회도서관 대강당)</li>
+        <li>1월 7일(목) 10:00 김남근 의원실 주최, 한국부동산원 주관 「노후 공동주택의 지속가능한 관리와 장기수선충당금 제도혁신」 토론회 (의원회관 제9간담회의실)</li>
       </ul>
-      <div class="sched-figs">
-        <figure class="art-fig sched-fig" role="button" tabindex="0" aria-label="이미지 크게 보기: 국회 주간 일정 2027. 1. 4.(월)~1. 8.(금) — 1쪽" data-src="img/assembly_weekly_20270104_p1.png" data-cap="국회 주간 일정 2027. 1. 4.(월)~1. 8.(금) — 1쪽"><img src="img/assembly_weekly_20270104_p1.png" alt="국회 주간 일정 2027. 1. 4.(월)~1. 8.(금) — 1쪽" loading="lazy" decoding="async"></figure>
-        <figure class="art-fig sched-fig" role="button" tabindex="0" aria-label="이미지 크게 보기: 국회 주간 일정 2027. 1. 4.(월)~1. 8.(금) — 2쪽" data-src="img/assembly_weekly_20270104_p2.png" data-cap="국회 주간 일정 2027. 1. 4.(월)~1. 8.(금) — 2쪽"><img src="img/assembly_weekly_20270104_p2.png" alt="국회 주간 일정 2027. 1. 4.(월)~1. 8.(금) — 2쪽" loading="lazy" decoding="async"></figure>
-      </div>
     </div>
 
     <div class="sched-section tone--teal">
       <h2 class="sched-title">❏ 정부</h2>
-      <div class="sched-sub">▲ 주요 일정·시행</div>
+      <div class="sched-sub">▲ 주요 일정</div>
       <ul class="sched-list">
-        <li>오늘은 신정 공휴일로 국무회의 등 공식 부처 행사 없음(재정경제부·기획예산처 특이 일정 없음)</li>
-        <li>12월 31일 밤 한성숙 국무총리 주재 제57회 임시국무회의에서 청년고용촉진특별법·지방세법 등 법률공포안 5건 의결</li>
-        <li>오늘부터 2027년 적용 최저임금(시간급 10,700원) 시행</li>
-        <li>오늘 한국거래소·미국 NYSE 등 국내외 증시 신정 휴장</li>
-        <li>산업통상부 2026년 12월 및 연간 수출입 동향 발표 예정(시간 미정)</li>
+        <li>오늘은 토요일로 국무회의 등 공식 일정 없음</li>
+        <li>재정경제부 오늘 특이 일정 없음</li>
+        <li>기획예산처 오늘 일정 없음</li>
+        <li>1월 4일(월) 2027년도 정부시무식</li>
+        <li>1월 4일(월) 신년인사회</li>
+        <li>1월 5일(화) 10:00 국무회의</li>
+        <li>1월 7일(목) 차관회의</li>
       </ul>
     </div>
 
     <div class="sched-section tone--burgundy">
       <h2 class="sched-title">❏ 국토교통부</h2>
-      <div class="sched-sub">▲ 보도·고시</div>
+      <div class="sched-sub">▲ 보도·설명</div>
       <ul class="sched-list">
-        <li>오늘부터 모두의카드 환급 확대 시행(오전 4시~7시 시차 우대 확대, 만 13~18세 청소년 기본 환급률 30%)</li>
-        <li>오늘부터 토지적성평가 통합시스템 본격 운영(지방정부 확인서 발급, 분석 시간 약 1시간으로 단축)</li>
-        <li>제2차 공공기관 지방이전 140개 기관 지정·시행(국토교통부고시 제2026-958호, 법령 개정 필요 34개 기관은 순차 고시 예정)</li>
-        <li>2026년 11월 주택통계 공개(전국 미분양 68,901호·준공 후 미분양 27,497호)</li>
-        <li>LH 포천송우2 A-1BL 모듈러 공공주택 916호 민간사업자 공모(사업신청확약서 마감 2027년 1월 12일 11:00)</li>
+        <li>1월 1일 20:46 [해명] 정부와 여당이 새벽배송 제한을 비공개 논의했다는 것은 사실이 아닙니다</li>
       </ul>
-      <div class="sched-sub">▲ 인사발령</div>
-      <div class="notice-group">
-        <div class="notice-label">과장급(부이사관) 승진 (2026년 12월 31일자)</div>
-        <ul class="sched-list notice-list">
-        <li>감사담당관 김영혜</li>
-        <li>재정담당관 허경민</li>
-        <li>도시정책과장 임월시</li>
-        </ul>
-      </div>
-      <div class="notice-group">
-        <div class="notice-label">국장급 전보 (2027년 1월 4일자)</div>
-        <ul class="sched-list notice-list">
-        <li>건축정책관 김성호</li>
-        <li>국가기후위기대응위원회 기후적응정책국장 이진철</li>
-        </ul>
-      </div>
+      <div class="sched-sub">▲ 고시·훈령·행정예고</div>
+      <ul class="sched-list">
+        <li>2027년 지적측량수수료 고시 (국토교통부 고시 제2026-849호, 1월 1일 공고)</li>
+        <li>육아휴직 결원보충 활성화를 위한 국토교통부와 그 소속기관에 두는 별도정원 운영규정 일부개정 (국토교통부훈령 제2042호, 1월 1일)</li>
+        <li>자율주행자동차 안전 확보 및 상용화 지원을 위한 전담기관 지정 고시 일부개정안 행정예고 (1월 1일)</li>
+      </ul>
+      <div class="sched-sub">▲ 내일관보(1월 4일 제21395호)</div>
+      <ul class="sched-list">
+        <li>국토교통부공고 제2026-1753호 자율주행자동차 안전 확보 및 상용화 지원을 위한 전담기관 지정 고시 일부개정고시안 행정예고</li>
+        <li>대전지방국토관리청공고 제2027-1호 장항국가생태산업단지 개발사업(2-2단계) 준공 인가</li>
+        <li>부산지방국토관리청고시 제2026-143호 도로구역 결정(변경) 고시</li>
+        <li>익산지방국토관리청고시 제2026-79호 도로구역 결정(변경) 고시(장수-장계)</li>
+      </ul>
     </div>
 
     <div class="sched-section tone--cobalt">
@@ -1559,56 +1548,46 @@ h1 {
       <ul class="sched-list">
         <li>2027년 설 연휴 승차권(2월 5일~9일 운행) 예매 사전 체험 서비스 운영 중(1월 6일까지, 1월 9일~10일)</li>
         <li>교통약자 사전예매 1월 7일(목)~8일(금) 09:00~15:00</li>
-        <li>전 국민 일반예매 1월 11일(월)~13일(수) 07:00~13:00(11일 호남·전라·중앙·강릉·중부내륙 KTX, 12일 경부·경전·동해 KTX, 13일 일반열차)</li>
+        <li>전 국민 일반예매 1월 11일(월)~13일(수) 07:00~13:00(11일 호남·전라·중앙·강릉·중부내륙·장항·영동·태백·서해·경북·대구·충북·경춘·목포보성·교외선 KTX, 12일 경부·경전·동해 KTX, 13일 ITX-새마을·ITX-마음·무궁화호 등 일반열차)</li>
         <li>잔여석 예매 1월 13일(수) 15:00부터(결제 기한: 일반예매 1월 17일, 교통약자 1월 20일)</li>
-        <li>국가철도공단 태백역·동백산역 승강장 대기실 1월 중 개방 예정</li>
+      </ul>
+      <div class="sched-sub">▲ 보도·공지</div>
+      <ul class="sched-list">
+        <li>12월 31일 ITX-청춘 예발매일 변경 알림 공지</li>
+        <li>12월 31일 코레일, &#x27;이음학교&#x27; 참여 돌봄센터 올해 두 배로 늘었다</li>
+        <li>12월 31일 코레일, &#x27;열차 승차권 전달하기&#x27; 서비스 &#x27;비회원&#x27;까지 확대</li>
       </ul>
     </div>
 
   </section>
 
   <!-- Tab 4: Front page & Editorials -->
-    <section class="panel" id="panel-news">
+        <section class="panel" id="panel-news">
     <div class="sec-block">
       <h2 class="sec-head hl tone--cobalt">1면 탑기사</h2>
       <div class="news-list" id="listTop">
         <div class="news-row">
-          <div class="row-meta"><span class="press press--cons">조선</span><span class="category">IT·과학</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/023/0004018703"><span class="headline">인간을 넘어선 AI, 인간은 준비됐나</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004018703" aria-label="기사 바로가기: 인간을 넘어선 AI, 인간은 준비됐나">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
+          <div class="row-meta"><span class="press press--cons">조선</span><span class="category">경제</span></div>
+          <a class="headline-link" href="https://n.news.naver.com/article/023/0004018866"><span class="headline">보이지 않는 ‘세금’ 직장인 사회보험료 월급의 10% 첫 돌파</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004018866" aria-label="기사 바로가기: 보이지 않는 ‘세금’ 직장인 사회보험료 월급의 10% 첫 돌파">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
+          <figure class="art-fig news-fig" role="button" tabindex="0" aria-label="이미지 크게 보기: 조선 · 보이지 않는 ‘세금’ 직장인 사회보험료 월급의 10% 첫 돌파" data-src="assets/art_023_0004018866.jpg" data-cap="조선 · 보이지 않는 ‘세금’ 직장인 사회보험료 월급의 10% 첫 돌파">
+            <img src="assets/art_023_0004018866.jpg" alt="" loading="lazy" decoding="async">
+          </figure>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press press--cons">중앙</span><span class="category">사회</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/025/0003576657"><span class="headline">정미년 첫 아침, 어떤 양을 꿈꾸고 계신가요</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/025/0003576657" aria-label="기사 바로가기: 정미년 첫 아침, 어떤 양을 꿈꾸고 계신가요">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="news-row">
-          <div class="row-meta"><span class="press press--cons">동아</span><span class="category">IT·과학</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/020/0003773908"><span class="headline">K휴머노이드, 美中 ‘로봇 패권’ 격파 나선다</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003773908" aria-label="기사 바로가기: K휴머노이드, 美中 ‘로봇 패권’ 격파 나선다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="news-row">
-          <div class="row-meta"><span class="press press--prog">한겨레</span><span class="category">정치</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/028/0002839496"><span class="headline">이 대통령 신년사 “탈진영·탈이념 실용 국정 펼칠 것” [전문]</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/028/0002839496" aria-label="기사 바로가기: 이 대통령 신년사 “탈진영·탈이념 실용 국정 펼칠 것” [전문]">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="news-row">
-          <div class="row-meta"><span class="press press--prog">경향</span><span class="category">사회</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/032/0003492577"><span class="headline">2027, 더 너른 세상으로[포토뉴스]</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/032/0003492577" aria-label="기사 바로가기: 2027, 더 너른 세상으로[포토뉴스]">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
+          <div class="row-meta"><span class="press press--cons">동아</span><span class="category">세계</span></div>
+          <a class="headline-link" href="https://n.news.naver.com/article/020/0003774069"><span class="headline">레임덕 벼랑끝 트럼프, 새해부터 또 전쟁카드</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003774069" aria-label="기사 바로가기: 레임덕 벼랑끝 트럼프, 새해부터 또 전쟁카드">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
           <div class="row-meta"><span class="press press--econ">매경</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/009/0005785470"><span class="headline">[초기술강국 α 알파코리아] 반도체 신화 넘어 …&#x27;초기술&#x27; 향한 담대한 여정</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005785470" aria-label="기사 바로가기: [초기술강국 α 알파코리아] 반도체 신화 넘어 …&#x27;초기술&#x27; 향한 담대한 여정">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
+          <a class="headline-link" href="https://n.news.naver.com/article/009/0005785836"><span class="headline">&quot;D램칩 다음 승부처는 패키징 생태계&quot; [초기술강국 α 알파코리아]</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005785836" aria-label="기사 바로가기: &quot;D램칩 다음 승부처는 패키징 생태계&quot; [초기술강국 α 알파코리아]">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
           <div class="row-meta"><span class="press press--econ">한경</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/015/0005371994"><span class="headline">새해 15%, 내후년엔 30%…트럼프 기습 관세에 시장 &#x27;발칵&#x27;</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005371994" aria-label="기사 바로가기: 새해 15%, 내후년엔 30%…트럼프 기습 관세에 시장 &#x27;발칵&#x27;">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-          <figure class="art-fig news-fig" role="button" tabindex="0" aria-label="이미지 크게 보기: 한경 · 새해 15%, 내후년엔 30%…트럼프 기습 관세에 시장 &#x27;발칵&#x27;" data-src="assets/art_015_0005371994.jpg" data-cap="한경 · 새해 15%, 내후년엔 30%…트럼프 기습 관세에 시장 &#x27;발칵&#x27;">
-            <img src="assets/art_015_0005371994.jpg" alt="" loading="lazy" decoding="async">
-          </figure>
+          <a class="headline-link" href="https://n.news.naver.com/article/015/0005372259"><span class="headline">관세·전쟁으로 시작한 트럼프</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005372259" aria-label="기사 바로가기: 관세·전쟁으로 시작한 트럼프">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
       </div>
     </div>
@@ -1617,46 +1596,36 @@ h1 {
       <h2 class="sec-head hl tone--burgundy">사설</h2>
       <div class="news-list" id="listEd">
         <div class="news-row">
-          <div class="row-meta"><span class="press press--cons">조선</span><span class="category">정치</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/023/0004018627"><span class="headline">[사설] 탄핵으로 국정 흔들 땐 언제고 국회 하루 이틀 차질에 농성</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004018627" aria-label="기사 바로가기: [사설] 탄핵으로 국정 흔들 땐 언제고 국회 하루 이틀 차질에 농성">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
+          <div class="row-meta"><span class="press press--cons">조선</span><span class="category">경제</span></div>
+          <a class="headline-link" href="https://n.news.naver.com/article/023/0004018793"><span class="headline">[사설] 외환위기 30년, 일찍 터뜨린 ‘샴페인의 저주’ 잊지 말아야</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/023/0004018793" aria-label="기사 바로가기: [사설] 외환위기 30년, 일찍 터뜨린 ‘샴페인의 저주’ 잊지 말아야">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
+          <figure class="art-fig news-fig" role="button" tabindex="0" aria-label="이미지 크게 보기: 조선 · [사설] 외환위기 30년, 일찍 터뜨린 ‘샴페인의 저주’ 잊지 말아야" data-src="assets/art_023_0004018793.jpg" data-cap="조선 · [사설] 외환위기 30년, 일찍 터뜨린 ‘샴페인의 저주’ 잊지 말아야">
+            <img src="assets/art_023_0004018793.jpg" alt="" loading="lazy" decoding="async">
+          </figure>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press press--cons">중앙</span><span class="category">정치</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/025/0003576663"><span class="headline">[사설] ‘민주주의 새 주인’ 알린 26세대, 대한민국의 희망이다</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/025/0003576663" aria-label="기사 바로가기: [사설] ‘민주주의 새 주인’ 알린 26세대, 대한민국의 희망이다">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
+          <div class="row-meta"><span class="press press--cons">동아</span><span class="category">정치</span></div>
+          <a class="headline-link" href="https://n.news.naver.com/article/020/0003774037"><span class="headline">[사설]서해에 中 전략핵잠 기지… 우리 안보 해치는 일은 없어야</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003774037" aria-label="기사 바로가기: [사설]서해에 中 전략핵잠 기지… 우리 안보 해치는 일은 없어야">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
-          <div class="row-meta"><span class="press press--cons">동아</span><span class="category">IT·과학</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/020/0003773870"><span class="headline">[사설]심상찮은 ‘AI 체르노빌 징후’… 정부·기업 준비돼 있나</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/020/0003773870" aria-label="기사 바로가기: [사설]심상찮은 ‘AI 체르노빌 징후’… 정부·기업 준비돼 있나">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="news-row">
-          <div class="row-meta"><span class="press press--prog">한겨레</span><span class="category">정치</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/028/0002839470"><span class="headline">[사설] ‘87 항쟁’ 40년, 더 넓고 깊은 민주주의로 나아가야</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/028/0002839470" aria-label="기사 바로가기: [사설] ‘87 항쟁’ 40년, 더 넓고 깊은 민주주의로 나아가야">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="news-row">
-          <div class="row-meta"><span class="press press--prog">경향</span><span class="category">사회</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/032/0003492505"><span class="headline">[사설] 시민의 삶이 나아지는 새해</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/032/0003492505" aria-label="기사 바로가기: [사설] 시민의 삶이 나아지는 새해">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="news-row">
-          <div class="row-meta"><span class="press press--econ">매경</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/009/0005785346"><span class="headline">K반도체 성공 신화를 뛰어넘는 &#x27;알파 기술&#x27;에 한국의 미래 달렸다 [사설]</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005785346" aria-label="기사 바로가기: K반도체 성공 신화를 뛰어넘는 &#x27;알파 기술&#x27;에 한국의 미래 달렸다 [사설]">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
+          <div class="row-meta"><span class="press press--econ">매경</span><span class="category">정치</span></div>
+          <a class="headline-link" href="https://n.news.naver.com/article/009/0005785763"><span class="headline">새해 첫날 또 K보너스 띄운 與 … 민도 얕보지 말아야 [사설]</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/009/0005785763" aria-label="기사 바로가기: 새해 첫날 또 K보너스 띄운 與 … 민도 얕보지 말아야 [사설]">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
         <div class="news-row">
           <div class="row-meta"><span class="press press--econ">한경</span><span class="category">경제</span></div>
-          <a class="headline-link" href="https://n.news.naver.com/article/015/0005372102"><span class="headline">[사설] 휘발유가격 통제 10개월 만에 해제…시장왜곡 폐해 잊지 말아야</span></a>
-          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005372102" aria-label="기사 바로가기: [사설] 휘발유가격 통제 10개월 만에 해제…시장왜곡 폐해 잊지 말아야">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
+          <a class="headline-link" href="https://n.news.naver.com/article/015/0005372339"><span class="headline">[사설] 수출 1조달러 축포와 함께 날아든 트럼프 관세 엄포</span></a>
+          <div class="row-actions"><a class="go-link" href="https://n.news.naver.com/article/015/0005372339" aria-label="기사 바로가기: [사설] 수출 1조달러 축포와 함께 날아든 트럼프 관세 엄포">기사 바로가기 <span class="go-arrow" aria-hidden="true">↗</span></a></div>
         </div>
       </div>
     </div>
+
+    <p class="news-closed">* 조간 휴간 (1면·사설 없음) — 중앙일보 · 한겨레 · 경향신문</p>
   </section>
 
   <!-- Tab 5: 신문을 통해 (자전과 공전) -->
-    <section class="panel" id="panel-shinmun">
+        <section class="panel" id="panel-shinmun">
     <header class="sm-masthead">
       <div class="sm-rule-double" aria-hidden="true"></div>
       <h2 class="sm-h1">신문을 통해 알게 된 것들</h2>
@@ -1665,61 +1634,60 @@ h1 {
 <article class="sm-item" data-field="사회">
         <span class="sm-num" aria-hidden="true">01</span>
         <div class="sm-copy">
-          <h3 class="sm-title">한파·강풍 속에 맞는 새해</h3>
-          <p class="sm-body">각 지자체가 해맞이 행사를 줄줄이 취소했다. 포항 호미곶한민족해맞이축전, 울산 간절곶 드론쇼·떡국 나눔, 제주 한라산 백록담 일출 등반·서귀포 성산일출봉 행사 등이 취소됐다.</p>
-          <figure class="sm-fig"><img src="img/shinmun_20270101_1.jpg" alt="한파·강풍 속에 맞는 새해" loading="lazy" decoding="async"></figure>
+          <h3 class="sm-title">3일까지 한파 계속… 수도권엔 눈</h3>
+          <p class="sm-body">오늘과 내일 서울 아침 기온이 영하 12도까지 떨어지는 등 한파가 3일까지 이어진다. 월요일부터 조금 풀리지만 여전히 영하 10도 가까운 추위가 며칠 계속될 전망이다.</p>
         </div>
         <footer class="sm-source">
           <div class="sm-main">
             <div class="sm-meta">
               <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>사회</span>
-              <span class="sm-press">뉴스1</span>
+              <span class="sm-press">동아일보</span>
             </div>
-            <a class="sm-headline" href="https://n.news.naver.com/article/421/0009375658" target="_blank" rel="noopener">강풍·한파·대설 예보에 전남광주 해맞이 행사 잇따라 취소</a>
+            <a class="sm-headline" href="https://n.news.naver.com/article/020/0003774008" target="_blank" rel="noopener">2일 전국 최저 영하 13도…3일 서울 등 수도권에 또 눈소식</a>
           </div>
-          <a class="sm-open" href="https://n.news.naver.com/article/421/0009375658" target="_blank" rel="noopener" aria-label="기사열기: 강풍·한파·대설 예보에 전남광주 해맞이 행사 잇따라 취소">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+          <a class="sm-open" href="https://n.news.naver.com/article/020/0003774008" target="_blank" rel="noopener" aria-label="기사열기: 2일 전국 최저 영하 13도…3일 서울 등 수도권에 또 눈소식">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
         </footer>
       </article>
-<article class="sm-item" data-field="사회">
+<article class="sm-item" data-field="경제">
         <span class="sm-num" aria-hidden="true">02</span>
         <div class="sm-copy">
-          <h3 class="sm-title">새해 복지 3</h3>
-          <p class="sm-body">①혼인신고를 한 부부 모두에게 100만원 혼인지원금 ②세액공제 월세 한도 연 1000만원→1400만원 ③비수도권 국립대 30곳 신입생(의약학 계열 제외) 등록금 전액 면제.</p>
-          <figure class="sm-fig"><img src="img/shinmun_20270101_2.jpg" alt="새해 복지 3" loading="lazy" decoding="async"></figure>
+          <h3 class="sm-title">2026년 주요국 증시 성적표</h3>
+          <p class="sm-body">미국 S&amp;P500 +6.14%, 한국 코스피 +22.87%, 일본 닛케이225 +21.30%, 대만 가권 +34.08% 상승. 반면 중국은 200조원 증시 안정 자금 투입에도 상하이종합지수 –9.02% 하락했다.</p>
+          <figure class="sm-fig"><img src="img/shinmun_20270102_1.jpg" alt="2026년 주요국 증시 성적표" loading="lazy" decoding="async"></figure>
         </div>
         <footer class="sm-source">
           <div class="sm-main">
             <div class="sm-meta">
-              <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>사회</span>
-              <span class="sm-press">중앙일보</span>
+              <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>경제</span>
+              <span class="sm-press">중앙선데이</span>
             </div>
-            <a class="sm-headline" href="https://n.news.naver.com/article/025/0003576653" target="_blank" rel="noopener">혼인신고하면 100만원, 프리랜서도 육아수당 150만원</a>
+            <a class="sm-headline" href="https://n.news.naver.com/article/353/0000057853" target="_blank" rel="noopener">200조원 투입에도 상하이지수 -9%, 항셍지수 -11%…“중국, 세계 증시 대표적인 패자”</a>
           </div>
-          <a class="sm-open" href="https://n.news.naver.com/article/025/0003576653" target="_blank" rel="noopener" aria-label="기사열기: 혼인신고하면 100만원, 프리랜서도 육아수당 150만원">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+          <a class="sm-open" href="https://n.news.naver.com/article/353/0000057853" target="_blank" rel="noopener" aria-label="기사열기: 200조원 투입에도 상하이지수 -9%, 항셍지수 -11%…“중국, 세계 증시 대표적인 패자”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
         </footer>
       </article>
 <article class="sm-item" data-field="경제">
         <span class="sm-num" aria-hidden="true">03</span>
         <div class="sm-copy">
-          <h3 class="sm-title">지난해 소비자물가 2.7% 상승, 3년 만에 최고</h3>
-          <p class="sm-body">국가데이터처가 31일 발표한 ‘2026년 12월 및 연간 소비자물가동향’에서 지난해 물가 상승 폭이 확대된 주요 원인은 석유류 가격 급등. 이 2.7%는 국민연금 인상 등에 적용될 듯.</p>
+          <h3 class="sm-title">휘발유 최고가격 해제 첫날, 가격 내려</h3>
+          <p class="sm-body">서울 주유소 5곳 중 1곳꼴로 가격을 인하했다. 오피넷 기준 전국 평균 휘발유 가격은 L당 1800.78원으로 전날보다 1.97원 내렸고, 산업부는 2~3주에 걸쳐 L당 20원가량 인하될 것으로 전망했다.</p>
         </div>
         <footer class="sm-source">
           <div class="sm-main">
             <div class="sm-meta">
               <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>경제</span>
-              <span class="sm-press">경향신문</span>
+              <span class="sm-press">동아일보</span>
             </div>
-            <a class="sm-headline" href="https://n.news.naver.com/article/032/0003492574" target="_blank" rel="noopener">지난해 소비자물가 2.7% 상승…3년 만에 최고</a>
+            <a class="sm-headline" href="https://n.news.naver.com/article/020/0003774046" target="_blank" rel="noopener">휘발유 최고가격 해제 첫날, 서울 주유소 31곳 1700원대로 내려</a>
           </div>
-          <a class="sm-open" href="https://n.news.naver.com/article/032/0003492574" target="_blank" rel="noopener" aria-label="기사열기: 지난해 소비자물가 2.7% 상승…3년 만에 최고">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+          <a class="sm-open" href="https://n.news.naver.com/article/020/0003774046" target="_blank" rel="noopener" aria-label="기사열기: 휘발유 최고가격 해제 첫날, 서울 주유소 31곳 1700원대로 내려">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
         </footer>
       </article>
 <article class="sm-item" data-field="국제">
         <span class="sm-num" aria-hidden="true">04</span>
         <div class="sm-copy">
-          <h3 class="sm-title">‘7-25-50’</h3>
-          <p class="sm-body">메르켈 전 독일 총리가 언급했던 숫자. 세계 인구의 7%, 전 세계 GDP의 25%를 차지하는 유럽이 전 세계 복지 지출의 50%를 차지한다는 의미로, 과잉복지가 불러올 재앙에 대한 경고의 의미가 컸다.</p>
+          <h3 class="sm-title">한국·호주 핵잠 추진에 일본도?</h3>
+          <p class="sm-body">일본 정부가 ‘안보 3문서’ 개정에서 원자력잠수함(핵추진잠수함) 도입을 올해 중 결론 내리기로 명시했다. 그러나 국민 여론은 반대가 많고, 핵잠 1척에 1조엔 내외로 기존 잠수함(700억~800억엔)과 비용 차이가 크다.</p>
         </div>
         <footer class="sm-source">
           <div class="sm-main">
@@ -1727,201 +1695,187 @@ h1 {
               <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>국제</span>
               <span class="sm-press">국민일보</span>
             </div>
-            <a class="sm-headline" href="https://n.news.naver.com/article/005/0001894642" target="_blank" rel="noopener">유럽을 휩쓰는 분노… 복지, 공짜 아니었다</a>
+            <a class="sm-headline" href="https://n.news.naver.com/article/005/0001894792" target="_blank" rel="noopener">“한국도 하는데… 우리도 핵잠 띄우자”</a>
           </div>
-          <a class="sm-open" href="https://n.news.naver.com/article/005/0001894642" target="_blank" rel="noopener" aria-label="기사열기: 유럽을 휩쓰는 분노… 복지, 공짜 아니었다">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </footer>
-      </article>
-<article class="sm-item" data-field="국제">
-        <span class="sm-num" aria-hidden="true">05</span>
-        <div class="sm-copy">
-          <h3 class="sm-title">中 변수 없는 한… 시진핑 4연임 20년 ‘장기 집권의 길’</h3>
-          <p class="sm-body">올 하반기 중국공산당 제21차 전국대표대회(당대회)가 예정돼 있다. 1949년부터 1976년 사망할 때까지 집권한 마오쩌둥 다음의 장기 집권이 될 수 있다는 관측이다.</p>
-        </div>
-        <footer class="sm-source">
-          <div class="sm-main">
-            <div class="sm-meta">
-              <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>국제</span>
-              <span class="sm-press">국민일보</span>
-            </div>
-            <a class="sm-headline" href="https://n.news.naver.com/article/005/0001894655" target="_blank" rel="noopener">中 변수없는 한… 시진핑 4연임 20년 ‘장기 집권의 길’ 열리나</a>
-          </div>
-          <a class="sm-open" href="https://n.news.naver.com/article/005/0001894655" target="_blank" rel="noopener" aria-label="기사열기: 中 변수없는 한… 시진핑 4연임 20년 ‘장기 집권의 길’ 열리나">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+          <a class="sm-open" href="https://n.news.naver.com/article/005/0001894792" target="_blank" rel="noopener" aria-label="기사열기: “한국도 하는데… 우리도 핵잠 띄우자”">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
         </footer>
       </article>
 <article class="sm-item" data-field="경제">
-        <span class="sm-num" aria-hidden="true">06</span>
+        <span class="sm-num" aria-hidden="true">05</span>
         <div class="sm-copy">
-          <h3 class="sm-title">석유 최고가격제, 휘발유만 해제, 중동사태 10개월 만</h3>
-          <p class="sm-body">경유와 등유는 유지된다. 휘발유는 국제가격이 10월 배럴당 139달러에서 12월 90달러대로 하락 안정돼 최고가격을 해제하더라도 주유소 실제 판매가는 오히려 떨어질 것이라는 판단이다.</p>
+          <h3 class="sm-title">블룸버그 2026년 세계 부자 순위</h3>
+          <p class="sm-body">1위 일론 머스크(약 1260조원), 2위 제프 베이조스(513조원), 3위 마크 저커버그(336조원), 4·5위 래리 페이지·세르게이 브린. 젠슨 황은 16위, 이재용은 34조원으로 95위.</p>
+          <figure class="sm-fig"><img src="img/shinmun_20270102_2.jpg" alt="블룸버그 2026년 세계 부자 순위" loading="lazy" decoding="async"></figure>
         </div>
         <footer class="sm-source">
           <div class="sm-main">
             <div class="sm-meta">
               <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>경제</span>
-              <span class="sm-press">경향신문</span>
+              <span class="sm-press">중앙선데이</span>
             </div>
-            <a class="sm-headline" href="https://n.news.naver.com/article/032/0003492575" target="_blank" rel="noopener">석유 최고가격, 휘발유만 해제…중동사태 9개월 만</a>
+            <a class="sm-headline" href="https://n.news.naver.com/article/353/0000057849" target="_blank" rel="noopener">‘1260조원’ 머스크 최고 부호…이재용은 95위</a>
           </div>
-          <a class="sm-open" href="https://n.news.naver.com/article/032/0003492575" target="_blank" rel="noopener" aria-label="기사열기: 석유 최고가격, 휘발유만 해제…중동사태 9개월 만">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+          <a class="sm-open" href="https://n.news.naver.com/article/353/0000057849" target="_blank" rel="noopener" aria-label="기사열기: ‘1260조원’ 머스크 최고 부호…이재용은 95위">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+        </footer>
+      </article>
+<article class="sm-item" data-field="우리말">
+        <span class="sm-num" aria-hidden="true">06</span>
+        <div class="sm-copy">
+          <h3 class="sm-title">‘교육은 백년지대계’는 일본말?</h3>
+          <p class="sm-body">우리나라나 중국 고전에는 이런 말이 없다. 일제 강점기 조선총독부의 조선교육령(1911)이 출전으로, ‘실로 교육은 국가 백년지대계이며 반도 통치의 성쇠도 여기에 달려 있다’고 적혀 있다. 박대권 한국학중앙연구원 교수.</p>
+        </div>
+        <footer class="sm-source">
+          <div class="sm-main">
+            <div class="sm-meta">
+              <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>우리말</span>
+              <span class="sm-press">매일경제</span>
+            </div>
+            <a class="sm-headline" href="https://n.news.naver.com/article/009/0005785778" target="_blank" rel="noopener">[박대권의 학교 담벼락] 작심삼일과 백년지대계</a>
+          </div>
+          <a class="sm-open" href="https://n.news.naver.com/article/009/0005785778" target="_blank" rel="noopener" aria-label="기사열기: [박대권의 학교 담벼락] 작심삼일과 백년지대계">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
         </footer>
       </article>
 <article class="sm-item" data-field="경제">
         <span class="sm-num" aria-hidden="true">07</span>
         <div class="sm-copy">
-          <h3 class="sm-title">골프장 캐디피, 카드 결제 가능?</h3>
-          <p class="sm-body">공정거래위원회가 &#x27;골프장 이용 표준약관&#x27;을 개정했다. 다만 ‘다양한 결제수단을 이용할 수 있도록 노력해야 한다’는 조항 신설인 만큼 카드 결제를 강제하는 것은 아니라고 밝혔다.</p>
+          <h3 class="sm-title">해외여행 가기 더 좋아질까… 올 달러당 원화값 1200원대 갈 듯</h3>
+          <p class="sm-body">지난해 평균 환율은 1429.7원. 전문가·전문기관 전망을 분석한 결과 상반기엔 1300~1350원에서 움직이다가 하반기 들어 1250~1300원대까지 내려갈 것으로 전망됐다.</p>
         </div>
+        <figure class="art-fig sm-art" role="button" tabindex="0" aria-label="이미지 크게 보기: 매일경제 · 해외여행 가기 더 좋아질까… 올 달러당 원화값 1200원대 갈 듯" data-src="assets/art_009_0005785796.jpg" data-cap="매일경제 · 해외여행 가기 더 좋아질까… 올 달러당 원화값 1200원대 갈 듯"><img src="assets/art_009_0005785796.jpg" alt="" loading="lazy" decoding="async"></figure>
         <footer class="sm-source">
           <div class="sm-main">
             <div class="sm-meta">
               <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>경제</span>
               <span class="sm-press">매일경제</span>
             </div>
-            <a class="sm-headline" href="https://n.news.naver.com/article/009/0005785441" target="_blank" rel="noopener">골프장 캐디피, 현금 말고 카드로도 낸다</a>
+            <a class="sm-headline" href="https://n.news.naver.com/article/009/0005785796" target="_blank" rel="noopener">&quot;수출 호조땐 달러당 원화값 1200원대 갈듯&quot;</a>
           </div>
-          <a class="sm-open" href="https://n.news.naver.com/article/009/0005785441" target="_blank" rel="noopener" aria-label="기사열기: 골프장 캐디피, 현금 말고 카드로도 낸다">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+          <a class="sm-open" href="https://n.news.naver.com/article/009/0005785796" target="_blank" rel="noopener" aria-label="기사열기: &quot;수출 호조땐 달러당 원화값 1200원대 갈듯&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
         </footer>
       </article>
-<article class="sm-item" data-field="국제">
+<article class="sm-item" data-field="경제">
         <span class="sm-num" aria-hidden="true">08</span>
         <div class="sm-copy">
-          <h3 class="sm-title">미, 반도체에 이어 중국 자동차 통제 강화</h3>
-          <p class="sm-body">중국차는 물론 중국 자본이 25%를 넘는 벤츠 등 다른 메이커들도 2041년까지 미국 수입이 금지된다. 앨라배마에 생산 공장이 있는 메르세데스벤츠(중국 지분 19.67%)를 고려해 당초 15%에서 25%로 완화한 것이다.</p>
+          <h3 class="sm-title">미국, 일본 MZ들도 중고거래 열풍</h3>
+          <p class="sm-body">두 명 중 한 명꼴로 1~2주에 한 번씩 중고품을 구매한다. 젊을수록 중고를 선호하는 경향으로, 이베이가 지난해 7월 미국·영국·독일·일본 등 10개국 소비자 1만523명을 조사한 결과다.</p>
         </div>
+        <figure class="art-fig sm-art" role="button" tabindex="0" aria-label="이미지 크게 보기: 한국경제 · 미국, 일본 MZ들도 중고거래 열풍" data-src="assets/art_015_0005372219.jpg" data-cap="한국경제 · 미국, 일본 MZ들도 중고거래 열풍"><img src="assets/art_015_0005372219.jpg" alt="" loading="lazy" decoding="async"></figure>
         <footer class="sm-source">
           <div class="sm-main">
             <div class="sm-meta">
-              <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>국제</span>
-              <span class="sm-press">서울경제</span>
-            </div>
-            <a class="sm-headline" href="https://n.news.naver.com/article/011/0004698544" target="_blank" rel="noopener">美서 만들지도 팔지도 못한다…중국차 합작사까지 ‘15년 빗장’</a>
-          </div>
-          <a class="sm-open" href="https://n.news.naver.com/article/011/0004698544" target="_blank" rel="noopener" aria-label="기사열기: 美서 만들지도 팔지도 못한다…중국차 합작사까지 ‘15년 빗장’">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
-        </footer>
-      </article>
-<article class="sm-item" data-field="국제">
-        <span class="sm-num" aria-hidden="true">09</span>
-        <div class="sm-copy">
-          <h3 class="sm-title">역대 최대 피싱 사건 ‘1350억’</h3>
-          <p class="sm-body">이탈리아 최대 은행 인테사산파올로의 프라이빗뱅킹부문 대표가 CEO를 사칭한 왓츠앱 메시지와 자문 변호사 목소리로 걸려온 AI 가짜 음성 전화에 속아 9500만 유로(약 1350억원)를 중국·홍콩 등 해외 계좌로 송금했다. 5300만 유로 회수에 그쳤고 그는 한 달 뒤 사임했다.</p>
-        </div>
-        <footer class="sm-source">
-          <div class="sm-main">
-            <div class="sm-meta">
-              <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>국제</span>
+              <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>경제</span>
               <span class="sm-press">한국경제</span>
             </div>
-            <a class="sm-headline" href="https://n.news.naver.com/article/015/0005372000" target="_blank" rel="noopener">&quot;변호사 목소리 믿고 1350억 송금&quot;…감쪽같이 속더니 결국</a>
+            <a class="sm-headline" href="https://n.news.naver.com/article/015/0005372219" target="_blank" rel="noopener">1주에 한번은 &#x27;당근&#x27;…중고쇼핑에 푹 빠진 Z세대</a>
           </div>
-          <a class="sm-open" href="https://n.news.naver.com/article/015/0005372000" target="_blank" rel="noopener" aria-label="기사열기: &quot;변호사 목소리 믿고 1350억 송금&quot;…감쪽같이 속더니 결국">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+          <a class="sm-open" href="https://n.news.naver.com/article/015/0005372219" target="_blank" rel="noopener" aria-label="기사열기: 1주에 한번은 &#x27;당근&#x27;…중고쇼핑에 푹 빠진 Z세대">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
         </footer>
       </article>
-<article class="sm-item" data-field="우리말">
-        <span class="sm-num" aria-hidden="true">10</span>
+<article class="sm-item" data-field="부동산">
+        <span class="sm-num" aria-hidden="true">09</span>
         <div class="sm-copy">
-          <h3 class="sm-title">‘제야’(除夜)의 종</h3>
-          <p class="sm-body">‘제야’의 ‘제’(除)는 ‘덜 제’자로 덜어내거나 버린다는 의미다. 즉 ‘제야’는 묵은해를 버리는 밤, 한 해의 마지막 날 밤을 이른다. 표준국어대사전엔 ‘섣달 그믐날 밤’으로 설명돼 있다.</p>
+          <h3 class="sm-title">올해 서울 집값 내린다</h3>
+          <p class="sm-body">3년 만에 하락 전망이 상승 전망을 앞섰다. 부동산 전문가 100명 중 41명이 하락을, 37명이 상승을 전망해 1년 전(95명 상승)과 대조를 보였다. 다만 낙폭은 1~2%대에 그칠 것으로 봤다.</p>
         </div>
         <footer class="sm-source">
           <div class="sm-main">
             <div class="sm-meta">
-              <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>우리말</span>
-              <span class="sm-press">중앙일보</span>
+              <span class="sm-field"><span class="sm-dot" aria-hidden="true"></span>부동산</span>
+              <span class="sm-press">한국경제</span>
             </div>
-            <a class="sm-headline" href="https://n.news.naver.com/article/025/0003576360" target="_blank" rel="noopener">[우리말 바루기] ‘제야’의 종이 울리면</a>
+            <a class="sm-headline" href="https://n.news.naver.com/article/015/0005372248" target="_blank" rel="noopener">&quot;올해 서울 집값 내린다&quot;</a>
           </div>
-          <a class="sm-open" href="https://n.news.naver.com/article/025/0003576360" target="_blank" rel="noopener" aria-label="기사열기: [우리말 바루기] ‘제야’의 종이 울리면">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
+          <a class="sm-open" href="https://n.news.naver.com/article/015/0005372248" target="_blank" rel="noopener" aria-label="기사열기: &quot;올해 서울 집값 내린다&quot;">기사열기<span class="sm-arrow" aria-hidden="true">↗</span></a>
         </footer>
       </article>
     </div>
     <footer class="sm-colophon">
       <div class="sm-rule-double" aria-hidden="true"></div>
-      <p>2027년 1월 1일</p>
-      <p class="sm-origin"><a class="sm-origin-link" href="https://blog.naver.com/abcd9361/224538857129" target="_blank" rel="noopener">출처 · 자전과 공전<span class="sm-arrow" aria-hidden="true">↗</span></a></p>
+      <p>2027년 1월 2일</p>
+      <p class="sm-origin"><a class="sm-origin-link" href="https://blog.naver.com/abcd9361/224540041719" target="_blank" rel="noopener">출처 · 자전과 공전<span class="sm-arrow" aria-hidden="true">↗</span></a></p>
     </footer>
   </section>
 
   <!-- Tab 6: Graphic News -->
-    <section class="panel" id="panel-graphic">
+        <section class="panel" id="panel-graphic">
     <p class="tap-hint">눌러서 크게 보기</p>
     <div class="wf-stack">
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_1.jpg" data-cap="소비자물가 추이 (연합뉴스)">
-        <img src="img/graphic_20270101_1.jpg" alt="소비자물가 추이">
-        <figcaption class="img-cap"><span class="cap-title">소비자물가 추이</span><span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_1.jpg" data-cap="연간 수출 실적 (연합뉴스)">
+        <img src="img/graphic_20270102_1.jpg" alt="연간 수출 실적">
+        <figcaption class="img-cap"><span class="cap-title">연간 수출 실적</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_2.jpg" data-cap="11월까지 법인세만 52조 더 걷혀…국세수입 100조 증가 (뉴시스)">
-        <img src="img/graphic_20270101_2.jpg" alt="11월까지 법인세만 52조 더 걷혀…국세수입 100조 증가">
-        <figcaption class="img-cap"><span class="cap-title">11월까지 법인세만 52조 더 걷혀…국세수입 100조 증가</span><span class="g-src">뉴시스</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_2.jpg" data-cap="수출입 추이 (연합뉴스)">
+        <img src="img/graphic_20270102_2.jpg" alt="수출입 추이">
+        <figcaption class="img-cap"><span class="cap-title">수출입 추이</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_3.jpg" data-cap="건설사별 올해 수주액 순위 (뉴시스)">
-        <img src="img/graphic_20270101_3.jpg" alt="건설사별 올해 수주액 순위">
-        <figcaption class="img-cap"><span class="cap-title">건설사별 올해 수주액 순위</span><span class="g-src">뉴시스</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_3.jpg" data-cap="반도체 수출액 추이 (연합뉴스)">
+        <img src="img/graphic_20270102_3.jpg" alt="반도체 수출액 추이">
+        <figcaption class="img-cap"><span class="cap-title">반도체 수출액 추이</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_4.jpg" data-cap="서울 아파트값 5주째 하락…강남3구 낙폭 축소 (뉴시스)">
-        <img src="img/graphic_20270101_4.jpg" alt="서울 아파트값 5주째 하락…강남3구 낙폭 축소">
-        <figcaption class="img-cap"><span class="cap-title">서울 아파트값 5주째 하락…강남3구 낙폭 축소</span><span class="g-src">뉴시스</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_4.jpg" data-cap="2026년 품목별·국가별 수출 현황 (연합뉴스)">
+        <img src="img/graphic_20270102_4.jpg" alt="2026년 품목별·국가별 수출 현황">
+        <figcaption class="img-cap"><span class="cap-title">2026년 품목별·국가별 수출 현황</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_5.jpg" data-cap="보통교부세 불교부단체 현황 (연합뉴스)">
-        <img src="img/graphic_20270101_5.jpg" alt="보통교부세 불교부단체 현황">
-        <figcaption class="img-cap"><span class="cap-title">보통교부세 불교부단체 현황</span><span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_5.jpg" data-cap="연간 무역수지 추이 (연합뉴스)">
+        <img src="img/graphic_20270102_5.jpg" alt="연간 무역수지 추이">
+        <figcaption class="img-cap"><span class="cap-title">연간 무역수지 추이</span><span class="g-src">연합뉴스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_6.jpg" data-cap="[오늘의 그래픽] 첫 출산 지원금 1000만원…지방국립대 첫 등록금 0원 (뉴스1)">
-        <img src="img/graphic_20270101_6.jpg" alt="[오늘의 그래픽] 첫 출산 지원금 1000만원…지방국립대 첫 등록금 0원">
-        <figcaption class="img-cap"><span class="cap-title">[오늘의 그래픽] 첫 출산 지원금 1000만원…지방국립대 첫 등록금 0원</span><span class="g-src">뉴스1</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_6.jpg" data-cap="[신년여론조사] 이 대통령 지지율 33.9%…취임 후 최저 (뉴시스)">
+        <img src="img/graphic_20270102_6.jpg" alt="[신년여론조사] 이 대통령 지지율 33.9%…취임 후 최저">
+        <figcaption class="img-cap"><span class="cap-title">[신년여론조사] 이 대통령 지지율 33.9%…취임 후 최저</span><span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_7.jpg" data-cap="진도 벙커C유 유출 확산 현황 (연합뉴스)">
-        <img src="img/graphic_20270101_7.jpg" alt="진도 벙커C유 유출 확산 현황">
-        <figcaption class="img-cap"><span class="cap-title">진도 벙커C유 유출 확산 현황</span><span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_7.jpg" data-cap="[신년여론조사] 국민의힘, 민주에 9.6%p 열세서 0.7%p 역전 (뉴시스)">
+        <img src="img/graphic_20270102_7.jpg" alt="[신년여론조사] 국민의힘, 민주에 9.6%p 열세서 0.7%p 역전">
+        <figcaption class="img-cap"><span class="cap-title">[신년여론조사] 국민의힘, 민주에 9.6%p 열세서 0.7%p 역전</span><span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_8.jpg" data-cap="노후 적정 생활비는? (연합뉴스)">
-        <img src="img/graphic_20270101_8.jpg" alt="노후 적정 생활비는?">
-        <figcaption class="img-cap"><span class="cap-title">노후 적정 생활비는?</span><span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_8.jpg" data-cap="[신년여론조사] 차기 대통령 적합도, 오세훈 20.3%·한동훈 14.2% (뉴시스)">
+        <img src="img/graphic_20270102_8.jpg" alt="[신년여론조사] 차기 대통령 적합도, 오세훈 20.3%·한동훈 14.2%">
+        <figcaption class="img-cap"><span class="cap-title">[신년여론조사] 차기 대통령 적합도, 오세훈 20.3%·한동훈 14.2%</span><span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_9.jpg" data-cap="새해 연휴 고속도로 혼잡…부산까지 최대 6시간 (뉴시스)">
-        <img src="img/graphic_20270101_9.jpg" alt="새해 연휴 고속도로 혼잡…부산까지 최대 6시간">
-        <figcaption class="img-cap"><span class="cap-title">새해 연휴 고속도로 혼잡…부산까지 최대 6시간</span><span class="g-src">뉴시스</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_9.jpg" data-cap="[신년여론조사] 내년 총선, 정부 견제 54.3% vs 정부 지원 35.8% (뉴시스)">
+        <img src="img/graphic_20270102_9.jpg" alt="[신년여론조사] 내년 총선, 정부 견제 54.3% vs 정부 지원 35.8%">
+        <figcaption class="img-cap"><span class="cap-title">[신년여론조사] 내년 총선, 정부 견제 54.3% vs 정부 지원 35.8%</span><span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_10.jpg" data-cap="중국 핵추진잠수함 기지 현황 (연합뉴스)">
-        <img src="img/graphic_20270101_10.jpg" alt="중국 핵추진잠수함 기지 현황">
-        <figcaption class="img-cap"><span class="cap-title">중국 핵추진잠수함 기지 현황</span><span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_10.jpg" data-cap="[신년여론조사] 대법원장 탄핵, &#x27;기각해야&#x27; 58.4%…인용은 39.3% (뉴시스)">
+        <img src="img/graphic_20270102_10.jpg" alt="[신년여론조사] 대법원장 탄핵, &#x27;기각해야&#x27; 58.4%…인용은 39.3%">
+        <figcaption class="img-cap"><span class="cap-title">[신년여론조사] 대법원장 탄핵, &#x27;기각해야&#x27; 58.4%…인용은 39.3%</span><span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_11.jpg" data-cap="[그래픽] 2026년 K리그 연봉 순위 (뉴스1)">
-        <img src="img/graphic_20270101_11.jpg" alt="[그래픽] 2026년 K리그 연봉 순위">
-        <figcaption class="img-cap"><span class="cap-title">[그래픽] 2026년 K리그 연봉 순위</span><span class="g-src">뉴스1</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_11.jpg" data-cap="[신년여론조사] 한은 세종 이전 반대 51.3%…찬성 41.4% (뉴시스)">
+        <img src="img/graphic_20270102_11.jpg" alt="[신년여론조사] 한은 세종 이전 반대 51.3%…찬성 41.4%">
+        <figcaption class="img-cap"><span class="cap-title">[신년여론조사] 한은 세종 이전 반대 51.3%…찬성 41.4%</span><span class="g-src">뉴시스</span></figcaption>
       </figure>
-      <figure class="img-card img-card--graphic" data-src="img/graphic_20270101_12.jpg" data-cap="부산·인천 돔구장 후보지 선정 (연합뉴스)">
-        <img src="img/graphic_20270101_12.jpg" alt="부산·인천 돔구장 후보지 선정">
-        <figcaption class="img-cap"><span class="cap-title">부산·인천 돔구장 후보지 선정</span><span class="g-src">연합뉴스</span></figcaption>
+      <figure class="img-card img-card--graphic" data-src="img/graphic_20270102_12.jpg" data-cap="[신년여론조사] 새해 국민 최대 과제는 &#x27;물가 안정&#x27;…정치 안정 2위 (뉴시스)">
+        <img src="img/graphic_20270102_12.jpg" alt="[신년여론조사] 새해 국민 최대 과제는 &#x27;물가 안정&#x27;…정치 안정 2위">
+        <figcaption class="img-cap"><span class="cap-title">[신년여론조사] 새해 국민 최대 과제는 &#x27;물가 안정&#x27;…정치 안정 2위</span><span class="g-src">뉴시스</span></figcaption>
       </figure>
     </div>
   </section>
 
   <!-- Tab 7: 커뮤니티 (커뮤레이더) -->
-    <section class="panel" id="panel-community">
+        <section class="panel" id="panel-community">
     <div class="cm-block cm-block--prog" role="group" aria-label="클리앙">
       <h2 class="cm-cat">클리앙</h2>
       <div class="cm-list">
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19318155" target="_blank" rel="noopener">(스압) 나주 간 1차 지방이전러가 알려주는, 앞으로의 지방이전 진행 순서</a></h3>
-            <a class="cm-open" href="https://www.clien.net/service/board/park/19318155" target="_blank" rel="noopener" aria-label="원문 열기: (스압) 나주 간 1차 지방이전러가 알려주는, 앞으로의 지방이전 진행 순서">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19318626" target="_blank" rel="noopener">공포스러웠던 접신 경험 (경상남도 밀양)</a></h3>
+            <a class="cm-open" href="https://www.clien.net/service/board/park/19318626" target="_blank" rel="noopener" aria-label="원문 열기: 공포스러웠던 접신 경험 (경상남도 밀양)">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">1차 지방이전으로 나주에 간 공공기관 직원이 13년 경험을 바탕으로 앞으로의 지방이전 진행 순서를 정리했다. 1차 때와 분위기는 99.9% 똑같고, 국토부가 1차의 교훈으로 제도를 2.0 수준으로 바꾼 점을 짚었다.</p>
+          <p class="cm-sum">밀양 영남루를 찾은 글쓴이가 아랑각에서 아랑의 원혼을 만났다며, 기존 아랑전설과 달리 아랑이 관노와 사랑에 빠지자 가문의 명예를 위해 친아버지(밀양도호부사)가 딸을 살해하고 전설을 꾸며냈다고 주장한 장문의 체험담.</p>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19318033" target="_blank" rel="noopener">건보공단 인건비 사태, 이대로 묻혀서는 안 된다고 생각합니다.</a></h3>
-            <a class="cm-open" href="https://www.clien.net/service/board/park/19318033" target="_blank" rel="noopener" aria-label="원문 열기: 건보공단 인건비 사태, 이대로 묻혀서는 안 된다고 생각합니다.">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.clien.net/service/board/cm_car/19318598" target="_blank" rel="noopener">CLA 200 하브를 좀 타보고 있습니다.</a></h3>
+            <a class="cm-open" href="https://www.clien.net/service/board/cm_car/19318598" target="_blank" rel="noopener" aria-label="원문 열기: CLA 200 하브를 좀 타보고 있습니다.">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">건보공단이 2016~2023년 8년간 인건비 5,192억원을 초과 집행해 그중 4,292억원을 건강보험·장기요양보험 재정에서 충당했고, 과다 지급 성과급 546억원은 환수되지 않았다는 감사 결과를 정리했다. 별도 자구책이 없으면 2035년까지 최대 7,717억원 추가 초과 집행이 전망된다고 지적했다.</p>
+          <p class="cm-sum">독일에서 CLA 200 하이브리드(스테이션 왜건)를 빌려 1000km 운전한 후기. 주행보조와 파크어시스트 반응이 수준급이지만, 엔진이 켜질 때 울컥하는 느낌과 국내 환산 7700만원이라는 가격은 아쉽다고 평가했다.</p>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19318087" target="_blank" rel="noopener">오늘부로 부동산 더떨어졌네요. 끝을 모르고 하락중입니다.</a></h3>
-            <a class="cm-open" href="https://www.clien.net/service/board/park/19318087" target="_blank" rel="noopener" aria-label="원문 열기: 오늘부로 부동산 더떨어졌네요. 끝을 모르고 하락중입니다.">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.clien.net/service/board/park/19318621" target="_blank" rel="noopener">밤새 일해도 나아지지 않는 현실에 분노한 중국인</a></h3>
+            <a class="cm-open" href="https://www.clien.net/service/board/park/19318621" target="_blank" rel="noopener" aria-label="원문 열기: 밤새 일해도 나아지지 않는 현실에 분노한 중국인">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">원베일리 국평 최고가 72억에서 40억대 매물이 나오고, 대치2단지 14평도 16.5억에서 12억 후반대로 떨어지는 등 강남·성동·마포 등 주요 지역이 한 달 만에 -13% 하락 전환했다며 부동산 하락을 짚는 글. 초등학생 수 감소를 근거로 &#x27;부동산은 끝났다&#x27;고 주장했다.</p>
+          <p class="cm-sum">배달 일을 시작한 중국인 남성이 하루 벌어 20위안(한화 약 4000원)에 그치자 &quot;나 하나 먹기도 힘든데 가족은 어떻게 먹여 살리냐&quot;며 감정을 토해내는 영상.</p>
         </article>
       </div>
     </div>
@@ -1930,17 +1884,17 @@ h1 {
       <div class="cm-list">
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059555&amp;vdate=h" target="_blank" rel="noopener">미성년자 주식 부자 1위 구건모 형님</a></h3>
-            <a class="cm-open" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059555&amp;vdate=h" target="_blank" rel="noopener" aria-label="원문 열기: 미성년자 주식 부자 1위 구건모 형님">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059798&amp;vdate=h" target="_blank" rel="noopener">중국 최대 부동산 개발사 부채 과다로 파산 ㅎㄷㄷㄷㄷ</a></h3>
+            <a class="cm-open" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059798&amp;vdate=h" target="_blank" rel="noopener" aria-label="원문 열기: 중국 최대 부동산 개발사 부채 과다로 파산 ㅎㄷㄷㄷㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">재벌가 미성년자 주식 부자 순위(TOP 10) 캡처. 1위는 구건모(3세) LS 로 145.2억원이며, 조재현(14세) 133억원, 정연선(15세) 86.8억원이 뒤를 이었다.</p>
+          <p class="cm-sum">중국 법원이 헝다그룹의 본토 주력 부동산 계열사에 파산을 선고했다. 한때 중국 최대 부동산 개발사였던 기업의 해체 절차가 한 단계 더 나아갔다는 내용으로, &quot;10년 전부터 위기감이 있었다&quot;는 반응이 달렸다.</p>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059558&amp;vdate=h" target="_blank" rel="noopener">mc몽 결혼 근황</a></h3>
-            <a class="cm-open" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059558&amp;vdate=h" target="_blank" rel="noopener" aria-label="원문 열기: mc몽 결혼 근황">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059753&amp;vdate=h" target="_blank" rel="noopener">수백년을 내다본 킹세종</a></h3>
+            <a class="cm-open" href="https://www.bobaedream.co.kr/view?code=best&amp;No=1059753&amp;vdate=h" target="_blank" rel="noopener" aria-label="원문 열기: 수백년을 내다본 킹세종">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">MC몽이 인스타그램 스토리에 &#x27;1월 2일 결혼은 없던 일로 하기로 했습니다. 혼란을 드려 죄송합니다&#x27;라고 적은 사진. 결혼을 하루 앞두고 일정이 취소된 상황이다.</p>
+          <p class="cm-sum">훈민정음 서문 &quot;나랏말싸미 중국과 달라&quot;에 이어, 이슬람 예식이 조선과 달라 금지해버린 세종대왕의 일화를 소개한 유머 글.</p>
         </article>
       </div>
     </div>
@@ -1949,20 +1903,20 @@ h1 {
       <div class="cm-list">
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/view.php?id=free_gallery&amp;no=363382" target="_blank" rel="noopener">2026년 힘든 한 해 감사했습니다.</a></h3>
-            <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/view.php?id=free_gallery&amp;no=363382" target="_blank" rel="noopener" aria-label="원문 열기: 2026년 힘든 한 해 감사했습니다.">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10246619" target="_blank" rel="noopener">충격이라는 삼성전자 영업이익 근황 ㄷ.jpg</a></h3>
+            <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10246619" target="_blank" rel="noopener" aria-label="원문 열기: 충격이라는 삼성전자 영업이익 근황 ㄷ.jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10245631" target="_blank" rel="noopener">몰락해버린 일산 라페스타 .jpg</a></h3>
-            <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10245631" target="_blank" rel="noopener" aria-label="원문 열기: 몰락해버린 일산 라페스타 .jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10246656" target="_blank" rel="noopener">한국이 진짜 안전한지 실험한 외국인 mp4</a></h3>
+            <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard&amp;no=10246656" target="_blank" rel="noopener" aria-label="원문 열기: 한국이 진짜 안전한지 실험한 외국인 mp4">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/view.php?id=car&amp;no=986353" target="_blank" rel="noopener">Kgm보증수리거부</a></h3>
-            <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/view.php?id=car&amp;no=986353" target="_blank" rel="noopener" aria-label="원문 열기: Kgm보증수리거부">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.ppomppu.co.kr/zboard/view.php?id=youtube_info&amp;no=29437" target="_blank" rel="noopener">주식보다 예금이 위험한 자산인 이유 ㄷ</a></h3>
+            <a class="cm-open" href="https://www.ppomppu.co.kr/zboard/view.php?id=youtube_info&amp;no=29437" target="_blank" rel="noopener" aria-label="원문 열기: 주식보다 예금이 위험한 자산인 이유 ㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -1972,20 +1926,20 @@ h1 {
       <div class="cm-list">
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10708589807" target="_blank" rel="noopener">생애 첫 음주를 앞둔 고3을 향한 담임 선생님 조언 ㄷㄷㄷ</a></h3>
-            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10708589807" target="_blank" rel="noopener" aria-label="원문 열기: 생애 첫 음주를 앞둔 고3을 향한 담임 선생님 조언 ㄷㄷㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10710406266" target="_blank" rel="noopener">산불 범위예측 프로그램 만든 소방서 공익요원ㄷㄷ</a></h3>
+            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10710406266" target="_blank" rel="noopener" aria-label="원문 열기: 산불 범위예측 프로그램 만든 소방서 공익요원ㄷㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10708561846" target="_blank" rel="noopener">2027년 새해 첫 아기 ㄷㄷㄷㄷㄷ</a></h3>
-            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10708561846" target="_blank" rel="noopener" aria-label="원문 열기: 2027년 새해 첫 아기 ㄷㄷㄷㄷㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10710067141" target="_blank" rel="noopener">AI 비서 예약전화 근황.jpg</a></h3>
+            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10710067141" target="_blank" rel="noopener" aria-label="원문 열기: AI 비서 예약전화 근황.jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10708266640" target="_blank" rel="noopener">(슥봄) 제야의 종 방송사고ㄷㄷㄷㄷㄷㄷ</a></h3>
-            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10708266640" target="_blank" rel="noopener" aria-label="원문 열기: (슥봄) 제야의 종 방송사고ㄷㄷㄷㄷㄷㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10711176841" target="_blank" rel="noopener">[스완지 vs 찰턴] 엄지성 리그 8호골ㄷㄷㄷㄷ</a></h3>
+            <a class="cm-open" href="https://www.fmkorea.com/index.php?mid=best2&amp;listStyle=list&amp;document_srl=10711176841" target="_blank" rel="noopener" aria-label="원문 열기: [스완지 vs 찰턴] 엄지성 리그 8호골ㄷㄷㄷㄷ">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -1995,24 +1949,24 @@ h1 {
       <div class="cm-list">
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202701010120881537&amp;m=view" target="_blank" rel="noopener">앤트로픽에 무슨일 있음?</a></h3>
-            <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202701010120881537&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 앤트로픽에 무슨일 있음?">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202701010120890123&amp;m=view" target="_blank" rel="noopener">50년동안 정리해고 없는 탄탄직업군</a></h3>
+            <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202701010120890123&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 50년동안 정리해고 없는 탄탄직업군">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">앤트로픽 관련 주식이 왜 이렇게 계속 내려가느냐는 글. 댓글에서는 미장의 AI·데이터센터·반도체 유통 쪽이 그나마 버틴 것이고 거대 거품주가 7% 빠지는 것은 기적 같다는 반응이 나왔다.</p>
+          <p class="cm-sum">야쿠르트 아줌마가 매출은 줄어도 1만명 규모를 유지한다는 글. 1971년 47명으로 시작해 지금은 냉장카트 한 대가 모닝 한 대 값일 정도라는 설명이 붙었다.</p>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120879629&amp;m=view" target="_blank" rel="noopener">KBO 내년 연봉 30억원인 선수 ㄷㄷ.JPG</a></h3>
-            <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120879629&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: KBO 내년 연봉 30억원인 선수 ㄷㄷ.JPG">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202701010120889493&amp;m=view" target="_blank" rel="noopener">서울역 인사사고 났다네요..</a></h3>
+            <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202701010120889493&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 서울역 인사사고 났다네요..">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">두산 양석환이 내년 연봉 30억원이라는 글. 댓글에서는 &#x27;2군 가면 깎인다&#x27;는 반응과 함께 연봉 규모에 놀라는 반응이 이어졌다.</p>
+          <p class="cm-sum">서울역에서 열차가 올스톱돼 사람들이 내리지 못하고 있고, 구급대원들이 플랫폼에서 수습 중이라는 목격담.</p>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120879530&amp;m=view" target="_blank" rel="noopener">할아버지가 산에서 주워온 강아지</a></h3>
-            <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202612310120879530&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 할아버지가 산에서 주워온 강아지">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202701010120889946&amp;m=view" target="_blank" rel="noopener">어제 먹은 대방어</a></h3>
+            <a class="cm-open" href="https://mlbpark.donga.com/mp/b.php?b=bullpen&amp;id=202701010120889946&amp;m=view" target="_blank" rel="noopener" aria-label="원문 열기: 어제 먹은 대방어">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">할아버지가 산에서 데려온 동물이 강아지가 아니라 너구리로 보이는 사진. &#x27;자꾸 강아지래&#x27;라는 문구와 &#x27;표정 보니까 얘도 그냥 강아지 하기로 한 듯&#x27;이라는 코멘트가 붙었다.</p>
+          <p class="cm-sum">영상과 함께 &quot;맛있었네요&quot;라고 남긴 대방어 후기.</p>
         </article>
       </div>
     </div>
@@ -2021,24 +1975,24 @@ h1 {
       <div class="cm-list">
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680987" target="_blank" rel="noopener">스피커는 진짜 사지말고 만들어야 함</a></h3>
-            <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680987" target="_blank" rel="noopener" aria-label="원문 열기: 스피커는 진짜 사지말고 만들어야 함">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=681026" target="_blank" rel="noopener">새해일출.jpg</a></h3>
+            <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=681026" target="_blank" rel="noopener" aria-label="원문 열기: 새해일출.jpg">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">우퍼 2개와 트위터 2개로 스피커 한 쌍을 직접 만드는데 유닛 가격이 70만원 정도라며, B&amp;W 707급 소리를 낸다고 소개한 글. 트위터는 소너스 파버 600~700만원대 제품에 들어가는 네오디뮴 링 돔이라고 덧붙였다.</p>
+          <p class="cm-sum">남덕유산 대신 남해 금산 보리암으로 새해 일출을 보러 간 글쓴이의 나들이기. 구름이 조금 있어 아쉬웠지만 일출 사진과 함께 라면·독일마을 카페·해물탕 후기를 남겼다.</p>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680989" target="_blank" rel="noopener">반려견에 수 백만원 수술비 썼는데요</a></h3>
-            <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680989" target="_blank" rel="noopener" aria-label="원문 열기: 반려견에 수 백만원 수술비 썼는데요">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=681017" target="_blank" rel="noopener">차 수리 완료했는데 상태가!</a></h3>
+            <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=681017" target="_blank" rel="noopener" aria-label="원문 열기: 차 수리 완료했는데 상태가!">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">반려견이 종양 제거, 자궁 적출, 안과 치료 등에 이어 배에 복수가 차고 패혈증·복막염이 의심돼 수술을 받았고 아직 담낭점액증은 치료 전이라는 글. &#x27;하나도 안아깝다는 건 거짓말이고 정말 자식처럼 느껴진다&#x27;고 적었다.</p>
+          <p class="cm-sum">주차장에서 나오던 차에 옆구리를 대각으로 박혀 보험사 지정 업체에 맡겼는데, 도어 교체 요구와 달리 판금·도색만 하고 마무리도 엉성하며 휠에는 페인트 분진이 뒤덮였다는 글. 공업사 대표가 오히려 &quot;예민하다&quot;고 했다고 적었다.</p>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680959" target="_blank" rel="noopener">롤스로이스 좋아하는 사람이 테슬라 FSD에 대한 생각</a></h3>
-            <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=680959" target="_blank" rel="noopener" aria-label="원문 열기: 롤스로이스 좋아하는 사람이 테슬라 FSD에 대한 생각">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=681021" target="_blank" rel="noopener">노터치 세차 처음 해본 소감</a></h3>
+            <a class="cm-open" href="https://www.slrclub.com/bbs/vx2.php?id=best_article&amp;no=681021" target="_blank" rel="noopener" aria-label="원문 열기: 노터치 세차 처음 해본 소감">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">X(트위터) 게시물을 공유하며 &#x27;테슬라 FSD가 고급차 좋아하는 사람도 끌어들이네요&#x27;라고 적은 글. 댓글 42개가 달렸다.</p>
+          <p class="cm-sum">차가 염화칼슘으로 범벅이 돼 노터치 세차장에서 하부세차(1만5000원)를 했더니 물기가 많아 세차타월로 대부분을 닦아내야 했다며, 생각보다 귀찮아 다음부터는 안 갈 것이라고 적었다.</p>
         </article>
       </div>
     </div>
@@ -2047,30 +2001,30 @@ h1 {
       <div class="cm-list">
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://pann.nate.com/talk/375805609" target="_blank" rel="noopener">왁싱샵하는데 진짜 불경기네요...</a></h3>
-            <a class="cm-open" href="https://pann.nate.com/talk/375805609" target="_blank" rel="noopener" aria-label="원문 열기: 왁싱샵하는데 진짜 불경기네요...">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://pann.nate.com/talk/375806570" target="_blank" rel="noopener">자취 정리하고 본가 들어왔는데 잘한걸까?</a></h3>
+            <a class="cm-open" href="https://pann.nate.com/talk/375806570" target="_blank" rel="noopener" aria-label="원문 열기: 자취 정리하고 본가 들어왔는데 잘한걸까?">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">왁싱샵을 운영하는데 제모에 쓰는 돈까지 아끼는 것 같다며, 원래 여름이 성수기·겨울이 비수기지만 이번 겨울은 하루 종일 손님이 없는 날도 있다고 적었다.</p>
+          <p class="cm-sum">월세 60만원을 아끼려고 본가에 들어왔는데, 엄마가 벌써 귀가시간을 물어보기 시작했다. 남자친구를 만나고 밤 11시에 들어오니 현관에서 기다리고 있었다는 고민글.</p>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://pann.nate.com/talk/375804484" target="_blank" rel="noopener">허경환 예비신부 사진 본 지인 반응</a></h3>
-            <a class="cm-open" href="https://pann.nate.com/talk/375804484" target="_blank" rel="noopener" aria-label="원문 열기: 허경환 예비신부 사진 본 지인 반응">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://pann.nate.com/talk/375806714" target="_blank" rel="noopener">에스파 윈터 생일 맞아 2억원 기부</a></h3>
+            <a class="cm-open" href="https://pann.nate.com/talk/375806714" target="_blank" rel="noopener" aria-label="원문 열기: 에스파 윈터 생일 맞아 2억원 기부">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">허경환의 깜짝 결혼 소식에 서장훈·이상형(꽝규형)도 믿기 힘들어했고, 예비신부 사진을 보자 배우 이세희를 닮았다며 감탄했다는 글. 예비신부는 9살 연하의 마케팅업 종사 비연예인이라고 소개했다.</p>
+          <p class="cm-sum">에스파 윈터가 생일에 삼성서울병원 환자행복기금과 호국장학재단에 각 1억원씩, 팬클럽 이름으로 2억원을 기부했다. 군인 집안 출신으로 순직·부상 장병과 가족을 돕기 위해서라는 설명이다.</p>
         </article>
         <article class="cm-item">
           <div class="cm-row">
-            <h3 class="cm-title"><a href="https://pann.nate.com/talk/375804865" target="_blank" rel="noopener">박보검 화보 보자마자 감탄함</a></h3>
-            <a class="cm-open" href="https://pann.nate.com/talk/375804865" target="_blank" rel="noopener" aria-label="원문 열기: 박보검 화보 보자마자 감탄함">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
+            <h3 class="cm-title"><a href="https://pann.nate.com/talk/375806449" target="_blank" rel="noopener">앞에서는 잘한다고 하시고 뒤에서는 아들한테 제 살림...</a></h3>
+            <a class="cm-open" href="https://pann.nate.com/talk/375806449" target="_blank" rel="noopener" aria-label="원문 열기: 앞에서는 잘한다고 하시고 뒤에서는 아들한테 제 살림...">원문 <span class="go-arrow" aria-hidden="true">↗</span></a>
           </div>
-          <p class="cm-sum">오메가 화보에 나온 박보검의 얼굴이 잘 담겼다며, 씨마스터 아쿠아 테라를 찬 사진은 홍콩 영화 남주 같다고 감탄한 글.</p>
+          <p class="cm-sum">시어머니가 앞에서는 살림을 칭찬하지만 남편에게는 반찬통·아이 옷·국 간 등 온갖 불만을 말한다는 며느리의 글. 남편은 &quot;배려&quot;라고 했지만 직접 말하면 되는 것 아니냐고 묻고 싶었다며 속상해했다.</p>
         </article>
       </div>
     </div>
     <footer class="sm-colophon">
       <div class="sm-rule-double" aria-hidden="true"></div>
-      <p class="cm-source">출처 · <a href="https://community.matzip84.com/archive/2027-01-01" target="_blank" rel="noopener">커뮤레이더 (2027-01-01) <span aria-hidden="true">↗</span></a></p>
+      <p class="cm-source">출처 · <a href="https://community.matzip84.com/archive/2027-01-02" target="_blank" rel="noopener">커뮤레이더 (2027-01-02) <span aria-hidden="true">↗</span></a></p>
     </footer>
   </section>
 
